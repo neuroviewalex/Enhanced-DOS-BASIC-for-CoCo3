@@ -1,6 +1,6 @@
 # Enhanced DOS BASIC v15 — AI Application Development Prompt
 
-**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. The technical descriptions below refer to the preceding audited sources. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
 
 **Purpose:** Copy the text under **MASTER PROMPT** into a new ChatGPT conversation. It instructs the AI to develop applications for the user's installed EDB environment using verified EDB sources, rather than assuming generic Color BASIC behavior.
 

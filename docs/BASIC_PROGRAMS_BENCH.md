@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BENCH Disk
 
-**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. The technical descriptions below refer to the preceding audited sources. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
 
 **Coverage:** Eight BASIC programs in the verified 45-file extraction, with updated approved XMM behavior. Latest approved BENCH repository SHA-256 `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`. See [manifest](../extracted/MANIFEST.json) for the exact current extraction.
 
@@ -110,7 +110,7 @@ Sockmaster's original 60-tick interpreted BASIC loop runs four times without pri
 
 Page 5 displays independent measured 6809 and 6309 scores and their cached clock speeds, with no fixed-clock gate. SMBENCH reads the CPU name and MHz from the BOOT disk's cached SYSINFO.INF (not live CPU detection); after changing processor or clock, refresh the cache through the normal EDB startup path before benchmarking. The latest run updates only that CPU's pair; the other pair survives. Unmeasured CPU rows show --. The multiplier columns compare the most recently measured score to the historical 6809 bases 100 and 200. The historical 13,544-point result remains a documentation reference, not a substitute for a measured row.
 
-SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The distributed legacy SMBSCORE15 record is preserved byte-for-byte; it has no CPU tag and must not be assigned to either CPU row. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
+SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The older SMBSCORE15 record has no CPU tag and must not be assigned to either CPU row. The current uploaded BENCH already contains SMBSCORE2. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
 
 | Lines | Function |
 | --- | --- |
@@ -192,3 +192,7 @@ The executable files and templates in [extracted/bench](../extracted/bench/) are
 
 
 **Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+
+## Current release data
+
+The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The new autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS. All executable files match the earlier approved FIX13 implementation. These are stored measurements, not a new runtime test.

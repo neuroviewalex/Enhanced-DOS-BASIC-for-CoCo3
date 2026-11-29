@@ -23,7 +23,7 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 | **Benchmarks** | Automatic native CPU, services/vector/math and Sockmaster benchmarks; five-page full-color mouse viewer |
 | **Documentation** | On-screen HELP, complete user handbook, per-program technical references and verified extracted source |
 
-**Current v15 core inventory:** 54 BOOT, 17 TOOLS and 45 BENCH files — **116 files**, including **49 tokenized BASIC entries** (26 BOOT, 15 TOOLS, 8 BENCH).
+**Current v15 core inventory:** 54 BOOT, 17 TOOLS and 46 BENCH files — **117 files**, including **49 tokenized BASIC entries** (26 BOOT, 15 TOOLS, 8 BENCH).
 
 ## How EDB works
 
@@ -215,7 +215,7 @@ Sockmaster's original 60-tick interpreted BASIC loop runs four times without pri
 
 Page 5 displays independent measured 6809 and 6309 scores and their cached clock speeds, with no fixed-clock gate. SMBENCH reads the CPU name and MHz from the BOOT disk's cached SYSINFO.INF (not live CPU detection); after changing processor or clock, refresh the cache through the normal EDB startup path before benchmarking. The latest run updates only that CPU's pair; the other pair survives. Unmeasured CPU rows show --. The multiplier columns compare the most recently measured score to the historical 6809 bases 100 and 200. The historical 13,544-point result remains a documentation reference, not a substitute for a measured row.
 
-SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The distributed legacy SMBSCORE15 record is preserved byte-for-byte; it has no CPU tag and must not be assigned to either CPU row. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
+SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The older SMBSCORE15 record has no CPU tag and must not be assigned to either CPU row. The current uploaded BENCH already contains SMBSCORE2. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
 
 **Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
 
@@ -244,7 +244,9 @@ EDB_v15_512k_BENCH.dsk
 8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13
 ```
 
-**Distribution status:** TOOLS matches the repository image. The BOOT and BENCH root DSKs, the corresponding extracted sources, and the tag have not yet been synchronized to the latest attachments. Their earlier audit results are historical, not verification of the newly uploaded binaries. See [release synchronization status](docs/RELEASE_SYNC.md).
+**Distribution status:** All three root DSKs and all 117 extracted files match the owner-uploaded release images. Free granules: BOOT 5, TOOLS 46, BENCH 5. The tag remains an earlier source snapshot. See [release synchronization status](docs/RELEASE_SYNC.md).
+
+The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 512k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.
 
 ## Getting started with EDB v15
 
@@ -279,7 +281,7 @@ EDB_v15_512k_bench.dsk      Official BENCH disk
 extracted/
   boot/                     54 extracted BOOT files
   tools/                    17 extracted TOOLS files
-  bench/                    45 extracted BENCH files
+  bench/                    46 extracted BENCH files
   MANIFEST.json             Hashes, disk geometry, file counts, integrity checks
 
 docs/
@@ -324,7 +326,7 @@ The project protocol is:
 
 Because EDB includes native code, tokenized BASIC and binary disk images, careful verification matters. Appropriate checks include BASIC token/linked-line structure, byte-for-byte source extraction, directory/FAT chain integrity, checksum comparisons, and clear separation of **static analysis** from **VCC-EDB / hardware runtime tests**.
 
-The earlier repository extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). The new release attachments supersede the root BOOT and BENCH images.
+The exact current repository extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). All three release attachments and root images match.
 
 ## The spirit of EDB
 

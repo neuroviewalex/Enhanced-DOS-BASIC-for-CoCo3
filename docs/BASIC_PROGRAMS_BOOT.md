@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BOOT Disk
 
-**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. The technical descriptions below refer to the preceding audited sources. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
 
 **Coverage:** All 26 `.BAS` directory entries in the promoted v15 BOOT disk, including the literal file named `*.BAS`.  
 **Method:** Inspected the tokenized BASIC source in `extracted/boot/` and identified command paths, local GOSUB routines, dependencies and side effects.  
@@ -373,3 +373,5 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 - Approved EDIT R3 adds filename handoff and first-line entry; the earlier FIX5 `DOSCORE.DRV` SAVE correction is retained in the local candidate. Details belong in the [main manual](USER_MANUAL.md).
 
 **Source audit:** All 26 v15 BOOT `.BAS` directory entries; contents are original tokenized CoCo BASIC. Subroutine descriptions identify ranges visible in the saved source, not independent emulator tests.
+
+The uploaded BOOT's sysinfo.inf records CoCo3 512k Hitachi 6309 125.28MHz. This is cached data, not a new probe; AUTORUN.BAS and HELP.BAS remain unchanged from the prior repository image.

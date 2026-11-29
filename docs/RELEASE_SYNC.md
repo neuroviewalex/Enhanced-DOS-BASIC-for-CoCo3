@@ -1,6 +1,6 @@
 # EDB v15 release synchronization
 
-**Owner-designated authority (2026-11-28):** All three currently uploaded v15 release assets supersede previous baselines. Their SHA-256 digests are confirmed by GitHub release metadata (uploaded 2026-11-29 01:34:26 UTC). TOOLS matches the previously verified repository image. BOOT and BENCH differ from the root repository images; the binary attachments could not be retrieved through the available connection, so binary/extraction/tag synchronization remains pending. The older repository files are preserved, not represented as the new release.
+**Owner-designated authority (2026-11-28):** All three uploaded v15 release assets and current root repository images match. Their SHA-256 digests were independently calculated from the uploaded bytes and checked against GitHub release metadata. All 117 active payloads are synchronized; the v15 tag remains an earlier source snapshot.
 
 | Asset | SHA-256 |
 | --- | --- |
@@ -38,7 +38,7 @@ The final BOOT upload has 54 active files and 6 free granules, with 114 byte dif
 
 Page 5 displays independent measured 6809 and 6309 scores and their cached clock speeds, with no fixed-clock gate. SMBENCH reads the CPU name and MHz from the BOOT disk's cached SYSINFO.INF (not live CPU detection); after changing processor or clock, refresh the cache through the normal EDB startup path before benchmarking. The latest run updates only that CPU's pair; the other pair survives. Unmeasured CPU rows show --. The multiplier columns compare the most recently measured score to the historical 6809 bases 100 and 200. The historical 13,544-point result remains a documentation reference, not a substitute for a measured row.
 
-SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The distributed legacy SMBSCORE15 record is preserved byte-for-byte; it has no CPU tag and must not be assigned to either CPU row. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
+SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, followed by last CPU index (0=6809, 1=6309), 6809 score, 6809 MHz, 6309 score, 6309 MHz, each on its own BASIC sequential-file record. A zero score/clock pair indicates unmeasured. The older SMBSCORE15 record has no CPU tag and must not be assigned to either CPU row. The current uploaded BENCH already contains SMBSCORE2. The viewer can still use its untagged score for the multiplier columns. The first successful benchmark migrates it without assigning its old value to a processor. SMBENCH reopens the new record and checks the CPU index and both score/clock pairs before continuing. A valid cache and a writable BENCH working disk are required. Back up score records; the overwrite is not transactional.
 
 Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
 
@@ -60,7 +60,7 @@ Only SMBENCH.BAS and XMSHOW.BAS changed relative to the immediately preceding BE
 - Current BENCH SHA-256: `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`
 - Current BENCH Git blob SHA: `d78bbfe7d787e3ed5a5e08ec3acd7fa3e8d3c8d9`
 - [Earlier repository BENCH snapshot](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
-- Superseded by the owner-uploaded release; root image and tag synchronization pending.
+- Superseded by the owner-uploaded release; root image now synchronized; tag remains an earlier snapshot.
 
 ## Approved AUTORUN INFO BOOT baseline
 
@@ -69,4 +69,16 @@ AUTORUN N INFO (N = 0–3) shows VOL-style volume information followed by the st
 - SHA-256: `b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae`
 - Git blob: `ecf236d143a6b45695735f8c2794e1960f09dc72`
 - [Earlier repository BOOT snapshot](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk)
-- 184,320 bytes; 54 files; five free granules (73–77). Only AUTORUN.BAS and HELP.BAS changed; the other 52 BOOT payloads and the official TOOLS/BENCH images are unchanged. Static checks passed; no new emulator/runtime tests were performed during publication. Superseded by the owner-uploaded BOOT release; root image and tag synchronization pending.
+- 184,320 bytes; 54 files; five free granules (73–77). Only AUTORUN.BAS and HELP.BAS changed; the other 52 BOOT payloads and the official TOOLS/BENCH images are unchanged. Static checks passed; no new emulator/runtime tests were performed during publication. Superseded by the owner-uploaded BOOT release; root image now synchronized; tag remains an earlier snapshot.
+
+## Current uploaded release synchronization
+
+The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 512k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.
+
+| Disk | Active files | Free granules | Git blob SHA |
+| --- | ---: | ---: | --- |
+| BOOT | 54 | 5 | `495869c6367e5091608994cc91d77bb1f0f21553` |
+| TOOLS | 17 | 46 | `603680787e89d3f97d8afbd0f85047341003dc1c` |
+| BENCH | 46 | 5 | `9c03b736d6efe139880f0a531b4ea7c88cea6004` |
+
+Relative to the preceding root images: BOOT changed only sysinfo.inf; BENCH changed SMBSCORE.DAT, XMSCORE.DAT and XBSCORE.DAT and added autorun.inf. All executable files and TOOLS are unchanged. No new runtime tests were performed. The original uploads were not modified.
