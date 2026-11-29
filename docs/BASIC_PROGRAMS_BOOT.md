@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BOOT Disk
 
-**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. The technical descriptions below refer to the preceding audited sources. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
 
 **Coverage:** All 26 `.BAS` directory entries in the promoted v15 BOOT disk, including the literal file named `*.BAS`.  
 **Method:** Inspected the tokenized BASIC source in `extracted/boot/` and identified command paths, local GOSUB routines, dependencies and side effects.  

@@ -1,12 +1,14 @@
 # EDB v15 release synchronization
 
-**Owner-designated authority (2026-11-28):** AUTORUN INFO [BOOT](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) and BENCH FIX13 are the approved repository images; TOOLS remains the verified v15 attachment. BOOT and BENCH release assets and tag require synchronization. The table lists existing release attachment digests, not the newer baselines.
+**Owner-designated authority (2026-11-28):** All three currently uploaded v15 release assets supersede previous baselines. Their SHA-256 digests are confirmed by GitHub release metadata (uploaded 2026-11-29 01:34:26 UTC). TOOLS matches the previously verified repository image. BOOT and BENCH differ from the root repository images; the binary attachments could not be retrieved through the available connection, so binary/extraction/tag synchronization remains pending. The older repository files are preserved, not represented as the new release.
 
 | Asset | SHA-256 |
 | --- | --- |
-| [EDB_v15_512k_BOOT.dsk](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BOOT.dsk) | `990b08b28987ada7a137ef1df7696a44286de88325f6eb09e56c4285303dc7bf` |
+| [EDB_v15_512k_boot.dsk](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk) | `ddcb2368784faabbb3d1025550fce81fa8565102967f7713e7fbcf827bb5521a` |
 | [EDB_v15_512k_TOOLS.dsk](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) | `4f0c097bb6d8b7119c374495c778ad83db793329119f85885d55c3bfa5d054f5` |
-| [EDB_v15_512k_BENCH.dsk](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_bench.dsk) | `747838009a90129a3f9f3d96b2e28def533f7c0a8c63020c162edad36125b385` |
+| [EDB_v15_512k_BENCH.dsk](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk) | `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13` |
+
+The following earlier implementation and verification records describe the preceding repository snapshots, not a fresh audit of the new release images.
 
 ## Approved behavior
 
@@ -48,7 +50,7 @@ Only SMBENCH.BAS and XMSHOW.BAS changed relative to the immediately preceding BE
 
 - FIX11 BENCH SHA-256: `747838009a90129a3f9f3d96b2e28def533f7c0a8c63020c162edad36125b385`
 - FIX11 BENCH Git blob SHA: `58085192077f6bebc38b41b171d7d63a9f2a2f31`
-- [Current repository BENCH download](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
+- [Earlier repository BENCH snapshot](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
 - FIX11 release attachment subsequently verified from GitHub metadata (asset 804796309).
 
 ## Approved BENCH FIX13 baseline
@@ -57,8 +59,8 @@ Only SMBENCH.BAS and XMSHOW.BAS changed relative to the immediately preceding BE
 
 - Current BENCH SHA-256: `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`
 - Current BENCH Git blob SHA: `d78bbfe7d787e3ed5a5e08ec3acd7fa3e8d3c8d9`
-- [Current repository BENCH download](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
-- FIX13 release attachment and tag synchronization pending.
+- [Earlier repository BENCH snapshot](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
+- Superseded by the owner-uploaded release; root image and tag synchronization pending.
 
 ## Approved AUTORUN INFO BOOT baseline
 
@@ -66,5 +68,5 @@ AUTORUN N INFO (N = 0–3) shows VOL-style volume information followed by the st
 
 - SHA-256: `b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae`
 - Git blob: `ecf236d143a6b45695735f8c2794e1960f09dc72`
-- [Current BOOT download](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk)
-- 184,320 bytes; 54 files; five free granules (73–77). Only AUTORUN.BAS and HELP.BAS changed; the other 52 BOOT payloads and the official TOOLS/BENCH images are unchanged. Static checks passed; no new emulator/runtime tests were performed during publication. BOOT release attachment replacement and tag synchronization are pending.
+- [Earlier repository BOOT snapshot](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk)
+- 184,320 bytes; 54 files; five free granules (73–77). Only AUTORUN.BAS and HELP.BAS changed; the other 52 BOOT payloads and the official TOOLS/BENCH images are unchanged. Static checks passed; no new emulator/runtime tests were performed during publication. Superseded by the owner-uploaded BOOT release; root image and tag synchronization pending.

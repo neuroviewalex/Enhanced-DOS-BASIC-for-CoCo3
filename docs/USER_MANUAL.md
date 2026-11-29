@@ -1,12 +1,12 @@
 # Enhanced DOS BASIC (EDB) v15 - Official User Manual
 
-**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; the BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
 
 **Platform:** Tandy Color Computer 3 with 512K RAM  
 **Edition:** Complete BASIC-program user handbook - 2026-11-27  
-**Baseline:** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images supersede their older v15 attachments. The TOOLS attachment remains authoritative. Repository and extracted source synchronization is verified.
+**Baseline:** All three owner-uploaded v15 release attachments are authoritative. BOOT and BENCH repository copies and extracted sources are older snapshots; TOOLS matches. The implementation descriptions below are based on the earlier audited sources until the new release binaries can be inspected.
 
-**BENCH download:** [Official FIX13 repository image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) (SHA-256 `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`).
+**Official downloads:** [BOOT](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk) | [TOOLS](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) | [BENCH](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk).
 
 This is the **main, living EDB v15 handbook**. It explains the entire current BASIC utility environment - startup, volumes, program editing, files, backups, colour, keyboard, memory management, diagnostics and benchmarks - rather than only the original five-command programming workflow.
 

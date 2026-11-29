@@ -2,7 +2,7 @@
   "format": "EDB extraction manifest v1",
   "source_repository": "neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3",
   "source_branch": "main",
-  "source_commit": null,
+  "source_commit": "5d01968e01072c3ed54b0b2d2727324c9606bd31",
   "extraction": {
     "disk_geometry": "40 tracks x 18 sectors x 256 bytes",
     "reserved_track": 17,
@@ -114,48 +114,38 @@
     "**Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.",
     "Owner-approved AUTORUN INFO BOOT: only AUTORUN.BAS and HELP.BAS changed; all 52 remaining BOOT payloads and official TOOLS/BENCH images unchanged. Static filesystem and linked-line checks passed; no runtime tests performed during publication. Full HELP candidates not promoted."
   ],
-  "source_commit_note": "Owner-approved images are authoritative. Null avoids a commit hash cycle.",
+  "source_commit_note": "The disk and extraction metadata describe the last verified repository snapshot, not the newer release BOOT and BENCH.",
   "release_sync": {
-    "status": "repository_synchronized_boot_and_bench_release_assets_pending",
-    "authority": "Owner-approved AUTORUN INFO BOOT and BENCH FIX13 repository images; TOOLS release attachment. BOOT and BENCH attachments and tag pending replacement.",
+    "status": "release_authoritative_repository_boot_bench_pending",
+    "authority": "All three owner-uploaded v15 attachments supersede earlier baselines.",
     "tag": "v15",
     "assets": [
       {
-        "name": "EDB_v15_512k_BOOT.dsk",
-        "id": 803227620,
-        "sha256": "990b08b28987ada7a137ef1df7696a44286de88325f6eb09e56c4285303dc7bf",
+        "name": "EDB_v15_512k_boot.dsk",
+        "id": 806667709,
+        "sha256": "ddcb2368784faabbb3d1025550fce81fa8565102967f7713e7fbcf827bb5521a",
         "size_bytes": 184320,
-        "download_url": "https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BOOT.dsk"
+        "download_url": "https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk"
       },
       {
         "name": "EDB_v15_512k_TOOLS.dsk",
-        "id": 803227615,
+        "id": 806667666,
         "sha256": "4f0c097bb6d8b7119c374495c778ad83db793329119f85885d55c3bfa5d054f5",
         "size_bytes": 184320,
         "download_url": "https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk"
       },
       {
-        "name": "EDB_v15_512k_bench.dsk",
-        "id": 804796309,
-        "sha256": "747838009a90129a3f9f3d96b2e28def533f7c0a8c63020c162edad36125b385",
+        "name": "EDB_v15_512k_BENCH.dsk",
+        "id": 806667697,
+        "sha256": "8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13",
         "size_bytes": 184320,
-        "download_url": "https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_bench.dsk"
+        "download_url": "https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk"
       }
     ],
-    "verification": "Current BOOT and BENCH repository images and extraction verified. TOOLS unchanged. BOOT and BENCH release metadata represent previous snapshots.",
-    "pending_bench_asset": {
-      "name": "EDB_v15_512k_bench.dsk",
-      "sha256": "fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e",
-      "git_blob_sha": "d78bbfe7d787e3ed5a5e08ec3acd7fa3e8d3c8d9",
-      "size_bytes": 184320,
-      "repository_download_url": "https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk"
-    },
-    "pending_boot_asset": {
-      "name": "EDB_v15_512k_BOOT.dsk",
-      "sha256": "b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae",
-      "git_blob_sha": "ecf236d143a6b45695735f8c2794e1960f09dc72",
-      "size_bytes": 184320,
-      "repository_download_url": "https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk"
-    }
+    "verification": "GitHub release metadata digests verified. TOOLS matches repository snapshot. BOOT and BENCH differ; binary attachments could not be retrieved. Repository images, extraction and tag pending synchronization.",
+    "pending_repository_disks": [
+      "EDB_v15_512k_boot.dsk",
+      "EDB_v15_512k_bench.dsk"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BENCH Disk
 
-**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The three owner-uploaded v15 release attachments are the authoritative baselines. TOOLS matches `main`; BOOT and BENCH repository copies, extracted payloads and tag are older snapshots pending binary synchronization. The technical descriptions below refer to the preceding audited sources. Download the release attachments, not the root copies. See [release synchronization status](RELEASE_SYNC.md).
 
 **Coverage:** Eight BASIC programs in the verified 45-file extraction, with updated approved XMM behavior. Latest approved BENCH repository SHA-256 `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`. See [manifest](../extracted/MANIFEST.json) for the exact current extraction.
 

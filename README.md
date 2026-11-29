@@ -221,34 +221,30 @@ SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, foll
 
 See the [BENCH technical reference](docs/BASIC_PROGRAMS_BENCH.md), [user manual](docs/USER_MANUAL.md#9-xmm-diagnostics-and-benchmarking) and [Sockmaster benchmark notes](docs/SOCKMASTER_BENCH.md).
 
-## Official v15 disk images
+## Official v15 disk images — current baselines
 
-**Approved current disk allocation:** BOOT: 5 free granules; TOOLS: 46; BENCH: 6. AUTORUN INFO BOOT retains 54 active files; only AUTORUN.BAS and HELP.BAS changed. The TOOLS and BENCH full HELP updates remain on the [candidate branch](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/tree/candidate/autorun-info) until those disks are separately approved.
+**All three files on the [v15 release](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15) are the owner-approved distribution baselines.** Each is 184,320 bytes. These direct links download the exact release attachments.
 
-**The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and the TOOLS attachment are authoritative.** Each contains 184,320 bytes (40 tracks x 18 sectors x 256 bytes). Repository copies and extracted sources match the approved images. BOOT and BENCH release attachments and tag synchronization remain pending.
+| Disk | Contents | Download |
+| --- | --- | --- |
+| **BOOT** | Core environment and native commands | [Download BOOT](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk) |
+| **TOOLS** | HELP and maintenance utilities | [Download TOOLS](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) |
+| **BENCH** | XMM and benchmark suite | [Download BENCH](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk) |
 
-| Disk | Files | Contents | Download |
-| --- | ---: | --- | --- |
-| **BOOT** | 54 | Core command environment, native editor, profiles, history and disk/cache drivers | [BOOT image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) |
-| **TOOLS** | 17 | HELP, KEYPEEK, FIND/TYPE, disk checks, copy/install and file utilities | [TOOLS image](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) |
-| **BENCH** | 45 | Full-color XMM menu, eight BASIC programs, 16 X32 templates, native diagnostics and timed benchmarks | [BENCH image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) |
-
-**Authoritative disk SHA-256 checksums (BOOT/BENCH repository images; TOOLS release asset):**
+**Authoritative release SHA-256 checksums (GitHub release metadata):**
 
 ```text
 EDB_v15_512k_boot.dsk
-b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae
+ddcb2368784faabbb3d1025550fce81fa8565102967f7713e7fbcf827bb5521a
 
-EDB_v15_512k_tools.dsk
+EDB_v15_512k_TOOLS.dsk
 4f0c097bb6d8b7119c374495c778ad83db793329119f85885d55c3bfa5d054f5
 
-EDB_v15_512k_bench.dsk
-fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e
+EDB_v15_512k_BENCH.dsk
+8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13
 ```
 
-**Distribution status:** BOOT and BENCH repository images match the approved images; TOOLS release attachment remains current. BOOT and BENCH release attachments and tag remain at preceding snapshots.
-
-The [`extracted/`](extracted/) tree contains 116 files extracted byte-for-byte from the current approved disk images. See [release synchronization status](docs/RELEASE_SYNC.md) before using the extracted code.
+**Distribution status:** TOOLS matches the repository image. The BOOT and BENCH root DSKs, the corresponding extracted sources, and the tag have not yet been synchronized to the latest attachments. Their earlier audit results are historical, not verification of the newly uploaded binaries. See [release synchronization status](docs/RELEASE_SYNC.md).
 
 ## Getting started with EDB v15
 
@@ -328,7 +324,7 @@ The project protocol is:
 
 Because EDB includes native code, tokenized BASIC and binary disk images, careful verification matters. Appropriate checks include BASIC token/linked-line structure, byte-for-byte source extraction, directory/FAT chain integrity, checksum comparisons, and clear separation of **static analysis** from **VCC-EDB / hardware runtime tests**.
 
-The current exact extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). The release assets remain untouched; AUTORUN INFO BOOT and BENCH FIX13 are the approved repository baselines.
+The earlier repository extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). The new release attachments supersede the root BOOT and BENCH images.
 
 ## The spirit of EDB
 
@@ -339,4 +335,4 @@ The Color Computer 3 remains a distinctive and enjoyable programming system. EDB
 **Sockmaster dual-CPU verification:** Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
 
 
-**Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**Earlier BENCH FIX13 repository snapshot (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
