@@ -1,6 +1,6 @@
 # Enhanced DOS BASIC for the Tandy Color Computer 3
 
-**Release synchronization status (2026-11-28):** BENCH FIX13 is the owner-approved authoritative repository baseline; its image and extracted payloads are synchronized. BOOT and TOOLS are unchanged. The v15 BENCH attachment is verified FIX11; use the current repository image until FIX13 attachment and tag synchronization. See [release synchronization status](docs/RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](docs/RELEASE_SYNC.md).
 
 ### The CoCo 3 BASIC environment, expanded into a capable DOS-style workspace
 
@@ -107,6 +107,8 @@ With the matching **VCC-EDB** emulator integration, `CD` can search a disk-image
 
 `AUTORUN` controls whether entering a disk through CD can launch an `autorun.inf` configuration. Use `AUTORUN OFF` when you want to explore a disk without launching its program.
 
+`AUTORUN N INFO` (N = 0–3) displays the selected disk's VOL-style volume name and date suffix, then its saved application name, WIDTH, COLOR and launch program. INFO is read-only: no profile or volume file is created or edited, no program is launched, and the current drive and global autorun state are preserved. Missing/unreadable profiles and unavailable disks are reported. The boot drive displays its volume and reports no autorun. `AUTORUN ?` and `HELP AUTORUN` provide the updated syntax on the approved BOOT disk.
+
 ### Back up, inspect and repair disks
 
 | Command | What it does |
@@ -150,7 +152,7 @@ REBOOT
 
 - **STARTUP**, **USER** and **ADMIN** manage startup profiles with username, width, colour and optional startup program.
 - **USER LOGIN** and **ADMIN LOGIN** select a profile and reboot.
-- **AUTORUN** can configure launches associated with individual disks.
+- **AUTORUN** can configure launches associated with individual disks; `AUTORUN N INFO` inspects the saved profile.
 - **WIDTH** selects 32-, 40-, or 80-column text.
 - **COLOR** includes 64 named colours and a chart.
 - **KEYREP** sets repeat rate and delay, with persistent BOOT defaults.
@@ -223,21 +225,21 @@ See the [BENCH technical reference](docs/BASIC_PROGRAMS_BENCH.md), [user manual]
 
 ## Official v15 disk images
 
-**Approved final disk allocation:** BOOT: 6 free granules; TOOLS: 46; BENCH: 6. The final BOOT upload preserves all 54 active file payloads. The two full HELP copies are the approved compact version.
+**Approved current disk allocation:** BOOT: 5 free granules; TOOLS: 46; BENCH: 6. AUTORUN INFO BOOT retains 54 active files; only AUTORUN.BAS and HELP.BAS changed. The TOOLS and BENCH full HELP updates remain on the [candidate branch](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/tree/candidate/autorun-info) until those disks are separately approved.
 
-**The owner-designated BOOT and TOOLS v15 attachments and the current BENCH FIX13 repository image are authoritative.** Each contains 184,320 bytes (40 tracks x 18 sectors x 256 bytes). Repository copies and extracted sources match the approved images. The v15 BENCH attachment and tag are pending synchronization.
+**The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and the TOOLS attachment are authoritative.** Each contains 184,320 bytes (40 tracks x 18 sectors x 256 bytes). Repository copies and extracted sources match the approved images. BOOT and BENCH release attachments and tag synchronization remain pending.
 
 | Disk | Files | Contents | Download |
 | --- | ---: | --- | --- |
-| **BOOT** | 54 | Core command environment, native editor, profiles, history and disk/cache drivers | [BOOT image](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BOOT.dsk) |
+| **BOOT** | 54 | Core command environment, native editor, profiles, history and disk/cache drivers | [BOOT image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) |
 | **TOOLS** | 17 | HELP, KEYPEEK, FIND/TYPE, disk checks, copy/install and file utilities | [TOOLS image](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) |
 | **BENCH** | 45 | Full-color XMM menu, eight BASIC programs, 16 X32 templates, native diagnostics and timed benchmarks | [BENCH image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) |
 
-**Authoritative disk SHA-256 checksums (BOOT/TOOLS release assets; BENCH FIX13 repository image):**
+**Authoritative disk SHA-256 checksums (BOOT/BENCH repository images; TOOLS release asset):**
 
 ```text
 EDB_v15_512k_boot.dsk
-990b08b28987ada7a137ef1df7696a44286de88325f6eb09e56c4285303dc7bf
+b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae
 
 EDB_v15_512k_tools.dsk
 4f0c097bb6d8b7119c374495c778ad83db793329119f85885d55c3bfa5d054f5
@@ -246,7 +248,7 @@ EDB_v15_512k_bench.dsk
 fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e
 ```
 
-**Distribution status:** BOOT and TOOLS release digests were verified previously. BENCH FIX13 repository image and extraction match the approved local image; the v15 BENCH attachment and tag remain at the preceding snapshot.
+**Distribution status:** BOOT and BENCH repository images match the approved images; TOOLS release attachment remains current. BOOT and BENCH release attachments and tag remain at preceding snapshots.
 
 The [`extracted/`](extracted/) tree contains 116 files extracted byte-for-byte from the current approved disk images. See [release synchronization status](docs/RELEASE_SYNC.md) before using the extracted code.
 
@@ -328,7 +330,7 @@ The project protocol is:
 
 Because EDB includes native code, tokenized BASIC and binary disk images, careful verification matters. Appropriate checks include BASIC token/linked-line structure, byte-for-byte source extraction, directory/FAT chain integrity, checksum comparisons, and clear separation of **static analysis** from **VCC-EDB / hardware runtime tests**.
 
-The current exact extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). The latest release assets remain untouched by this repository synchronization; BENCH FIX13 is the newly approved executable baseline.
+The current exact extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). The release assets remain untouched; AUTORUN INFO BOOT and BENCH FIX13 are the approved repository baselines.
 
 ## The spirit of EDB
 

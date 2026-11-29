@@ -1,10 +1,10 @@
 # Enhanced DOS BASIC (EDB) v15 - Official User Manual
 
-**Release synchronization status (2026-11-28):** BENCH FIX13 is the owner-approved authoritative repository baseline; its image and extracted payloads are synchronized. BOOT and TOOLS are unchanged. The v15 BENCH attachment is verified FIX11; use the current repository image until FIX13 attachment and tag synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
 
 **Platform:** Tandy Color Computer 3 with 512K RAM  
 **Edition:** Complete BASIC-program user handbook - 2026-11-27  
-**Baseline:** The owner-designated v15 BOOT and TOOLS release attachments remain authoritative. The approved BENCH FIX13 repository image supersedes the older BENCH release attachment. Repository and extracted source synchronization is verified.
+**Baseline:** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images supersede their older v15 attachments. The TOOLS attachment remains authoritative. Repository and extracted source synchronization is verified.
 
 **BENCH download:** [Official FIX13 repository image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) (SHA-256 `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`).
 
@@ -141,9 +141,16 @@ AUTORUN
 AUTORUN ON
 AUTORUN OFF
 AUTORUN 1
+AUTORUN 1 INFO
+AUTORUN ?
+HELP AUTORUN
 ```
 
 No argument displays current autorun status. ON/OFF updates the global launch flag. An explicit drive number from 0 to 3 edits that disk's `autorun.inf`, supplying an application name, width, colour and optional program to launch when `CD` selects that disk.
+
+`AUTORUN N INFO` (N = 0–3) displays the selected disk's VOL-style volume name and date suffix, then its saved application name, WIDTH, COLOR and launch program. INFO is read-only: no profile or volume file is created or edited, no program is launched, and the current drive and global autorun state are preserved. Missing/unreadable profiles and unavailable disks are reported. The boot drive displays its volume and reports no autorun. `AUTORUN ?` and `HELP AUTORUN` provide the updated syntax on the approved BOOT disk.
+
+The TOOLS and BENCH full HELP updates remain on the [candidate branch](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/tree/candidate/autorun-info) until those disks are separately approved.
 
 The BOOT drive cannot be configured with this edit mode. **When AUTORUN is enabled, a subsequent CD can start another program.** Use `AUTORUN OFF` before disk exploration when you do not want automatic launches.
 
@@ -1017,7 +1024,7 @@ A safe habit for valuable programs is **save to a new name, reload, inspect, and
 | Situation | Recommended action |
 | --- | --- |
 | `CD TOOLS` cannot locate a volume | Use `CD ALL`, `DIR`, and `VOL`; check which drives or playlist are actually mounted. |
-| A disk command unexpectedly launches a program | Inspect `AUTORUN` and the disk's autorun.inf; use `AUTORUN OFF` for manual navigation. |
+| A disk command unexpectedly launches a program | Inspect `AUTORUN` and `AUTORUN N INFO`; use `AUTORUN OFF` for manual navigation. |
 | A loaded program disappears after WIDTH or DIR | Those BASIC utilities can end using `NEW` or replace the in-memory program. Save first. |
 | `DISKCOPY` or `INSTALL` stops with swap files present | Preserve the image and its journal/temp files. Do not delete them until recovery state has been examined. |
 | `CHKDSK` reports crosslinks or loops | Back up the disk before `REPAIR`; treat recovery as best effort. |

@@ -1,6 +1,6 @@
 # EDB v15 release synchronization
 
-**Owner-designated authority (2026-11-28):** BOOT and TOOLS remain the verified v15 attachments. BENCH FIX13 is the authoritative [repository image](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk). GitHub metadata confirms the previous FIX11 attachment is published; FIX13 attachment replacement and tag synchronization are pending. The table records the current release attachment digests, not the new BENCH baseline.
+**Owner-designated authority (2026-11-28):** AUTORUN INFO [BOOT](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) and BENCH FIX13 are the approved repository images; TOOLS remains the verified v15 attachment. BOOT and BENCH release assets and tag require synchronization. The table lists existing release attachment digests, not the newer baselines.
 
 | Asset | SHA-256 |
 | --- | --- |
@@ -24,7 +24,7 @@ Sockmaster's original 60-tick interpreted BASIC loop runs four times without pri
 
 **Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
 
-At the preceding synchronization, all three uploaded binaries matched their release hashes and repository/extraction. After the FIX11 promotion, only BOOT and TOOLS retain that exact release-attachment equivalence. BENCH's updated root image and extraction are verified separately. The v15 attachment and tag require a separate update; do not treat the GitHub-generated source archives or old BENCH attachment as the FIX11 baseline.
+Historically all three uploaded binaries matched their release hashes and repository/extraction. Currently only TOOLS retains that exact release-attachment equivalence; the approved BOOT and BENCH root images and extraction are verified separately. Their release attachments and tag require a separate update.
 
 ## Approved compact HELP and final BOOT upload
 
@@ -59,3 +59,12 @@ Only SMBENCH.BAS and XMSHOW.BAS changed relative to the immediately preceding BE
 - Current BENCH Git blob SHA: `d78bbfe7d787e3ed5a5e08ec3acd7fa3e8d3c8d9`
 - [Current repository BENCH download](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk)
 - FIX13 release attachment and tag synchronization pending.
+
+## Approved AUTORUN INFO BOOT baseline
+
+AUTORUN N INFO (N = 0–3) shows VOL-style volume information followed by the stored application name, WIDTH, COLOR and launch program, without writing or launching anything. AUTORUN ? and HELP AUTORUN are updated locally on BOOT. The matching TOOLS/BENCH HELP changes remain on the candidate branch pending approval.
+
+- SHA-256: `b2f5b929ca4f3dd6bb7dd0fc00427625c4297a59255004f68ee9991aa1f9e5ae`
+- Git blob: `ecf236d143a6b45695735f8c2794e1960f09dc72`
+- [Current BOOT download](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk)
+- 184,320 bytes; 54 files; five free granules (73–77). Only AUTORUN.BAS and HELP.BAS changed; the other 52 BOOT payloads and the official TOOLS/BENCH images are unchanged. Static checks passed; no new emulator/runtime tests were performed during publication. BOOT release attachment replacement and tag synchronization are pending.

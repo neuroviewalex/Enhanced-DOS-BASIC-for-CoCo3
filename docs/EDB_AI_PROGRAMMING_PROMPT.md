@@ -1,6 +1,6 @@
 # Enhanced DOS BASIC v15 — AI Application Development Prompt
 
-**Release synchronization status (2026-11-28):** BENCH FIX13 is the owner-approved authoritative repository baseline; its image and extracted payloads are synchronized. BOOT and TOOLS are unchanged. The v15 BENCH attachment is verified FIX11; use the current repository image until FIX13 attachment and tag synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
 
 **Purpose:** Copy the text under **MASTER PROMPT** into a new ChatGPT conversation. It instructs the AI to develop applications for the user's installed EDB environment using verified EDB sources, rather than assuming generic Color BASIC behavior.
 
@@ -105,3 +105,7 @@ When I describe an app, **start by identifying the appropriate EDB examples and 
 
 
 **Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+
+## AUTORUN inspection (approved BOOT)
+
+`AUTORUN N INFO` (N = 0–3) displays VOL-style volume information and the saved application name, WIDTH, COLOR and program. Keep INFO strictly read-only; do not substitute CD or standalone VOL, since CD can launch a program and VOL can create volume.inf. Preserve the edit mode and ON/OFF paths. Updated BOOT help: `AUTORUN ?` and `HELP AUTORUN`.

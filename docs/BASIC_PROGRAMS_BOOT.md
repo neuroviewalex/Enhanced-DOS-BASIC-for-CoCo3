@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BOOT Disk
 
-**Release synchronization status (2026-11-28):** BENCH FIX13 is the owner-approved authoritative repository baseline; its image and extracted payloads are synchronized. BOOT and TOOLS are unchanged. The v15 BENCH attachment is verified FIX11; use the current repository image until FIX13 attachment and tag synchronization. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization status (2026-11-28):** The approved AUTORUN INFO BOOT and BENCH FIX13 repository images and extracted payloads are synchronized. TOOLS is unchanged. The v15 BOOT and BENCH attachments and tag are older snapshots; use the repository images until release synchronization. See [release synchronization status](RELEASE_SYNC.md).
 
 **Coverage:** All 26 `.BAS` directory entries in the promoted v15 BOOT disk, including the literal file named `*.BAS`.  
 **Method:** Inspected the tokenized BASIC source in `extracted/boot/` and identified command paths, local GOSUB routines, dependencies and side effects.  
@@ -15,7 +15,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 | --- | --- | --- |
 | [\*.BAS](#bas---boot-entry-stub) | Detect boot environment, select width, load BOOT.DRV | Startup stub |
 | [ADMIN.BAS](#adminbas---administrator-profile) | Administrator profile and login | Configuration |
-| [AUTORUN.BAS](#autorunbas---per-disk-autorun) | Enable autorun, edit disk launch profile | Configuration |
+| [AUTORUN.BAS](#autorunbas---per-disk-autorun) | Enable autorun, inspect or edit disk launch profile | Configuration |
 | [CD.BAS](#cdbas---drive-and-volume-navigation) | Select drive/volume, playlist search and launch | Command / dispatcher |
 | [COLOR.BAS](#colorbas---text-colour-and-palette) | Select foreground/background, colour chart | Display command |
 | [CPUID.BAS](#cpuidbas---hardware-identification) | Display cached hardware identity | Dispatcher |
@@ -71,12 +71,17 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
     AUTORUN OFF
     AUTORUN 0
     AUTORUN 1
+    AUTORUN N INFO
+    AUTORUN ?
+    HELP AUTORUN
 
 **Use:** Queries or enables/disables CD-triggered autorun. Drive number 0-3 opens that disk's `autorun.inf` profile editor; editing the BOOT drive is explicitly refused.
 
-**Internal routines:** 9000-9080 normalize configuration text; 9200-9260 verify the four profile lines written back; 60000-60060 HELP convention. Main command parsing occupies 5-80; profile editing 120-310.
+`AUTORUN N INFO` (N = 0–3) displays the selected disk's VOL-style volume name and date suffix, then its saved application name, WIDTH, COLOR and launch program. INFO is read-only: no profile or volume file is created or edited, no program is launched, and the current drive and global autorun state are preserved. Missing/unreadable profiles and unavailable disks are reported. The boot drive displays its volume and reports no autorun. `AUTORUN ?` and `HELP AUTORUN` provide the updated syntax on the approved BOOT disk.
 
-**Dependencies and effects:** Flag `$5FDD` controls global autorun; `autorun.inf` supplies application name, WIDTH, COLOR and launch program; `CD.BAS` interprets these when switching disks. Saves a disk file and temporarily switches drives. **A CD operation can launch a program automatically while autorun is on.**
+**Internal routines:** 9000-9080 normalize configuration text; 9200-9260 verify the four profile lines written back; 7000-7030 distinguish INFO from edit mode; 7100-7230 implement read-only volume/profile access and cleanup; 50000-50050 reuse VOL.BAS name formatting; 60000-60060 display local help. Main command parsing occupies 5-80; profile editing 120-310.
+
+**Dependencies and effects:** Flag `$5FDD` controls global autorun; `autorun.inf` supplies application name, WIDTH, COLOR and launch program; `CD.BAS` interprets these when switching disks. Edit mode saves a disk file and temporarily switches drives; INFO uses drive-qualified input files and does not switch drives. VOL.BAS is unchanged. **A CD operation can launch a program automatically while autorun is on.**
 
 ## CD.BAS - Drive and volume navigation
 
