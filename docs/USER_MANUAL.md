@@ -14,6 +14,8 @@ The authoritative text is versioned in GitHub alongside the verified source extr
 
 
 
+**Companion application engineering report:** [Star Bridge — Real-Time Digital Audio Engine](STAR_BRIDGE_AUDIO_ENGINE.md) describes the four-channel native software mixer, resident audio sprites, buffered FX02 disk streaming, original CoCo DAC output and the GATE8B warp demo. It covers an accelerated VCC-EDB application (125.28 MHz native 6309, 8 MiB), not a new command or requirement of the three core 512K EDB release disks.
+
 ## Contents
 
 1. [Getting started](#1-getting-started)
