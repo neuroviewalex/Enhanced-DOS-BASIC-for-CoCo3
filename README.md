@@ -10,6 +10,12 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 
 [**Official v15 User Manual**](docs/USER_MANUAL.md) | [**BASIC program and function reference**](docs/BASIC_PROGRAM_REFERENCE.md) | [**Download v15**](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15)
 
+### Star Bridge — real-time digital audio
+
+Star Bridge demonstrates a persistent native four-channel PCM software mixer under EDB v15 on VCC-EDB: non-blocking resident audio sprites, buffered disk-streamed audio mixed with resident voices, GIME/FIRQ timing and output through the original CoCo 3 six-bit DAC. The application targets a 125.28 MHz native Hitachi 6309 with 8 MiB expanded RAM; no additional sound hardware is required. The GATE8B warp demo uses cached audio and animation; disk-streamed audio mixing is separately demonstrated.
+
+[**Read the complete Star Bridge audio engine technical report**](docs/STAR_BRIDGE_AUDIO_ENGINE.md).
+
 ## Project overview
 
 | Area | Capabilities |
