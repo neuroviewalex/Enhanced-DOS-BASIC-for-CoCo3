@@ -1,380 +1,387 @@
-# Star Bridge — Real-Time Digital Audio Engine
+# Enhanced DOS BASIC — Native Real-Time Polyphonic PCM Audio Engine
 
 **Technical architecture and capabilities report**  
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
-**Target configuration:** Hitachi 6309 native mode, 125.28 MHz, 8 MiB expanded RAM  
-**Application reference:** owner-approved Star Bridge GATE8B baseline, December 3, 2026
+**Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
+**Updated:** December 4, 2026
 
-## 1. Executive summary
+## 1. Overview
 
-Star Bridge implements a persistent, non-blocking, four-channel software PCM audio engine. It can mix three memory-resident audio voices with one buffered disk-streamed voice, or play four resident voices, while foreground BASIC continues executing. The application controls the native sound engine rather than calculating samples itself.
+A native, persistent four-voice digital sound engine has been developed for applications running under Enhanced DOS BASIC. It provides concurrent PCM playback, resident audio sprites, looping sounds, independent voice control, dynamic software gain, and priority mixing while foreground BASIC continues executing.
 
-The entire output path uses the original CoCo 3 six-bit DAC. No additional sound card, Orchestra-90 cartridge, sound coprocessor, hardware mixer, additional DAC or audio DMA engine is required. The enhanced CPU and expanded RAM of VCC-EDB are essential resources for this particular implementation; the complete engine and game are not claimed to run equivalently on a stock-speed physical CoCo 3.
+The engine performs mixing in software and sends the result through the original Color Computer 3 six-bit DAC. No additional sound card, hardware mixer, sound coprocessor, audio DMA engine, or additional DAC is required.
 
-| Property | Value |
+The accelerated 6309 and expanded memory of the VCC-EDB environment make the demonstrated configuration practical. Star Bridge is a working application of the engine, but the underlying audio architecture is not specific to that game.
+
+| Specification | Value |
 | --- | --- |
 | Independent software voices | 4 |
-| Target output rate | 11,040 samples/sec |
-| Physical output | 6-bit mono, 64 amplitude levels |
-| Maximum source sample processing | 44,160 samples/sec |
-| Audio driver | SBAUDIO.DRV |
+| Resident sample precision | Unsigned 8-bit mono PCM |
+| Mixer accumulation | Signed 16-bit |
+| Final output | 6-bit mono DAC, 64 levels |
+| Nominal output sample rate | 11,040 Hz |
+| Maximum simultaneous source-sample throughput | 44,160 samples/sec |
 | Timing | GIME timer / FIRQ |
-| Media | FX02 packed PCM, resident audio sprites, buffered disk stream |
-| Target CPU | 125.28 MHz Hitachi 6309, native mode |
-| Target RAM | 8 MiB |
+| Native driver | SBAUDIO.DRV |
+| Demonstrated resident PCM cache | 409,600 bytes (400 KiB) |
+| Audio sources | Cached PCM sprites; earlier demonstrated buffered FX02 streaming |
+| Target processor | Accelerated Hitachi 6309 |
+| Target memory | 8 MiB expanded RAM |
 | Additional sound hardware | None |
 
-## 2. System architecture
+The eight-bit sample path is an application-level native audio subsystem, not a new physical DAC and not a new built-in BASIC command in the official EDB BOOT/TOOLS/BENCH release.
+
+## 2. Architecture
 
 ```text
-                    STAR BRIDGE / EDB v15
-           Game state / graphics / mouse / animation
-                            |
-                   Native audio control
-                            |
-           +----------------+----------------+
-           |                                 |
-   Resident audio sprites              Disk FX02 source
-   Expanded-memory cache               Read / decode / refill
-           |                                 |
-           |                          Ping-pong buffers
-           +----------------+----------------+
-                            |
-                Four independent PCM voices
-                  CH0   CH1   CH2   CH3
-                            |
-                   Native 6309 FIRQ mixer
-              Center / attenuate / sum / clamp
-                            |
-                       PIA $FF20
-                            |
-                   Original 6-bit DAC
-                            |
-                       Mono output
+                         EDB application
+                 BASIC / native application logic
+                               |
+                    Playback requests and state
+                               |
+            +------------------+------------------+
+            |                                     |
+      Resident PCM assets                  Disk audio source
+      Expanded-memory cache                FX02 read / decode
+            |                               Ping-pong buffers
+            +------------------+------------------+
+                               |
+                     Four virtual PCM voices
+                   CH0    CH1    CH2    CH3
+                    |      |      |      |
+                    +-- independent gain-+
+                               |
+                    Signed 16-bit accumulation
+                               |
+                       Final DAC quantization
+                               |
+                           PIA $FF20
+                               |
+                       Original six-bit DAC
+                               |
+                           Mono output
 ```
 
-The architecture separates three different kinds of work:
+There are three distinct responsibilities:
 
-- **Foreground control:** BASIC issues playback requests, handles the game state, and monitors completion.
-- **Producer work:** file reading, FX02 decoding, sample caching and buffer replenishment prepare the audio data.
-- **Real-time consumer:** the interrupt-driven native mixer consumes ready samples and drives the DAC at a consistent rate.
+- **Foreground control:** BASIC or native application code requests sounds, changes voice state and responds to completion.
+- **Producer:** asset loading, decoding, caching and stream-buffer replenishment prepare PCM for consumption.
+- **Real-time consumer:** a native interrupt-driven mixer retrieves samples, applies gain, combines voices and updates the DAC.
 
-These are concurrent responsibilities on one emulated CPU, not parallel hardware threads. Non-blocking playback does not mean that every disk operation or asset preload is instantaneous.
+These activities share one CPU; they are not parallel hardware threads. Cached playback is non-blocking from the application's perspective, but media loading and buffer servicing still require CPU time and timely scheduling.
 
-## 3. Driving the original DAC
+The diagram includes the previously demonstrated disk-streaming architecture alongside the current resident architecture. The latest eight-bit resident mixer has been exercised in an interactive application; full regression of the earlier streaming path against that exact mixer remains a separate verification task.
 
-The CoCo does not possess a dedicated multi-voice PCM sound chip. Its CPU must explicitly supply each DAC value through the peripheral interface adapter (PIA). The six DAC data bits are bits 7 through 2 of register `$FF20`.
+## 3. Original CoCo audio hardware
+
+The CoCo DAC does not independently mix voices or play PCM from memory. Software must supply each output sample through the peripheral interface adapter (PIA).
 
 ```text
 PIA $FF20
+
 Bit:    7   6   5   4   3   2   1   0
         D5  D4  D3  D2  D1  D0  -   -
         |___________________|
-                6-bit DAC
+               Six-bit DAC
 ```
 
-A sample in the range 0–63 is shifted left by two bits for the DAC data field. The final hardware operation is conceptually:
+An output sample in the range 0–63 occupies bits 7–2. A prepared output byte can conceptually be written with:
 
 ```asm
-; A contains the prepared PIA output value.
 STA $FF20
 ```
 
-This is illustrative, not the complete driver routine: the PIA must be configured for DAC output, audio routing must be correct, and non-DAC PIA functions must be respected. The six bits are written in parallel in a byte store, not transmitted serially.
+This is illustrative rather than a complete hardware initialization routine. The PIA must be configured correctly, the audio routing selected appropriately, and unrelated register functions respected.
 
-The engine does not replace the DAC or bypass it. It calculates a new mixed amplitude and explicitly writes that amplitude to the original audio interface approximately 11,040 times per second.
+All four virtual voices are combined into one amplitude before this store. The output remains mono, with 64 physical amplitude levels. Higher internal precision improves the calculation of the final value; it does not create additional physical DAC bits.
 
-## 4. GIME-timed FIRQ playback
+## 4. GIME-timed interrupt playback
 
-Instead of monopolizing the CPU with a cycle-counted playback loop, the engine uses the GIME timer to generate Fast Interrupt Requests (FIRQ). The nominal sampling interval is 90.58 microseconds.
+The GIME timer generates Fast Interrupt Requests (FIRQ) at approximately the audio sample rate. At 11,040 Hz, the nominal interval between samples is 90.58 microseconds.
 
-A mixer interrupt conceptually performs these steps:
+A mixer interrupt conceptually:
 
-1. Interrupt foreground execution and preserve the necessary CPU state.
-2. Obtain the next PCM sample from each active voice.
-3. Center each unsigned sample around the silence level and apply its volume attenuation.
-4. Accumulate all active voices in a sufficiently wide signed representation.
-5. Saturate the result to the six-bit DAC range and prepare the PIA output.
-6. Write the mixed value to the DAC.
-7. Update voice positions, lengths, loop/completion state and buffer handoff as required.
-8. Restore the required CPU and mapping state, and resume foreground execution.
+1. Preserves the required CPU and memory-mapping state.
+2. Fetches the next sample from each active voice.
+3. Centers unsigned PCM around its silence value.
+4. Applies independent fixed-point gain.
+5. Accumulates the signed contributions in a 16-bit representation.
+6. Limits and quantizes the result for the six-bit DAC.
+7. Updates voice position, length and loop/completion state.
+8. Restores the required machine state and returns to foreground execution.
 
-The GIME timer supplies the sample clock; the CPU speed supplies the available calculation budget. The audio rate is not deliberately increased when CPU execution is accelerated.
+The GIME timer determines the playback cadence; the accelerated CPU provides the calculation budget. File reads and expensive signal processing are not performed for every sample in the interrupt handler.
 
-FIRQ must remain bounded. In particular, file reads and decoding are not performed for every output sample in the time-critical mixing path. Foreground services prepare the samples before their deadlines.
+The earlier verified timer configuration used the fast GIME clock and timer value $0143, corresponding to approximately 11,048 Hz with +1 timer behavior. The 11,040 Hz figure used throughout this report is the nominal asset and design rate. Actual timing is subject to the timer implementation and interrupt servicing.
 
-An earlier EDB verification record documents the fast GIME clock, a timer value of $0143 and a nominal 11,047.983 Hz under +1 timer behavior. This explains the approximately 11,048 Hz class of observed playback; it is not a fresh register-level audit of SBAUDIO.DRV.
+## 5. Eight-bit PCM and signed 16-bit mixing
 
-## 5. Four independent digital PCM voices
+The resident engine retains one unsigned eight-bit sample per byte. Its silence midpoint is 128. Each voice is centered and scaled before summation.
 
-Each virtual channel has its own playback position and lifecycle. Conceptually its state includes a source location or bank, remaining sample count, active flag, volume, and loop/completion control. One voice can finish or restart without forcing the other voices to stop.
-
-The mixing principle, with unsigned six-bit source samples S and linear gain V, is:
+Conceptually, for source samples S and linear gains G:
 
 ```text
-M = sum(V[i] * (S[i] - 32))  for each active voice i
-DAC = clamp(M + 32, 0, 63)
+x[i] = S[i] - 128
+m    = sum(G[i] * x[i])       for each active voice
+y    = clamp(m, -128, 127)
+DAC  = clamp(round((y + 128) / 4), 0, 63)
 ```
 
-This describes the mathematical intent, not the driver's exact fixed-point implementation or attenuation table.
+This is an explanatory model of the signal path, not the exact fixed-point instruction sequence or rounding convention of SBAUDIO.DRV.
 
-Centering before addition is important: simply adding unsigned samples would add their DC offsets and rapidly exhaust the DAC range. Saturation prevents wraparound; appropriate per-voice attenuation provides headroom and reduces audible clipping when several sounds overlap.
+The benefit of wider intermediate precision is particularly important at low volume. If audio is reduced to six bits before attenuation, some useful amplitude information has already been discarded. Keeping eight-bit samples through gain processing and accumulating in sixteen bits allows the mixer to choose the final six-bit output after combining all active contributions.
 
-At full utilization, four source samples are processed for each DAC update: 44,160 source samples/sec at the nominal sampling rate. The DAC still outputs only 11,040 mixed samples/sec, in mono. Four virtual voices do not imply four physical audio outputs or an increase in DAC bit depth.
+Four full-scale centered eight-bit samples can sum to a range of -512 through +508 before attenuation; a signed 16-bit accumulator provides sufficient numerical range for that sum. This does not remove the need for output headroom.
 
-An illustrative voice allocation is:
-
-| Voice | Possible assignment |
+| Stage | Representation |
 | --- | --- |
-| CH0 | Looping engine ambience |
-| CH1 | Computer/interface effects |
-| CH2 | Alarms or weapons effects |
-| CH3 | Streamed dialogue or cinematic soundtrack |
+| Resident source | 8-bit unsigned |
+| Centering and gain | Signed fixed-point processing |
+| Combination | 16-bit signed accumulation |
+| Final output | Saturated and quantized to 6-bit DAC |
 
-These are example assignments, not a mandatory mapping or a claim that all these sounds are present in the GATE8B demo.
+Output limiting prevents arithmetic wraparound. Sensible voice gain and offline level preparation remain essential: arbitrary full-scale combinations can still saturate, and saturation is not equivalent to distortion-free mixing.
 
-## 6. FX02 digital audio format
+At maximum four-voice utilization, the mixer processes 44,160 source samples per second and emits 11,040 combined samples per second. Those are source-processing and output-rate figures respectively, not four physical sound channels.
 
-FX02 stores mono unsigned six-bit PCM at a nominal 11,040 Hz. Its packed payload uses four six-bit samples in three bytes.
+## 6. Independent software voices and dynamic gain
+
+Each virtual voice has an independent playback lifecycle. Its state includes a source location, sample position, remaining length, active state, gain, and loop or completion behavior as applicable.
+
+A resident sound can be triggered without restarting other voices. A continuous loop can remain active while short effects begin and finish independently.
+
+Typical assignments include:
+
+| Voice | Example function |
+| --- | --- |
+| CH0 | Persistent background ambience |
+| CH1 | Interface and interaction sounds |
+| CH2 | High-priority effects |
+| CH3 | Secondary effects or other audio |
+
+These are application choices rather than mandatory channel assignments for all EDB software.
+
+### Priority mixing and automatic ducking
+
+The engine can adjust the gain of a lower-priority voice while a high-priority voice is active. This is commonly called audio ducking.
 
 ```text
-4 samples x 6 bits = 24 bits = 3 bytes
+Time ---------------------------------------------------->
+
+Priority effect        [========== playback ==========]
+
+Normal ambience  ======\                              /======
+                        \____________________________/
+
+DAC output       -------- combined continuous signal --------
+```
+
+The ambience voice continues advancing during attenuation; it need not be stopped and restarted. The demonstrated implementation smoothly reduces its gain, maintains the reduced level through the high-priority sound, and restores the original level afterward.
+
+In the demonstrated configuration, the background gain changes from 128 to 32 during the priority effect: a factor of one quarter, approximately -12.04 dB in amplitude. The gain transitions are ramped rather than applied as abrupt discontinuities. Different applications may choose different gain policies.
+
+Priority ducking improves the relative prominence of important sounds and preserves headroom. It is separate from limiting at the final output stage.
+
+## 7. Expanded-memory caching and audio sprites
+
+Frequently used sounds are predecoded into expanded-memory banks. An audio sprite is an independently addressable region of that PCM data, described by its source location and sample length.
+
+```text
+Original recording
+       |
+Offline conversion / disk storage
+       |
+Load into expanded RAM
+       |
+Resident PCM sprite bank
+       |
+Trigger, loop, stop or monitor an individual voice
+       |
+Real-time mixer
+```
+
+Once an asset is cached, triggering it does not require reopening its file. This reduces latency and competition for disk access. It also allows persistent background audio, effects and visual assets to coexist.
+
+The demonstrated eight-bit resident configuration contains 409,600 bytes of PCM across three cache regions. At one byte per sample and 11,040 samples/sec, that capacity is equivalent to about 37.10 seconds of distinct mono sample data if entirely occupied by audio. It does not limit the total playback duration: looping and repeated triggering reuse samples.
+
+The expanded-memory architecture avoids placing the entire audio library inside conventional BASIC program space. Native bank access must preserve the foreground memory mappings and the protected execution workspace.
+
+## 8. FX02 packed audio format
+
+FX02 is an established six-bit mono PCM disk format used in the earlier EDB audio work. It packs four six-bit samples into three bytes.
+
+```text
+4 samples × 6 bits = 24 bits = 3 bytes
 ```
 
 | Property | Value |
 | --- | --- |
 | Typical extension | .FX |
-| Source channels | Mono |
-| Target rate | 11,040 Hz |
-| Resolution | 6 bits |
-| Unpacked PCM data rate | 11,040 bytes/sec (one byte per sample) |
-| Packed payload rate | 8,280 bytes/sec |
-| Payload size reduction | 25% |
-| Nominal Nyquist frequency | 5,520 Hz |
-| EDB random-record convention | 255 bytes where applicable |
-
-A full 255-byte packed payload record can contain 340 samples. Header, indexing, padding and final-record handling are separate from the raw payload calculation; asset containers need not all have the same overhead.
-
-Native decoding expands packed samples before real-time consumption. This reduces disk storage without imposing a full file decoder on every DAC interrupt.
-
-### Offline conversion and sound quality
-
-The original source may be high-resolution PCM. Conversion can include mono downmix, anti-alias filtering, resampling, level compensation and six-bit quantization before FX02 packing.
-
-For speech, our documented special processing pipeline additionally uses a steep elliptic low-pass (flat through 5 kHz, stopband target by 5.4 kHz), gentle 1.45:1 downward expansion, STFT spectral subtraction, a 150 Hz high-pass and a broad +2 dB presence boost near 2 kHz. This improves intelligibility within a limited sample rate and bit depth. These are documented voice-processing settings, not a claim that every current game asset uses identical filtering.
-
-Expensive signal processing is carried out offline; the runtime focuses on decoding, mixing and timely output.
-
-## 7. Audio sprites and persistent expanded-memory caching
-
-An audio sprite is a discrete, predecoded sound identified by its memory location and sample count. Frequently used effects are loaded and decoded once, then retained in expanded memory for rapid triggering.
-
-```text
-FX02 on disk -> native decode -> resident sample bank
-                                       |
-                          trigger a voice on demand
-                                       |
-                                    mixer
-```
-
-Playback of an already resident sprite does not require reopening or rereading its file. This reduces trigger latency and disk contention. A looping ambience can persist while other voices play independent short effects.
-
-An earlier documented indexed effects bank contains 37,060 decoded samples, approximately 36.2 KiB of sample bytes, with a 40 KiB allocation reported in development records. It illustrates the technique; it is not an inventory of every current GATE8B sound.
-
-The CoCo MMU and expanded-memory services make it possible to retain substantial audio assets outside conventional BASIC program memory. The driver must manage bank access without corrupting the foreground application's memory mappings.
-
-## 8. Double-buffered disk streaming
-
-Longer sounds need not be resident in their entirety. The demonstrated streaming path reads packed FX02 data from disk, decodes it and deposits samples into two alternating 8 KiB buffers in expanded RAM (16 KiB total).
-
-```text
-Phase A: Disk -> refill B     A -> mixer
-Phase B: Disk -> refill A     B -> mixer
-                         repeat until EOF
-```
-
-At one decoded byte per sample and the nominal rate, a full 8 KiB buffer represents about 742 ms of playback; both full buffers together represent 1.484 seconds of audio capacity. Actual refill margin depends on when the refill is scheduled, the remaining valid samples and disk latency.
-
-The consumer reads the active buffer while the producer replenishes the other. A buffer is handed over only when its valid data is ready. End-of-file handling must distinguish the valid final samples from unused buffer space. Buffer underruns occur when the next samples are not ready in time.
-
-In the documented STREAM FIX4 configuration, the two buffer banks were 141 and 142. That is a configuration detail of that streaming test, not a guarantee of permanent bank assignments in every application build.
-
-This avoids requiring a disk sector read at each 90.58-microsecond audio deadline. It does not eliminate disk throughput or scheduling constraints.
-
-## 9. Mixing streamed and resident audio simultaneously
-
-A disk stream is another source for the same four-voice mixer, not an independent driver fighting for the DAC.
-
-```text
-Time ---------------------------------------------------->
-
-Resident engine   =======================================
-Resident UI             ==           ==         ==
-Resident alarm                 ========             ====
-Disk audio         =====================================
-
-Mixed DAC output  =======================================
-Foreground BASIC  ---------------------------------------
-```
-
-A resident engine loop, interface sound, alarm and streamed dialogue can overlap. The mixer consumes the next available sample from each active source and combines all of them before output. BASIC can continue processing events between interrupts; the producer service must still meet its refill deadlines.
-
-The demonstrated configuration is **one disk stream mixed with resident audio voices**, not four separately streamed files. More simultaneous disk sources would require further scheduling, buffering and validation.
-
-## 10. Why the 125.28 MHz 6309 matters
-
-| Configuration | Nominal CPU cycles per 11,040 Hz sample |
-| --- | ---: |
-| Original CoCo 3, 0.895 MHz | 81 |
-| Original CoCo 3, 1.79 MHz | 162 |
-| VCC-EDB, 125.28 MHz | 11,348 |
-
-The accelerated configuration has approximately 70 times the theoretical cycle budget of a stock high-speed CoCo 3. Native-mode 6309 execution, this additional processing budget and expanded RAM make the architecture practical alongside BASIC, mouse handling and animated viewscreens.
-
-These are theoretical cycles available between sample deadlines, not measured mixer instruction costs or a guarantee of host real-time performance. A stock system might support a smaller or slower software mixer, but equivalent full-game operation has not been demonstrated there.
-
-The important distinction is that the original sound interface remains unchanged: increased computation, rather than a new sound chip, supplies the virtual voices.
-
-## 11. Audio and mouse contention
-
-The original CoCo DAC also participates in analog joystick measurement. Mouse/joystick routines can contend with sound output or introduce interrupt latency, depending on the input path.
-
-At this sampling frequency a delay of only a fraction of a millisecond can cause missed DAC updates. When an update is delayed, the previous DAC voltage may be held too long, producing waveform distortion even when the streaming buffers contain sufficient samples.
-
-Thus two separate failure classes must be considered:
-
-| Failure | Cause |
-| --- | --- |
-| Streaming underrun | Next valid PCM samples are not available at the buffer handoff |
-| Extended sample hold | DAC output update is late, despite data potentially being available |
-
-The STREAM FIX5 development report records correction of the mouse-related timing distortion while retaining high-resolution mouse operation. The exact register/instruction-level correction has not been independently re-audited for this document.
-
-## 12. What happens in the Star Bridge GATE8B demo
-
-The current owner-approved baseline uses cached warp audio with cached animation in the Engineering station. Its behavior illustrates the native audio engine operating concurrently with a real graphical application.
-
-| WARPIN.FX property | Recorded value |
-| --- | --- |
-| File size | 33,146 bytes |
-| Decoded sample count | 44,184 |
 | Nominal sample rate | 11,040 Hz |
-| Resolution | 6-bit PCM |
-| Nominal duration | 4.002 seconds |
-| Playback | Cached, non-blocking, one-shot |
+| Encoded precision | 6-bit unsigned mono |
+| Unpacked sample rate | 11,040 bytes/sec |
+| Packed payload rate | 8,280 bytes/sec |
+| Payload reduction | 25% |
+| Nominal Nyquist frequency | 5,520 Hz |
 
-The audio sequence works as follows:
+A 255-byte packed payload record holds 340 samples. Headers, indexing, record padding and final-record handling are additional format concerns.
 
-1. Star Bridge maintains the Engineering interface, mouse interaction and ship game state.
-2. On warp engagement, the game initiates the animated viewscreen and triggers the cached WARPIN.FX asset.
-3. The interrupt-driven mixer continues sample playback while foreground code advances the visual sequence.
-4. The foreground application monitors actual audio completion rather than relying solely on an arbitrary four-second delay.
-5. When the sound finishes, the viewscreen returns to Engineering, equivalent to the manual N return action. The ship remains at warp.
+Packed samples are decoded before real-time consumption. FX02's original six-bit storage remains distinct from the newer eight-bit resident PCM path: expanding a six-bit sample into a byte does not recreate the two bits lost during the original quantization. The higher-precision resident assets are therefore best prepared directly from original higher-resolution recordings.
+
+## 9. Double-buffered streaming
+
+Earlier native streaming development demonstrated long-form FX02 audio playback without requiring the complete recording to be resident at once.
+
+Two alternating 8 KiB decoded PCM buffers were used in expanded RAM:
 
 ```text
-                   Warp engagement        Audio completion
-                         |                       |
-Warp state               ==================================>
-Viewscreen               [ cached warp animation ] -> ENG
-WARPIN.FX                [ 44,184 PCM samples    ] -> done
-Application/game state   ---------------------------------->
-                         0                       ~4.002 s
+Phase A:    Disk / decoder ---> Buffer B
+            Buffer A ---------> Mixer / DAC
+
+Phase B:    Disk / decoder ---> Buffer A
+            Buffer B ---------> Mixer / DAC
+
+Repeat until the final valid sample is consumed.
 ```
 
-The actual elapsed time depends on the hardware timer behavior, scheduling and completion observation; 4.002 seconds is the nominal sample-count duration.
+At one decoded byte per sample, an 8 KiB buffer represents approximately 742 ms at the nominal sample rate. Two full buffers hold approximately 1.484 seconds of samples. The effective refill deadline depends on the remaining active samples and when replenishment starts.
 
-A concurrent STARLOAD.FX playback test was also recorded. This is a test case, not a claim that STARLOAD.FX must always play during normal warp engagement.
+A producer fills the inactive buffer while the consumer reads the active one. The handoff must account for valid sample count, end-of-file, and readiness. The interrupt handler consumes prepared PCM rather than reading disk sectors.
 
-**Important:** GATE8B's warp demonstration uses cached audio and cached animation. The engine's ability to mix disk-streamed audio with resident audio has been demonstrated separately. Simultaneous continuous disk streaming of both animation and audio is a distinct integration workload and is not claimed to be verified by the current warp demo.
+### Mixed streaming and resident playback
 
-## 13. Verification and reported results
+The demonstrated streaming arrangement used one disk-streamed voice alongside resident PCM voices, combined through the same DAC mixer. It did not require a separate hardware output path.
 
-The following results are from the recorded Star Bridge development tests and owner acceptance, not a new emulator run or source disassembly performed for this publication.
+This supports a useful architecture for long speech, briefings, music or other continuous material together with cached effects. Four independently streamed disk files have not been established as a supported configuration. The latest higher-precision resident implementation and the earlier streaming demonstration are separate verification scopes.
 
-| STREAM FIX5 test/property | Recorded result |
+## 10. Offline signal preparation
+
+The final physical DAC has only 64 possible output levels, so asset preparation is important. High-resolution source recordings can be processed before conversion to the runtime sample format.
+
+A typical offline pipeline is:
+
+```text
+Source WAV
+   |
+Mono downmix and DC-offset management
+   |
+Anti-alias filtering and resampling to 11,040 Hz
+   |
+Source-specific noise reduction / equalization
+   |
+Gain preparation and peak limiting
+   |
+Loop or endpoint conditioning
+   |
+Quantization to the target asset format
+```
+
+The nominal Nyquist frequency is 5,520 Hz. Resampling requires suitable anti-alias filtering. Further bandwidth shaping can reduce unwanted high-frequency content, but should be selected according to the sound rather than indiscriminately applied.
+
+Different asset types benefit from different processing:
+
+| Asset type | Typical preparation |
 | --- | --- |
-| Four-channel concurrency | PASS |
-| Measured sample rate | Approximately 11,048 Hz |
-| Deviation from 11,040 Hz nominal | Approximately +0.073% |
-| Streaming underruns | 0 |
-| Extended sample holds | 0 |
-| High-resolution mouse retained | PASS |
-| Repair progression during playback | PASS |
-| Repeated streaming, cancellation and clean exit | PASS |
+| Background hum or ambience | Low-pass filtering, stable loop boundaries, suitable level |
+| Interface tones | Preserve intentional tone frequencies and transients |
+| Speech | Noise reduction, presence shaping and intelligibility-oriented filtering |
+| High-energy effects | Controlled peaks, preserved envelope and appropriate mix level |
 
-| GATE8B integration test | Recorded result |
+The balanced ambience demonstration uses a 1 kHz low-pass and feedback-based quantization preparation. Offline quantization optimization can reduce selected noise components, but cannot eliminate the fundamental limitations of the six-bit output. It is also important to distinguish noise in source material from quantization error and runtime timing artifacts.
+
+An earlier voice-conversion pipeline used steep elliptic low-pass filtering, gentle downward expansion, STFT spectral subtraction, a 150 Hz high-pass and a broad presence boost near 2 kHz. These are examples of source-specific offline processing, not universal settings for every sound.
+
+Expensive signal analysis is done offline. The live engine concentrates on timely sample retrieval, gain calculation and output.
+
+## 11. Audio and visual synchronization
+
+Audio lifetimes are independent of visual lifetimes. Foreground code can monitor audio progress or completion and schedule display events without forcing a sound to end when the display changes.
+
+For example:
+
+```text
+Audio     [=====================================]
+Visual           [====================]
+App       ---------------------------------------->
+          0      start              end    audio done
+```
+
+An application can start a sound immediately, initiate an animation later, restore its normal display before the sound finishes and allow the remaining audio tail to play. Persistent ambience can continue underneath, with dynamic gain applied as appropriate.
+
+This separates visual rendering from the sound engine's playback state. Sample-count timing expresses a nominal audio timeline; host scheduling and foreground observation can affect exact wall-clock transition times.
+
+## 12. Performance considerations
+
+| CPU configuration | Theoretical cycles per 11,040 Hz sample |
+| --- | ---: |
+| 0.895 MHz CoCo | 81 |
+| 1.79 MHz CoCo | 162 |
+| 125.28 MHz VCC-EDB | 11,348 |
+
+The accelerated design target offers approximately 70 times the theoretical instruction-cycle budget of a stock high-speed CoCo 3. The 6309 and expanded RAM allow the software engine to coexist with demanding foreground applications.
+
+These figures express available theoretical cycles, not measured interrupt-handler execution cost or a guarantee of host real-time performance. Stock-speed hardware equivalence is not claimed.
+
+The architecture depends on:
+
+- Bounded interrupt latency and predictable sample consumption.
+- Correct preservation of CPU, MMU and application state.
+- Sufficient producer throughput for streamed material.
+- Coordination with other hardware users, including analog mouse/joystick measurement through the shared DAC.
+- Appropriate source gain and output headroom.
+
+The DAC remains the common output resource. An audio buffer can be full while a delayed DAC update still causes a timing artifact; buffer availability and interrupt latency are distinct engineering concerns.
+
+## 13. Demonstrated capabilities and verification scope
+
+Star Bridge demonstrates the native subsystem operating alongside an interactive graphical EDB application.
+
+| Capability | Evidence scope |
 | --- | --- |
-| Complete WARPIN.FX playback, all 44,184 samples | PASS |
-| Concurrent warp animation and audio | PASS |
-| Concurrent STARLOAD.FX playback test | PASS |
-| Audio-driven automatic viewscreen return | PASS |
-| Manual N return | PASS |
-| Warp state preservation | PASS |
-| Mouse restoration | PASS |
-| Recorded audio underruns | 0 |
+| Four-voice software PCM mixing | Demonstrated in native audio development |
+| One buffered FX02 stream mixed with resident audio | Earlier streaming verification |
+| Eight-bit cached PCM and 16-bit mixing | Current resident implementation |
+| Persistent looping ambience and independent effects | Current application demonstration |
+| Dynamic priority attenuation and gain recovery | Current application demonstration |
+| Concurrent cached animation and PCM playback | Current application demonstration |
+| Audio continuing after display restoration | Current application demonstration |
+| Expanded-memory resident data integrity | Recorded verification of 409,600 cached PCM bytes |
+| Original six-bit DAC interface | Native driver output path |
 
-The zero-error results apply to the particular tested workloads, not every possible combination of streams, graphics, disk access or CPU configurations. They establish a useful verification target for future regression tests.
+The earlier streaming verification reported approximately 11,048 Hz, zero observed buffer underruns and extended sample holds in its tested workload, and continued foreground interaction. These results refer to that particular streaming configuration rather than every possible later workload.
 
-### Reference baseline identity
+The current resident implementation has undergone emulator-based functional checks and application-owner runtime acceptance. The recorded tests include concurrent audio, looping, gain transitions, completion and foreground interaction. They do not establish exhaustive real-time latency bounds, all possible mixed-signal combinations, a fresh acoustic certification of every asset, or a full streaming regression with the newest resident mixer. The stated native-mode configuration is the design target; CPU mode was not independently confirmed in every test.
 
-The following hashes identify the owner-approved application and Engineering media and their complete nine-disk test package. They are recorded baseline identities, not new hashes calculated during this documentation update.
+The demonstration uses cached audio and cached animation. Simultaneous continuous disk streaming of both video and audio is not claimed to be verified.
 
-| Artifact | SHA-256 |
-| --- | --- |
-| STARBRIDGE_GATE8B_WARP_SOUND_CANDIDATE.dsk | `2ee37872e82bd5a4da85440af97051f4d83adf8cd529682231a3ec56e1349d5b` |
-| STARBRIDGE_GATE8_ENGINEERING.dsk | `ab19d4b76b9783e2e5e64716d80a72863c7486d09e2e62156f983c6e30d61b0c` |
-| STARBRIDGE_GATE8B_WARP_SOUND_TEST.zip | `1b8a62553ceaad2df28ddacb4b49ea62aa2721395e16f5f64c185d619f453b77` |
+## 14. Comparison with dedicated audio hardware
 
-These Star Bridge application artifacts are distinct from the three official EDB v15 core release images. This report neither replaces those images nor publishes new Star Bridge media.
-
-## 14. What the engine enables in Star Bridge
-
-| Sound category | Suitable playback |
-| --- | --- |
-| Warp-core or impulse ambience | Looping resident sprite |
-| Interface and confirmation sounds | Triggered resident sprite |
-| Phaser, torpedo and shield effects | Triggered resident sprite |
-| Alerts and alarms | Resident loop or one-shot |
-| Bridge officer or computer speech | Cached or streamed voice |
-| Mission briefings | Disk-streamed audio |
-| Music and cinematic soundtracks | Cached or disk-streamed audio |
-
-These are design capabilities, not a claim that every listed gameplay sound has already been implemented.
-
-A persistent engine can be shared among stations rather than duplicated. The common game-state machine can trigger audio in response to simulation events, retain appropriate sounds across station changes and monitor completion to coordinate visual or narrative events. Specific cross-station behavior remains subject to future integration tests.
-
-## 15. Comparison with dedicated sound hardware
-
-| Function | Dedicated digital audio subsystem | Star Bridge |
+| Function | Dedicated digital audio system | Native EDB audio subsystem |
 | --- | --- | --- |
-| Sample timing | Audio clock | GIME timer |
-| Voice processing | Sound processor | Native 6309 software |
-| Mixing | Hardware or DSP mixer | Software mixer |
-| Volume control | Hardware/DSP controls | Software attenuation |
-| Sample storage | Sound RAM | Expanded system RAM |
-| Streaming | DMA and/or hardware buffers | Software-managed ping-pong buffers |
-| Output | DAC | Original CoCo 3 six-bit DAC |
-| Application control | Driver API | EDB / native driver |
+| Sample clock | Audio clock | GIME timer |
+| Voice processing | Audio processor | 6309 software |
+| Mixing | Hardware mixer / DSP | Signed software mixer |
+| Dynamic gain | Hardware/DSP controls | Per-voice software gain |
+| Priority mixing | Mixer/DSP routing | Software attenuation and recovery |
+| Sample storage | Dedicated audio RAM | Expanded system RAM |
+| Streaming | DMA or dedicated buffering | Software-managed ping-pong buffers |
+| Output conversion | DAC | Original CoCo 3 six-bit DAC |
+| Application control | Audio API | BASIC / native driver control |
 
-Star Bridge supplies in software several capabilities commonly delegated to hardware, while retaining the original DAC as the physical output stage.
+The native subsystem implements in software a number of functions commonly associated with a dedicated digital audio engine. It uses existing CoCo hardware for timing and output, with the accelerated processor and expanded system memory supplying the required computational resources.
 
-## 16. Limits and engineering conclusions
+## 15. Conclusion
 
-- Four software voices share one six-bit mono DAC; no additional physical output channels are created.
-- The demonstrated streaming design supports one disk-streamed voice alongside resident audio.
-- Buffer replenishment must keep up with consumption, and FIRQ latency must remain bounded.
-- The complete implementation requires the accelerated native 6309 and expanded memory target; stock-speed equivalence is not established.
-- The GATE8B demo is cached audiovisual playback, not proof of simultaneous disk-streamed video and audio.
-- Exact implementation details (driver API addresses, register preservation, gain tables, interrupt timing measurements and memory mappings) should be taken from the matching driver/source and verification artifacts, not from the illustrative pseudocode and diagrams in this report.
+Enhanced DOS BASIC provides an environment in which native machine-language audio services can operate alongside foreground BASIC applications. The demonstrated architecture combines persistent four-voice PCM playback, expanded-memory caching, buffered streaming techniques, higher-precision mixing, independent volume control, priority ducking, and asynchronous application control.
 
-The central achievement is that digital sound is no longer a blocking operation performed by BASIC. It is a persistent native subsystem that the application controls. Optimized offline conversion, predecoded audio sprites, buffered streaming, independent voice state, signed saturating mixing and GIME-timed output combine to deliver polyphonic PCM audio alongside an interactive graphical game, using the original CoCo 3 sound circuitry.
+The important distinction is that the original sound hardware has not been replaced.
 
-**The DAC remains unchanged. The software architecture driving it is what has changed.**
+**The DAC remains six-bit. The software architecture driving it has evolved into a real-time polyphonic PCM audio subsystem.**
 
 ## Related documentation
 
 - [EDB repository README](../README.md)
-- [EDB v15 official user manual](USER_MANUAL.md)
+- [EDB v15 user manual](USER_MANUAL.md)
 - [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB)
 
-**Evidence scope:** earlier EDB FX02/FIRQ and voice-conversion verification records (EDB v10 P2F FIX5, P2G FIX6 and EDB v14 StarBridge voice FX special-algorithm verification), Star Bridge STREAM FIX4/FIX5 and GATE8B recorded development results, and the owner's GATE8B acceptance. This is an architectural report, not an API specification or fresh independent certification.
+This report describes the architecture demonstrated under EDB, not a complete callable driver API specification or a claim that all companion audio components are included in the three core EDB release disks.
