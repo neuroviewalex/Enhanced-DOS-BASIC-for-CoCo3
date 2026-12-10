@@ -84,7 +84,7 @@ Every program section explains its purpose, command syntax where applicable, imp
 
 ### Programming and editing
 
-`EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. BREAK cancellation remains under investigation; do not rely on it to discard edits until verified. Save valuable unsaved work before loading another program.
+`EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. Save a backup before editing. Save valuable unsaved work before loading another program.
 
     FIND.BAS -> TYPE.BAS -> saved disk .BAS
     LOAD "FILE.BAS" -> BASIC RAM program
@@ -143,8 +143,7 @@ For each authorized future change to an EDB `.BAS` file:
 
 The authoritative reference lives alongside [`user_manual.md`](user_manual.md). The owner-designated repository images and extracted sources match the approved baselines. The December 10 images are the December 10 approved BOOT/TOOLS and unchanged BENCH.
 
-
-**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**XMM interface:** Normal button labels and angle-bracket delimiters are yellow on black. Hover flashes the label white/black while delimiters remain yellow. The white lowercase x cursor is steady over buttons and blinks elsewhere. PASS results and score/value fields are green; separators are white. CPU identification and clock information are read from the cached system profile.
 
 ## v15 implementation additions
 

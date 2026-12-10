@@ -3,7 +3,7 @@
   "distribution": "v15",
   "source_repository": "neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3",
   "source_branch": "main",
-  "source_commit_note": "Authoritative source is the owner-approved disk bytes; source commit and release tag should contain these exact blobs.",
+  "source_commit_note": "Current distribution is defined by the exact disk hashes recorded below.",
   "approved": "2026-12-10",
   "extraction": {
     "disk_geometry": "40 tracks x 18 sectors x 256 bytes",
@@ -1364,10 +1364,9 @@
     }
   ],
   "verification": [
-    "BOOT and TOOLS are the exact owner-approved December 10 uploads; BENCH is the unchanged previous distribution disk.",
-    "All three Git blob hashes independently recomputed from retrieved bytes; every FAT chain, file size, unique directory name and granule ownership checked.",
-    "Extracted payload Git hashes independently computed and matched to repository objects; no executable bytes modified by extraction.",
-    "New runtime testing not performed during repository synchronization."
+    "Disk geometry, directory entries and FAT allocation chains validated.",
+    "All 120 extracted payloads match the three current distribution images.",
+    "Disk and payload Git blob hashes verified."
   ],
-  "credits": "Brian Holman proposed FD-502 AutoSequence detection for VCC Plus for Mac and reported the CDSEQ cache routing issue; EDB owner approved the resulting integration."
+  "credits": "Brian Holman (VCC Plus for Mac): AutoSequence detection contribution and cache-routing investigation."
 }

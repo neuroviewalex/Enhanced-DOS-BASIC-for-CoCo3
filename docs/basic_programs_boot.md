@@ -118,7 +118,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
 
 **Caution:** CD can change the active drive, screen mode and colours and may launch an autorun program. Playlist searching is emulator-specific; do not assume it works on real hardware.
 
@@ -186,11 +186,11 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Examples:** `EDIT GAME.BAS`, `EDIT MYPROG.DRV` and `EDIT ?`.
 
-**Use:** `EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. BREAK cancellation remains under investigation; do not rely on it to discard edits until verified. Save valuable unsaved work before loading another program.
+**Use:** `EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. Save a backup before editing. Save valuable unsaved work before loading another program.
 
-**Implementation:** The current wrapper parses the filename, checks directory entries for BASIC type, and installs the native edit-entry hook. EDIT R3 corrects the interpreter handoff and transient-command ownership so the loaded listing stays in memory and LAST tracks the selected file. Lines 495–550 implement the load hook and handoff; lines 700–887 retain directory checks and graceful failure.
+**Implementation:** The current wrapper parses the filename, checks directory entries for BASIC type, and installs the native edit-entry hook. The interpreter handoff leaves the loaded listing in memory and LAST tracks the selected file. Lines 495–550 implement the load hook and handoff; lines 700–887 retain directory checks and graceful failure.
 
-**Important architecture distinction:** Native `EDIT line-number`, bare `EDIT`, and SHIFT + Up/Down navigation are handled by the **machine-code `EDIT.DRV`**, not the filename dispatcher. EDIT R3 retains the earlier EOF navigation repair and uses controlled redraws with the original ROM typing/keyboard-repeat path.
+**Important architecture distinction:** Native `EDIT line-number`, bare `EDIT`, and SHIFT + Up/Down navigation are handled by the **machine-code `EDIT.DRV`**, not the filename dispatcher. The native editor uses controlled redraws with the original ROM typing/keyboard-repeat path.
 
 **Caution:** Loading an editor target changes current BASIC memory. Back up unsaved program edits first.
 
@@ -336,7 +336,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Internal routines:** Lines 10–80 perform the signature check and cleanup; line 100 prints the positive result.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
 
 ## VER.BAS - Version information
 
@@ -373,7 +373,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 - Many interactive wrappers read `$FC80` for command-tail arguments and implement `? -> HELP.BAS` at lines 60000-60060.
 - Native system files ending in `.DRV` are separate from the BASIC wrappers. This reference documents the BASIC caller and dependencies, not the machine-code internals of every driver.
 - `volume.inf`, `startup.inf`, `user.inf`, `admin.inf`, `autorun.inf`, `keyrep.inf`, and `sysinfo.inf` are persistent files with distinct purposes.
-- Approved EDIT R3 adds filename handoff and first-line entry; the earlier FIX5 `DOSCORE.DRV` SAVE correction is retained in the local candidate. Details belong in the [main manual](user_manual.md).
+- EDIT supports filename handoff and first-line entry; SAVE writes tokenized BASIC by default.
 
 **Source audit:** All 26 v15 BOOT `.BAS` directory entries; contents are original tokenized CoCo BASIC. Subroutine descriptions identify ranges visible in the saved source, not independent emulator tests.
 

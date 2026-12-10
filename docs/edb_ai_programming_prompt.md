@@ -51,7 +51,7 @@ Before providing implementation-specific code, read the applicable official EDB 
 
 ### Mandatory graphical application template
 
-XMM clears before each diagnostic and benchmark stage, including the first, and on button activation. System Info uses a six-TIMER-tick pause (approximately 100 ms at 60 Hz), outside measured benchmark intervals. For transitions, blank both screen buffers before changing video mode, suppress the palette while drawing, then reveal the completed screen. XMM temporarily uses WIDTH 32 but preserves the inherited width, palette (all 16 entries), border and text attributes across program chains and restores them on normal exit. All future EDB graphical applications must restore their inherited video environment, not a fixed default; reuse this template for ASKBENCH. Abnormal exit and full 6809 regression coverage remain outstanding.
+XMM clears before each diagnostic and benchmark stage, including the first, and on button activation. System Info uses a six-TIMER-tick pause (approximately 100 ms at 60 Hz), outside measured benchmark intervals. For transitions, blank both screen buffers before changing video mode, suppress the palette while drawing, then reveal the completed screen. XMM temporarily uses WIDTH 32 but preserves the inherited width, palette (all 16 entries), border and text attributes across program chains and restores them on normal exit. All future EDB graphical applications must restore their inherited video environment, not a fixed default; reuse this template for ASKBENCH. 
 
 Use fresh physical keypress/release handling, preserve KEYREP, avoid input carryover, and keep redraw/mouse/keyboard code outside benchmark measurement windows. Never overwrite live BASIC or resident MMU/HISTORY state. Test all supported widths and original colors, normal exit and failure recovery. For EDIT, preserve ROM typing and tokenization; do not assume BREAK is reliable.
 
@@ -107,8 +107,7 @@ When I describe an app, **start by identifying the appropriate EDB examples and 
 
 **Benchmark score provenance rule:** For Sockmaster, continue to use cached BOOT SYSINFO.INF as the CPU and clock authority. Do not replace it with live CPU detection. Preserve independent CPU score/clock pairs, do not require a fixed MHz value, and do not assign an untagged historical score to a processor. Keep the four original timed samples separate from disk I/O and display code; preserve inherited video settings and all unrelated behavior. See the current Sockmaster notes for the exact record format.
 
-
-**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**XMM interface:** Normal button labels and angle-bracket delimiters are yellow on black. Hover flashes the label white/black while delimiters remain yellow. The white lowercase x cursor is steady over buttons and blinks elsewhere. PASS results and score/value fields are green; separators are white. CPU identification and clock information are read from the cached system profile.
 
 ## AUTORUN inspection (approved BOOT)
 

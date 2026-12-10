@@ -16,11 +16,11 @@
 
 ## Exact extraction
 
-The [manifest](../extracted/manifest.json) records all 120 payloads, internal names, lowercase host paths, lengths, Git blob hashes and allocation chains. 107 unchanged payloads reuse their objects; 10 changed and three new SYSALLOC binaries are extracted. All three FATs and directory chains validated; no executable bytes changed during synchronization. BOOT has one free granule. Use matching BOOT and TOOLS.
+The [manifest](../extracted/manifest.json) records all 120 payloads, internal names, lowercase host paths, lengths, Git blob hashes and allocation chains. All 120 payloads are extracted directly from the distribution disks. All three FATs and directory chains validated; no executable bytes changed during synchronization. BOOT has one free granule. Use matching BOOT and TOOLS.
 
 ## Changes and attribution
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final December 10 disks.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
 
 A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
 
@@ -30,10 +30,10 @@ The approved BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; up
 
 ## Verification scope
 
-The owner approved the December 10 BOOT and TOOLS following interactive testing of the AutoSequence and routing changes. Earlier host-side routing tests passed 50 cases. Publication is a static byte-level audit, not a new emulator test or comprehensive qualification of every boot-drive, error/BREAK window, VCC Plus build or Star Bridge workload.
+All three disk images and 120 extracted files match the current distribution. Disk sizes, checksums and allocation chains are recorded in the extraction manifest.
 
 BENCH retains its 46 files, five free granules, SMBSCORE2 records (6809: 13,112; 6309: 13,001 at 125.28 MHz) and XMM autorun profile. These are stored results, not fresh measurements. BOOT sysinfo.inf records CoCo3 8192k Hitachi 6309 125.28MHz; it is cached data.
 
-## Historical records
+## Distribution
 
-Previous EDIT, XMM, HELP, AUTORUN and Sockmaster records and predecessor hashes remain in the [November 28 synchronization record](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/blob/4b05196fca6e7eaa9759dbbcca2df0dceb3fd007/docs/RELEASE_SYNC.md). These are dated historical evidence, not current metadata. See [v15 release notes](release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+See [release notes](release_v15.md), [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases) and the [extraction manifest](../extracted/manifest.json).

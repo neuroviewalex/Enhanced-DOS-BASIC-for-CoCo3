@@ -158,7 +158,7 @@ An engine can temporarily map a needed page into an available window, operate on
 
 Star Bridge's target is VCC-EDB with an 8 MiB expansion and a 125.28 MHz native Hitachi 6309. This document describes the memory architecture that makes these uses possible; it does not certify a particular game-build page allocation or imply stock-speed physical hardware compatibility.
 
-Later integration uses SYSALLOC for shared state, PCM, animation and station caches. Preserve full 10-bit mappings, video bank, CPU prefix and interrupt state. See [current development architecture](star_bridge_development.md).
+Star Bridge uses SYSALLOC for shared state, PCM, animation and station caches. Preserve full 10-bit mappings, video bank, CPU prefix and interrupt state. See [current development architecture](star_bridge_development.md).
 
 See also [Star Bridge — Real-Time Digital Audio Engine](star_bridge_audio_engine.md).
 

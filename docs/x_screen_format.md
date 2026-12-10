@@ -195,6 +195,7 @@ screen = parse_xscreen(source, 80)
 
 i = cell_offset(80, 10, 5)
 screen[i] = 0x41  # Native character code; attribute unchanged.
+
 # Example of an explicit foreground-selector change (2):
 screen[i + 1] = (screen[i + 1] & 0xC7) | (2 << 3)
 

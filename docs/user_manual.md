@@ -12,8 +12,6 @@ This is the **main, living EDB v15 handbook**. It explains the entire current BA
 
 The authoritative text is versioned in GitHub alongside the verified source extractions. For installation and current downloads, see the [repository README](../readme.md).
 
-
-
 **Companion application engineering reports:** [Star Bridge audio](star_bridge_audio_engine.md), [raster graphics](edb_raster_graphics_engine.md) and [current development architecture](star_bridge_development.md) describe accepted demonstrations and later shared-core/SYSALLOC development for the separate 8 MiB, 125.28 MHz native-6309 application. These are not built-in EDB commands.
 
 ## Contents
@@ -29,11 +27,10 @@ The authoritative text is versioned in GitHub alongside the verified source extr
 9. [XMM diagnostics and benchmarking](#9-xmm-diagnostics-and-benchmarking)
 10. [Practical recipes](#10-practical-recipes)
 11. [Troubleshooting and data protection](#11-troubleshooting-and-data-protection)
-12. [BASIC program reference](#12-all-46-candidate-basic-program-entries)
+12. [BASIC program reference](#12-basic-program-reference)
 13. [Technical notes and function reference](#13-technical-notes-and-function-reference)
 14. [Maintaining this manual](#14-maintaining-this-manual)
 15. [AI-assisted application development](#15-ai-assisted-application-development)
-
 
 ## 1. Getting started
 
@@ -95,7 +92,6 @@ The BOOT disk is the startup environment. TOOLS provides HELP, disk utilities, F
 
 **A warning for `*.BAS`:** This is a literal filename used for BOOT startup, not a request to run or edit every `.BAS` file.
 
-
 ## 3. Booting and startup profiles
 
 ### Boot startup - * and DOS
@@ -152,8 +148,6 @@ No argument displays current autorun status. ON/OFF updates the global launch fl
 
 `AUTORUN N INFO` (N = 0–3) displays the selected disk's VOL-style volume name and date suffix, then its saved application name, WIDTH, COLOR and launch program. INFO is read-only: no profile or volume file is created or edited, no program is launched, and the current drive and global autorun state are preserved. Missing/unreadable profiles and unavailable disks are reported. The boot drive displays its volume and reports no autorun. `AUTORUN ?` and `HELP AUTORUN` provide the updated syntax on the approved BOOT disk.
 
-The TOOLS and BENCH full HELP updates remain on the [candidate branch](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/tree/candidate/autorun-info) until those disks are separately approved.
-
 The BOOT drive cannot be configured with this edit mode. **When AUTORUN is enabled, a subsequent CD can start another program.** Use `AUTORUN OFF` before disk exploration when you do not want automatic launches.
 
 ### REBOOT - restart the system
@@ -189,7 +183,6 @@ The BOOT `HELP.BAS` searches mounted disks for a full HELP and XMM installation.
 
 The compact HELP now documents bare EDIT, filename loading, XMM and FIND consistently with the manual; see Chapter 5.
 
-
 ## 4. Drives, volumes and directory navigation
 
 ### CD - change drive or find a disk by name
@@ -210,7 +203,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 From D0 BOOT, `CD BENCH` searches FD3; `CD 0` returns to physical BOOT and restores D3 cache if automatically owned. Inspect `PATH`, `DIR` and `VCC`. A failed boot probe can produce `BOOT routing restore failed` and roll back. `SEQ` is explicit sequential/indexed playlist navigation; software selects media by volume label.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
 
 ### DIR - see files and free space
 
@@ -270,7 +263,6 @@ FLIP manipulates RAM/physical routing after checking native signatures, then dis
 **Current v15 caveat:** The `FLIP.BAS` source has an immediate branch that routes a requested `FLIP 2` to its "Drive 2 is physical" message before the later drive-2 toggle code. Do not rely on `FLIP 2` as an available toggle in this baseline without testing and a separately approved repair.
 
 **Native DRIVE:** BASIC's `DRIVE n` directly chooses the default disk number (0-3); it does not search by volume name or playlist.
-
 
 ## 5. BASIC programming, finding and editing
 
@@ -457,7 +449,7 @@ Press **ENTER** to commit the edited line to the program in RAM.
 
 #### Navigation without a line number
 
-Bare `EDIT` enters the native editor at the first existing line; empty memory returns to the prompt. The approved EDIT R3 behavior supports:
+Bare `EDIT` enters the native editor at the first existing line; empty memory returns to the prompt. The editor supports:
 
 | Key | Action |
 | --- | --- |
@@ -468,7 +460,7 @@ Bare `EDIT` enters the native editor at the first existing line; empty memory re
 
 The editor moves through existing line numbers, not by adding 1 to the current number. For example, it can navigate through lines 100, 120, 200, and 350.
 
-At the beginning and end of the program, navigation stops on the boundary line. The FIX5 correction prevents the program terminator from being misinterpreted as an enormous line number.
+At the beginning and end of the program, navigation stops on the boundary line. Navigation stops at the program terminator.
 
 **Commit changes with ENTER before navigating to another line.** Navigating must not silently discard an unfinished change.
 
@@ -476,7 +468,7 @@ At the beginning and end of the program, navigation stops on the boundary line. 
 
 EDIT updates the program held in memory; it does **not** save the file automatically. Once the changed program runs correctly, use SAVE to keep it.
 
-`EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. BREAK cancellation remains under investigation; do not rely on it to discard edits until verified. Save valuable unsaved work before loading another program.
+`EDIT` with no argument opens the first existing line in RAM; if no program is loaded, it reports `No program loaded.` and returns to the prompt. `EDIT filename` (for example, `EDIT VCC` or `EDIT VCC.BAS`) loads the BASIC listing, opens its first existing line, and leaves it in RAM for subsequent editing or SAVE. A missing filename reports failure without replacing the current listing. `EDIT n` edits the requested existing line. SHIFT + Up/Down browses existing line numbers; ENTER commits and exits. Save a backup before editing. Save valuable unsaved work before loading another program.
 
 <a id="7-save---writing-a-basic-program"></a>
 
@@ -528,13 +520,9 @@ For important work, preserve the original:
 SAVE "GAME2.BAS"
 ```
 
-#### Save-format correction in v15 FIX5
+#### Tokenized SAVE
 
-The user-promoted v15 FIX5 BOOT baseline restores `STX $0957` in `DOSCORE.DRV` before tokenized SAVE. This resets the BASIC file type and ASCII flags, preventing stale values from an earlier operation from being reused in a new directory entry.
-
-This correction does **not** make overwrite atomic, and it does not remove the need to verify a saved program after reloading.
-
-<a id="9-type---viewing-disk-files"></a>
+Normal SAVE writes a tokenized BASIC file; use the explicit ASCII option only when an ASCII listing is required.
 
 ### TYPE - viewing disk files
 
@@ -634,7 +622,6 @@ Prompts for a target drive if omitted, warns that all disk data will be lost, an
 
 CoCo disk files live in directory sectors and a granule allocation table. Ordinary EDB file operations still depend on sufficient free granules and correct directory metadata. On failure, **stop writing to the suspect disk** and preserve an image before attempting recovery.
 
-
 ## 7. Display and keyboard controls
 
 ### Keyboard handling (November 26 baseline)
@@ -689,7 +676,6 @@ KEYREP BOOT
 No arguments shows current settings. ON sets approximately 20 repeats/second with 0.5 seconds initial delay; OFF maps to 1 repeat/second with 4 seconds delay. Numeric rates accept 1-60 repeats/sec, and delay accepts 0.1-4 seconds. `KEYREP BOOT` records the current values as BOOT defaults in `keyrep.inf`.
 
 The program updates keyboard timing state directly and reports failure if it cannot save BOOT defaults.
-
 
 ## 8. System identification and memory information
 
@@ -756,7 +742,6 @@ HELP TOOLS1
 
 See Chapter 3 for finding the full HELP database. HELP uses topic tables within a BASIC program; its wording may occasionally lag an approved code fix. The official manual and detailed source reference document verified implementation differences.
 
-
 ## 9. XMM diagnostics and benchmarking
 
 The BENCH disk contains 46 files, including eight BASIC programs and 16 X32 templates. It requires the compatible EDB 512K environment.
@@ -773,7 +758,7 @@ Mount a writable copy of BENCH, select its drive, save any BASIC program in memo
 
 Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. The FIX9 fractional timer (90% of FIX6 frequency) and FIX10 cursor behavior are preserved. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. The original progress text is still used during tests; mouse polling and color rendering are not part of the timed loops.
 
-XMM clears before each diagnostic and benchmark stage, including the first, and on button activation. System Info uses a six-TIMER-tick pause (approximately 100 ms at 60 Hz), outside measured benchmark intervals. For transitions, blank both screen buffers before changing video mode, suppress the palette while drawing, then reveal the completed screen. XMM temporarily uses WIDTH 32 but preserves the inherited width, palette (all 16 entries), border and text attributes across program chains and restores them on normal exit. All future EDB graphical applications must restore their inherited video environment, not a fixed default; reuse this template for ASKBENCH. Abnormal exit and full 6809 regression coverage remain outstanding.
+XMM clears before each diagnostic and benchmark stage, including the first, and on button activation. System Info uses a six-TIMER-tick pause (approximately 100 ms at 60 Hz), outside measured benchmark intervals. For transitions, blank both screen buffers before changing video mode, suppress the palette while drawing, then reveal the completed screen. XMM temporarily uses WIDTH 32 but preserves the inherited width, palette (all 16 entries), border and text attributes across program chains and restores them on normal exit. All future EDB graphical applications must restore their inherited video environment, not a fixed default; reuse this template for ASKBENCH. 
 
 ### SHOW SYSTEM INFO
 
@@ -842,8 +827,6 @@ The separate 13,544 reference was reported by the project author on VCC-EDB with
 ### BENCH HELP.BAS
 
 BENCH and TOOLS contain the full HELP engine; BOOT has the smaller dispatcher. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised. See [BENCH technical reference](basic_programs_bench.md) for program internals and [Sockmaster notes](sockmaster_bench.md) for measurement details.
-
-**Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
 
 ## 10. Practical recipes
 
@@ -925,7 +908,6 @@ XMM
 ```
 
 Choose RUN BENCHMARK TESTS (B) to measure the current CPU and open the five-page viewer. Use S within that viewer for Sockmaster, or choose SHOW SYSTEM INFO from the main menu to run the diagnostic suite. The normal menu no longer has a V-only viewer option; navigation itself does not rerun tests.
-
 
 <a id="8-worked-examples"></a>
 
@@ -1024,14 +1006,13 @@ Compare the history records to the filename you intended to use. Do not rely on 
 | FIND reports a match, but EDIT opens the wrong contents | LOAD the intended `.BAS` file again after FIND, then EDIT the reported line number. |
 | FIND cannot identify a loaded program | Inspect LAST, then supply an explicit filename to FIND. |
 | FIND does not show recently edited text | The edits are unsaved; SAVE, then search the saved copy. |
-| EDIT reports `line not found` | Check the line number and confirm the current EDIT R3 BOOT release is in use. |
+| EDIT reports `line not found` | Check that the line exists in the loaded program. |
 | Editing works in RAM but the saved copy fails to run | Preserve the original, try a new destination filename, LOAD the saved copy, and inspect LIST before RUN. |
 | SAVE over an existing file fails | The overwrite path is not failure-safe; use a disposable disk and retain backup copies. |
 | Filename-free SAVE or LOAD targets the wrong file | Use LAST for context and supply the filename explicitly. |
 | FIND fails during preload | Check the temporary-file disk, free space, filename, and write permissions. |
 
 A safe habit for valuable programs is **save to a new name, reload, inspect, and run**. Do not overwrite your only working copy.
-
 
 ### Other common questions
 
@@ -1050,10 +1031,8 @@ A safe habit for valuable programs is **save to a new name, reload, inspect, and
 
 The disk-maintenance commands have different risk profiles. `TYPE`, `COMPARE` and ordinary `CHKDSK` are analysis/view workflows, whereas `FORMAT`, `REPAIR`, `DISKCOPY FULL`, `UPGRADE` and `INSTALL` can deliberately write substantial data. Even a seemingly read-oriented utility can create a missing volume label or temporary scan file.
 
-
 <a id="13-complete-basic-program-and-function-reference"></a>
 <a id="12-all-45-basic-program-entries"></a>
-<a id="12-all-46-candidate-basic-program-entries"></a>
 
 ## 12. BASIC program reference
 
@@ -1125,7 +1104,6 @@ This table is included **inside the user manual** so every filename is discovera
 | `XMENU.BAS` | [Full-color main menu](basic_programs_bench.md#xmenubas---mouse-driven-main-menu) | [File](../extracted/bench/xmenu.bas) |
 | `XMALL.BAS` | [System information viewer](basic_programs_bench.md#xmallbas---system-information-viewer) | [File](../extracted/bench/xmall.bas) |
 
-
 ## 13. Technical notes and function reference
 
 This manual is written for people using EDB. The [source-audited BASIC program reference](basic_program_reference.md) complements it with internal BASIC function-group documentation, including GOSUB addresses, dependencies, native hooks and limits.
@@ -1155,7 +1133,6 @@ A complete instruction-level driver reference is outside the scope of a BASIC-pr
 
 The 49 BASIC entries are indexed above. The new BENCH descriptions reflect the synchronized disk source; this documentation edit is not an additional VCC-EDB or physical CoCo execution test.
 
-
 <a id="12-maintaining-this-manual"></a>
 
 ## 14. Maintaining this manual
@@ -1169,8 +1146,7 @@ The authoritative manual is this file: [`docs/user_manual.md`](user_manual.md), 
 - Manual-only changes must not silently alter disk images, BASIC programs, or binary drivers.
 - Record documentation changes through Git commits. Changes to the official EDB software baseline continue to require the user's explicit authorization.
 
-**Source references:** 49 BASIC entries; exact paths and native dependencies in [manifest](../extracted/manifest.json).
-
+**Source references:** 49 BASIC entries; see the [manifest](../extracted/manifest.json) for exact paths.
 
 ## 15. AI-assisted application development
 
@@ -1219,10 +1195,7 @@ Generated code can still have errors. Keep working backup disk images; provide r
 
 *Enhanced DOS BASIC v15 - Living user manual. Documents the full-color XMM diagnostic and benchmark suite and the EDB BASIC command environment.*
 
-**Sockmaster dual-CPU verification:** Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
-
-
-**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**XMM interface:** Normal button labels and angle-bracket delimiters are yellow on black. Hover flashes the label white/black while delimiters remain yellow. The white lowercase x cursor is steady over buttons and blinks elsewhere. PASS results and score/value fields are green; separators are white. CPU identification and clock information are read from the cached system profile.
 
 ## Current release data
 

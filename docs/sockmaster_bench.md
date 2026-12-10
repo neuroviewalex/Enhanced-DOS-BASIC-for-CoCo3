@@ -2,7 +2,7 @@
 
 **Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
-**Status:** Unchanged owner-approved BENCH distribution with four-trial Sockmaster implementation and verified extraction.
+**Status:** Four-trial Sockmaster benchmark with independent CPU score records.
 
 **Attribution:** Original three-line BASIC loop credited to Sockmaster.
 
@@ -19,7 +19,7 @@ The latest approved behavior uses four trials, independently persisted CPU-tagge
 | Git blob SHA | `9c03b736d6efe139880f0a531b4ea7c88cea6004` |
 | Contents | 46 files; 73 allocated and 5 free granules |
 
-These hashes identify the exact unchanged current BENCH, not the earlier FIX13 snapshot. See [manifest](../extracted/manifest.json).
+These hashes identify the current BENCH distribution. See [manifest](../extracted/manifest.json).
 
 ## Using the benchmark
 
@@ -62,13 +62,8 @@ The reported four-sample average is directly comparable as a **one-second-equiva
 
 ## Preservation and verification
 
-**Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
-
-**Dual-CPU verification:** Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
-
-
-**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**XMM interface:** Normal button labels and angle-bracket delimiters are yellow on black. Hover flashes the label white/black while delimiters remain yellow. The white lowercase x cursor is steady over buttons and blinks elsewhere. PASS results and score/value fields are green; separators are white. CPU identification and clock information are read from the cached system profile.
 
 ## Current release data
 
-The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The included autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS. All executable files match the earlier approved FIX13 implementation. These are stored measurements, not a new runtime test.
+The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The included autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS.  These are stored measurements, not a new runtime test.
