@@ -8,13 +8,15 @@ The project has roots dating to **1989**, with continued development in **2026**
 
 EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT**, **TOOLS** and **BENCH** disks work together through tokenized BASIC programs, native `.DRV` and `.BIN` modules, system state, and persistent configuration files.
 
-[**Official v15 User Manual**](docs/USER_MANUAL.md) | [**BASIC program and function reference**](docs/BASIC_PROGRAM_REFERENCE.md) | [**Download v15**](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15)
+[**Official v15 User Manual**](docs/user_manual.md) | [**BASIC program and function reference**](docs/basic_program_reference.md) | [**Downloads / v15.39**](#official-v1539-disk-images--current-baselines)
 
 ### Star Bridge — real-time digital audio
 
-Star Bridge demonstrates a persistent native four-channel PCM software mixer under EDB v15 on VCC-EDB: non-blocking resident audio sprites, buffered disk-streamed audio mixed with resident voices, GIME/FIRQ timing and output through the original CoCo 3 six-bit DAC. The application targets a 125.28 MHz native Hitachi 6309 with 8 MiB expanded RAM; no additional sound hardware is required. The GATE8B warp demo uses cached audio and animation; disk-streamed audio mixing is separately demonstrated.
+**Star Bridge — development status, December 10, 2026:** A separate single-player companion application, with the Captain controlled by the player and other bridge stations intended for autonomous crew AI. Target: VCC-EDB, 8 MiB RAM, 125.28 MHz native 6309. A9A.2 is the accepted limited autonomous-crew development baseline; later A9B/A9C and FIX7/FIX7B graphical integration builds remain candidates. The architecture uses one authoritative shared core, separate station/media disks, SYSALLOC-owned panel, PCM, warp-frame and infrastructure caches and a persistent four-channel PCM mixer. Latest station-cache development uses ten handles and a 28-bank cache containing 24 payloads. FIX7 transferred eight Engineering panels (61,440 bytes) from the existing cache without discrepancies, eliminating 302 redundant reads in the tested startup path. Preserve the existing starfield animation; preload once, consume cached assets and report diagnostics only on failure. An earlier FIX5 recovery case restored 33,104 protected bytes and released ten handles, not a guarantee for later builds. FIX7B restored the writer and passed cold boot/launch; full multimedia initialization, station transitions, mixer-active gameplay and SHIFT+BREAK/restart regression remain open. Prior accepted demonstrations establish audiovisual engine capabilities, not qualification of the latest integrated game.
 
-[**Read the complete Star Bridge audio engine technical report**](docs/STAR_BRIDGE_AUDIO_ENGINE.md).
+[Current development architecture](docs/star_bridge_development.md) | [Raster graphics](docs/edb_raster_graphics_engine.md).
+
+[**Read the complete Star Bridge audio engine technical report**](docs/star_bridge_audio_engine.md).
 
 ## Project overview
 
@@ -29,7 +31,7 @@ Star Bridge demonstrates a persistent native four-channel PCM software mixer und
 | **Benchmarks** | Automatic native CPU, services/vector/math and Sockmaster benchmarks; five-page full-color mouse viewer |
 | **Documentation** | On-screen HELP, complete user handbook, per-program technical references and verified extracted source |
 
-**Current v15 core inventory:** 54 BOOT, 17 TOOLS and 46 BENCH files — **117 files**, including **49 tokenized BASIC entries** (26 BOOT, 15 TOOLS, 8 BENCH).
+**Current v15.39 core inventory:** 57 BOOT, 17 TOOLS and 46 BENCH files — **120 files**, including 49 tokenized BASIC entries (26 BOOT, 15 TOOLS, 8 BENCH).
 
 ## How EDB works
 
@@ -84,7 +86,7 @@ Here FIND reports matching line numbers in the **saved disk file**. EDIT changes
 
 **Important:** FIND does **not** scan unsaved changes in BASIC memory. It runs a file-scanning utility using `TYPE.BAS`; save work and reload the target program before editing it. The current native SAVE correction initializes tokenized file type/ASCII flags, but overwriting an existing program is not an atomic, failure-proof operation.
 
-[**Complete BASIC editing chapter**](docs/USER_MANUAL.md#5-basic-programming-finding-and-editing)
+[**Complete BASIC editing chapter**](docs/user_manual.md#5-basic-programming-finding-and-editing)
 
 ### Navigate disks by number, volume label or emulator playlist
 
@@ -108,6 +110,10 @@ PATH
 - **FLIP** manages supported physical/RAM-drive routing on compatible setups.
 
 With the matching **VCC-EDB** emulator integration, `CD` can search a disk-image playlist exposed through drive 3 using `CDSEQ.DRV` / `CDINIT.DRV`. This is an extended emulator workflow, not a claim that an original stock drive controller implements playlists.
+
+A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
+
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final .39 disks.
 
 `AUTORUN` controls whether entering a disk through CD can launch an `autorun.inf` configuration. Use `AUTORUN OFF` when you want to explore a disk without launching its program.
 
@@ -172,7 +178,7 @@ UPGRADE CACHE
 UPGRADE filename.ext:3
 ```
 
-EDB's `UPGRADE.BAS` utility installs files from configured source drives, supports targeted file upgrades, and refreshes the cached drive through the native `RAMBOOT.DRV` path. The RAM cache depends on a consistent set of native and BASIC components; the v15 BOOT baseline includes cache-manifest fixes and the dependencies used for sequence / disk playlist operations.
+EDB's `UPGRADE.BAS` installs files from configured source drives and refreshes the RAM cache through tokenized `RAMBOOT.DRV`. The manifest includes VCC.BAS and CD/SEQ dependencies. Use matched BOOT and TOOLS and verified backups.
 
 **UPGRADE is a system-maintenance command.** A cache refresh can alter RAM-disk state, and a targeted/full upgrade can overwrite installed files. Do not mix random driver revisions or upgrade from an unverified disk.
 
@@ -190,8 +196,10 @@ XMM BENCH
 - **MEM** displays BASIC workspace memory statistics; `MEM MAP` shows program, array and string workspace addresses.
 - **SYSMAP** explains the 512K memory arrangement and the historical context of earlier CoCo configurations.
 - **ID** and **CPUID** report cached startup CPU/system information from `sysinfo.inf`.
-- **VCC** checks the expected VCC-EDB register signature.
+- **VCC** reports FD-502 AutoSequence availability instead of the old GIME signature.
 - **XMM** manages the native memory diagnostic suite.
+
+The approved BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. Use the matching inspected allocator ABI and retain/release handles; raw MMU mappings do not allocate pages. This is system-wide ownership infrastructure, separate from BASIC workspace and XMM diagnostics, not a full callable-ABI specification or the Star Bridge game.
 
 The XMM suite tests MMU isolation, allocation, arenas, API calls, objects, garbage collection, math, signed arithmetic and the native engine. Pager test 9 is available separately but excluded from SHOW SYSTEM INFO.
 
@@ -225,41 +233,28 @@ SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, foll
 
 **Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
 
-See the [BENCH technical reference](docs/BASIC_PROGRAMS_BENCH.md), [user manual](docs/USER_MANUAL.md#9-xmm-diagnostics-and-benchmarking) and [Sockmaster benchmark notes](docs/SOCKMASTER_BENCH.md).
+See the [BENCH technical reference](docs/basic_programs_bench.md), [user manual](docs/user_manual.md#9-xmm-diagnostics-and-benchmarking) and [Sockmaster benchmark notes](docs/sockmaster_bench.md).
 
-## Official v15 disk images — current baselines
+## Official v15.39 disk images — current baselines
 
-**All three files on the [v15 release](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15) are the owner-approved distribution baselines.** Each is 184,320 bytes. These direct links download the exact release attachments.
+**Owner-approved distribution — December 10, 2026.** BOOT and TOOLS are the exact latest uploads; BENCH is unchanged. Download the exact root images below or consult [release notes](docs/release_v15.39.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
 
-| Disk | Contents | Download |
-| --- | --- | --- |
-| **BOOT** | Core environment and native commands | [Download BOOT](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk) |
-| **TOOLS** | HELP and maintenance utilities | [Download TOOLS](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) |
-| **BENCH** | XMM and benchmark suite | [Download BENCH](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk) |
+| Disk | Direct download | Files | Free granules | SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| BOOT | [EDB_v15_512k_boot.dsk](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) | 57 | 1 | `3802ba78fa57a9939bb75f5d1d87f6c84a02ed86dd69e4b2a5e9327e63a6f2a6` |
+| TOOLS | [EDB_v15_512k_tools.dsk](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_tools.dsk) | 17 | 46 | `28f1fdc5ac24bd7227666545381facce2e50a0f8aded441d48ba90f1a4c75f60` |
+| BENCH | [EDB_v15_512k_bench.dsk](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) | 46 | 5 | `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13` |
 
-**Authoritative release SHA-256 checksums (GitHub release metadata):**
+Each image is 184,320 bytes. All 120 extracted payloads match; see [release synchronization](docs/release_sync.md) and [manifest](extracted/manifest.json). The owner approved the December 10 BOOT and TOOLS following interactive testing of the AutoSequence and routing changes. Earlier host-side routing tests passed 50 cases. Publication is a static byte-level audit, not a new emulator test or comprehensive qualification of every boot-drive, error/BREAK window, VCC Plus build or Star Bridge workload.
 
-```text
-EDB_v15_512k_boot.dsk
-ddcb2368784faabbb3d1025550fce81fa8565102967f7713e7fbcf827bb5521a
-
-EDB_v15_512k_TOOLS.dsk
-4f0c097bb6d8b7119c374495c778ad83db793329119f85885d55c3bfa5d054f5
-
-EDB_v15_512k_BENCH.dsk
-8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13
-```
-
-**Distribution status:** All three root DSKs and all 117 extracted files match the owner-uploaded release images. Free granules: BOOT 5, TOOLS 46, BENCH 5. The tag remains an earlier source snapshot. See [release synchronization status](docs/RELEASE_SYNC.md).
-
-The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 512k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.
+The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 8192k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.
 
 ## Getting started with EDB v15
 
-**Recommended for all features:** the [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB). The project previously identified [VCC-EDB v2.1.9.34](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.34) as a compatible build; check its current documentation and releases for updates.
+**Recommended for all features:** [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Latest published emulator version checked December 10: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36). For the accelerated profile use native Hitachi 6309 at 125.28 MHz; select 8 MiB for Star Bridge. Ordinary EDB targets 512K or greater. VCC Plus for Mac 3.9.0 is a separate development integration of the FD-502 protocol.
 
 1. Configure a compatible VCC-EDB installation with 512K RAM and the EDB-compatible ROM/driver environment.
-2. Download all three disks from the v15 Release.
+2. Download the matching v15.39 images above.
 3. Boot from BOOT. Mount TOOLS when using the full HELP and file utilities, and BENCH for XMM diagnostics/benchmark comparisons.
 4. At EDB's prompt, explore:
 
@@ -273,7 +268,7 @@ HELP
 XMM
 ```
 
-5. Open **XMM** and choose **RUN BENCHMARK TESTS** or **SHOW SYSTEM INFO**, or consult [Chapter 5 of the User Manual](docs/USER_MANUAL.md#5-basic-programming-finding-and-editing) for programming and editing examples.
+5. Open **XMM** and choose **RUN BENCHMARK TESTS** or **SHOW SYSTEM INFO**, or consult [Chapter 5 of the User Manual](docs/user_manual.md#5-basic-programming-finding-and-editing) for programming and editing examples.
 
 **Physical CoCo 3:** The project is centered on a 512K Color Computer 3. Traditional disk/BASIC tasks can work with compatible real hardware. VCC-specific features - notably certain high-speed execution options, custom-ROM integrations and disk-image playlists - depend on the VCC-EDB environment rather than a stock machine. A VCC clock setting such as 125.28 MHz is an emulator configuration, not a stock 6809 clock rate.
 
@@ -285,18 +280,18 @@ EDB_v15_512k_tools.dsk      Official TOOLS disk
 EDB_v15_512k_bench.dsk      Official BENCH disk
 
 extracted/
-  boot/                     54 extracted BOOT files
+  boot/                     57 extracted BOOT files
   tools/                    17 extracted TOOLS files
   bench/                    46 extracted BENCH files
-  MANIFEST.json             Hashes, disk geometry, file counts, integrity checks
+  manifest.json             Hashes, disk geometry, file counts, integrity checks
 
 docs/
-  USER_MANUAL.md            Complete v15 user-facing handbook
-  BASIC_PROGRAM_REFERENCE.md  BASIC program index and source links
-  BASIC_PROGRAMS_BOOT.md    BOOT program functions and dependencies
-  BASIC_PROGRAMS_TOOLS.md   TOOLS functions and maintenance utilities
-  BASIC_PROGRAMS_BENCH.md   XMM, measurements, Sockmaster and viewer
-  SOCKMASTER_BENCH.md       Classic loop, reference scores and comparison viewer
+  user_manual.md            Complete v15 user-facing handbook
+  basic_program_reference.md  BASIC program index and source links
+  basic_programs_boot.md    BOOT program functions and dependencies
+  basic_programs_tools.md   TOOLS functions and maintenance utilities
+  basic_programs_bench.md   XMM, measurements, Sockmaster and viewer
+  sockmaster_bench.md       Classic loop, reference scores and comparison viewer
 
 README.md                   This project introduction and current downloads
 ```
@@ -307,13 +302,21 @@ The source inventory and technical documents identify internal GOSUB routines, f
 
 ## Documentation and technical references
 
-- [**Complete EDB v15 User Manual**](docs/USER_MANUAL.md) - daily commands, configuration, programming, file management, XMM, examples and precautions.
-- [**Complete BASIC program/function index**](docs/BASIC_PROGRAM_REFERENCE.md) - all **49** `.BAS` entries, with disk locations and links.
-- [BOOT program reference](docs/BASIC_PROGRAMS_BOOT.md) - startup, drive/volume commands, editing, configuration, upgrade and cache functions.
-- [TOOLS program reference](docs/BASIC_PROGRAMS_TOOLS.md) - HELP, FIND/TYPE, DISKCOPY, CHKDSK, INSTALL, MEM and related commands.
-- [BENCH program reference](docs/BASIC_PROGRAMS_BENCH.md) - XMM, 6809/6309 native benchmarks, Sockmaster and comparison page details.
-- [Sockmaster Classic BASIC](docs/SOCKMASTER_BENCH.md) - reference scores, EDB comparison, measured score format and viewer usage.
-- [Extraction manifest](extracted/MANIFEST.json) - image sizes, granule allocation and exact-extraction verification.
+- [**Complete EDB v15 User Manual**](docs/user_manual.md) - daily commands, configuration, programming, file management, XMM, examples and precautions.
+- [**Complete BASIC program/function index**](docs/basic_program_reference.md) - all **49** `.BAS` entries, with disk locations and links.
+- [BOOT program reference](docs/basic_programs_boot.md) - startup, drive/volume commands, editing, configuration, upgrade and cache functions.
+- [TOOLS program reference](docs/basic_programs_tools.md) - HELP, FIND/TYPE, DISKCOPY, CHKDSK, INSTALL, MEM and related commands.
+- [BENCH program reference](docs/basic_programs_bench.md) - XMM, 6809/6309 native benchmarks, Sockmaster and comparison page details.
+- [Sockmaster Classic BASIC](docs/sockmaster_bench.md) - reference scores, EDB comparison, measured score format and viewer usage.
+- [Extraction manifest](extracted/manifest.json) - image sizes, granule allocation and exact-extraction verification.
+
+- [AI development prompt](docs/edb_ai_programming_prompt.md)
+- [Raster engine](docs/edb_raster_graphics_engine.md)
+- [Native audio engine](docs/star_bridge_audio_engine.md)
+- [8 MiB addressing](docs/vcc_edb_8mib_memory_addressing.md)
+- [X-screen format](docs/x_screen_format.md)
+- [Star Bridge current architecture](docs/star_bridge_development.md)
+- [Release notes](docs/release_v15.39.md) and [synchronization](docs/release_sync.md)
 
 The repository contains the **core BOOT / TOOLS / BENCH suite**. EDB also has separate related companion disks/projects for specialized editors, graphics, sound and development work; this three-disk core is not a catalog of every companion project.
 
@@ -332,7 +335,7 @@ The project protocol is:
 
 Because EDB includes native code, tokenized BASIC and binary disk images, careful verification matters. Appropriate checks include BASIC token/linked-line structure, byte-for-byte source extraction, directory/FAT chain integrity, checksum comparisons, and clear separation of **static analysis** from **VCC-EDB / hardware runtime tests**.
 
-The exact current repository extraction is recorded in [MANIFEST.json](extracted/MANIFEST.json). All three release attachments and root images match.
+The exact current repository extraction is recorded in [manifest.json](extracted/manifest.json). The root images and extracted files are byte-for-byte synchronized.
 
 ## The spirit of EDB
 
