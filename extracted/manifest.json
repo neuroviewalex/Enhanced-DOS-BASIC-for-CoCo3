@@ -1,0 +1,1373 @@
+{
+  "format": "EDB extraction manifest v2",
+  "distribution": "v15.39",
+  "source_repository": "neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3",
+  "source_branch": "main",
+  "source_commit_note": "Authoritative source is the owner-approved disk bytes; source commit and release tag should contain these exact blobs.",
+  "approved": "2026-12-10",
+  "extraction": {
+    "disk_geometry": "40 tracks x 18 sectors x 256 bytes",
+    "reserved_track": 17,
+    "fat_location": "Track 17, sector 2, 78 entries",
+    "directory_location": "Track 17, sectors 3–11, 32-byte entries",
+    "granule_mapping": "78 granules of 9 sectors, skip physical track 17",
+    "terminal_markers": "C1–C9, final-sector bytes 14–15",
+    "host_filenames": "Lowercase except the EDB prefix in distribution disk filenames; internal disk names unchanged."
+  },
+  "disks": [
+    {
+      "filename": "EDB_v15_512k_boot.dsk",
+      "sha256": "3802ba78fa57a9939bb75f5d1d87f6c84a02ed86dd69e4b2a5e9327e63a6f2a6",
+      "git_blob_sha": "74574c4d4a253127641674b7b0eeb1021e70c330",
+      "size_bytes": 184320,
+      "active_files": 57,
+      "allocated_granules": 77,
+      "free_granules": [
+        77
+      ]
+    },
+    {
+      "filename": "EDB_v15_512k_tools.dsk",
+      "sha256": "28f1fdc5ac24bd7227666545381facce2e50a0f8aded441d48ba90f1a4c75f60",
+      "git_blob_sha": "9fe60ee87854430baa4fb7b7bfd589c6e56fff42",
+      "size_bytes": 184320,
+      "active_files": 17,
+      "allocated_granules": 32,
+      "free_granules": [
+        7,
+        11,
+        15,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        36,
+        37,
+        38,
+        39,
+        40,
+        45,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ]
+    },
+    {
+      "filename": "EDB_v15_512k_bench.dsk",
+      "sha256": "8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13",
+      "git_blob_sha": "9c03b736d6efe139880f0a531b4ea7c88cea6004",
+      "size_bytes": 184320,
+      "active_files": 46,
+      "allocated_granules": 73,
+      "free_granules": [
+        73,
+        74,
+        75,
+        76,
+        77
+      ]
+    }
+  ],
+  "extracted_files": 120,
+  "files": [
+    {
+      "path": "extracted/bench/autorun.inf",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "autorun.inf",
+      "size_bytes": 43,
+      "git_blob_sha": "f789e2fb63be10ffd46170afc75951571816cf89",
+      "granules": [
+        59
+      ]
+    },
+    {
+      "path": "extracted/bench/bench1.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "BENCH1.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "e65a55170e9d59736488e5db8ef6fdc9225b43ea",
+      "granules": [
+        9
+      ]
+    },
+    {
+      "path": "extracted/bench/bench2.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "BENCH2.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "8198be21ca52434d64ab7dce926d4eac623e68e4",
+      "granules": [
+        10
+      ]
+    },
+    {
+      "path": "extracted/bench/bench3.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "BENCH3.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "a6b0290405f03ae72c303894a5d95fbb3935120f",
+      "granules": [
+        11
+      ]
+    },
+    {
+      "path": "extracted/bench/bench4.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "BENCH4.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "fecd7ac674a04e52abb9d184835b3bf2b656d1a3",
+      "granules": [
+        12
+      ]
+    },
+    {
+      "path": "extracted/bench/bench5.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "BENCH5.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "d5f619cd3a19d89efae986b5e42bf82b5c100bd0",
+      "granules": [
+        13
+      ]
+    },
+    {
+      "path": "extracted/bench/help.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "HELP.BAS",
+      "size_bytes": 10812,
+      "git_blob_sha": "afb82a867e4b36168a9c7b7b82634ae0cb29597f",
+      "granules": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "path": "extracted/bench/hrtandy.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "HRTANDY.DRV",
+      "size_bytes": 204,
+      "git_blob_sha": "769ec81e65368ca8c38b89c98e30f8e7d2467752",
+      "granules": [
+        14
+      ]
+    },
+    {
+      "path": "extracted/bench/smbench.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "SMBENCH.BAS",
+      "size_bytes": 1619,
+      "git_blob_sha": "1427a9fe59c91b75b2f940cc5e32ab5448fad756",
+      "granules": [
+        1
+      ]
+    },
+    {
+      "path": "extracted/bench/smbscore.dat",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "SMBSCORE.DAT",
+      "size_bytes": 48,
+      "git_blob_sha": "38e5840e300b57b28de71162cfd9b99299faeb48",
+      "granules": [
+        41
+      ]
+    },
+    {
+      "path": "extracted/bench/volume.inf",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "volume.inf",
+      "size_bytes": 14,
+      "git_blob_sha": "0f809e0b93c580d16dd61da9205d8102f2f741b9",
+      "granules": [
+        32
+      ]
+    },
+    {
+      "path": "extracted/bench/xbench.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XBENCH.BAS",
+      "size_bytes": 8704,
+      "git_blob_sha": "de65d8c0d3fa4593994f2817fe6b4770ed886e44",
+      "granules": [
+        22,
+        50,
+        52,
+        66
+      ]
+    },
+    {
+      "path": "extracted/bench/xbref.dat",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XBREF.DAT",
+      "size_bytes": 80,
+      "git_blob_sha": "15876df67d09cf7b1b6216ae4d7a2bb037c8ea19",
+      "granules": [
+        72
+      ]
+    },
+    {
+      "path": "extracted/bench/xbscore.dat",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XBSCORE.DAT",
+      "size_bytes": 474,
+      "git_blob_sha": "178d3e22afacb9bb0b87260a1bb7fdf293a21ffe",
+      "granules": [
+        34
+      ]
+    },
+    {
+      "path": "extracted/bench/xhover.bin",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XHOVER.BIN",
+      "size_bytes": 1214,
+      "git_blob_sha": "45971e658868779b574bb2c82ec573121d520fce",
+      "granules": [
+        69
+      ]
+    },
+    {
+      "path": "extracted/bench/xkey.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XKEY.DRV",
+      "size_bytes": 319,
+      "git_blob_sha": "e81f44e9eacc5e65770588fd7cf57bfd46098826",
+      "granules": [
+        51
+      ]
+    },
+    {
+      "path": "extracted/bench/xmall.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMALL.BAS",
+      "size_bytes": 3917,
+      "git_blob_sha": "fb7e2e8d9186d6117c96730e2182bc16d48b0df4",
+      "granules": [
+        44,
+        46
+      ]
+    },
+    {
+      "path": "extracted/bench/xmath.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMATH.DRV",
+      "size_bytes": 1034,
+      "git_blob_sha": "bf6590c0d10946e029c70f81d4ec2a6ac0e2c758",
+      "granules": [
+        39
+      ]
+    },
+    {
+      "path": "extracted/bench/xmbcpu.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMBCPU.BAS",
+      "size_bytes": 5882,
+      "git_blob_sha": "d5da3afb2c0b196c6ab26d9977a717de6d872592",
+      "granules": [
+        61,
+        62,
+        65
+      ]
+    },
+    {
+      "path": "extracted/bench/xmenu.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMENU.BAS",
+      "size_bytes": 2571,
+      "git_blob_sha": "9b3157b4736c6c6838fdc9771513484eff569237",
+      "granules": [
+        67,
+        71
+      ]
+    },
+    {
+      "path": "extracted/bench/xmm.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMM.BAS",
+      "size_bytes": 7490,
+      "git_blob_sha": "a64aa4fdfebc47334dee30e7c16461dabe402346",
+      "granules": [
+        15,
+        31,
+        42,
+        43
+      ]
+    },
+    {
+      "path": "extracted/bench/xmm6309.bin",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMM6309.BIN",
+      "size_bytes": 3415,
+      "git_blob_sha": "348f0666638b0a177db47ce2498fb52cd5a29798",
+      "granules": [
+        40,
+        60
+      ]
+    },
+    {
+      "path": "extracted/bench/xmm6809.bin",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMM6809.BIN",
+      "size_bytes": 3415,
+      "git_blob_sha": "737ccc9d2bb2c85cfa74b78c302b178a9829b3a5",
+      "granules": [
+        20,
+        45
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall1.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL1.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "70d4e2dc88c755dd7c350a0a9e3b8d582e33d44a",
+      "granules": [
+        47
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall10.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL10.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "5366e12ed6d714877c5211bd8158036add0f0d04",
+      "granules": [
+        64
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall2.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL2.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "cee3371887b53320bb602cd787c71e7160202765",
+      "granules": [
+        48
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall3.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL3.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "712874184cd50bd3c0b04d866a793e87c4099bb6",
+      "granules": [
+        49
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall4.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL4.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "b905066df3a6e24aafd880237b8653e49b2e88cf",
+      "granules": [
+        53
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall5.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL5.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "66f7e764367bed8b9fe629927511b48a59dc3f03",
+      "granules": [
+        54
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall6.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL6.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "944d963de5b246ced5751fd65dd3aaa0da9025e1",
+      "granules": [
+        55
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall7.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL7.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "ce873b231488943dda4b886ac5cbbbb308ab576e",
+      "granules": [
+        56
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall8.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL8.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "b72380aede6adce94416193f2e6c03e2863a619f",
+      "granules": [
+        58
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmall9.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMALL9.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "74f3ac9b51d4d2844ce2d1d97b4329321542f504",
+      "granules": [
+        63
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmhw.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMHW.DRV",
+      "size_bytes": 2876,
+      "git_blob_sha": "3a64034d631ae842f95fe2d8ff1c2bf3d9c67f5c",
+      "granules": [
+        37,
+        38
+      ]
+    },
+    {
+      "path": "extracted/bench/xmmmenu.x32",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMMMENU.X32",
+      "size_bytes": 723,
+      "git_blob_sha": "f38a3c947cb1c6a2c8998dce18d7052d7e46bf16",
+      "granules": [
+        68
+      ]
+    },
+    {
+      "path": "extracted/bench/xmscore.dat",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMSCORE.DAT",
+      "size_bytes": 150,
+      "git_blob_sha": "5a513695206b94206f6717774d0eb286920559c8",
+      "granules": [
+        35
+      ]
+    },
+    {
+      "path": "extracted/bench/xmshow.bas",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XMSHOW.BAS",
+      "size_bytes": 6568,
+      "git_blob_sha": "ea1256df31ec692c1a0da71048bfdb4a9c0ae660",
+      "granules": [
+        0,
+        7,
+        8
+      ]
+    },
+    {
+      "path": "extracted/bench/xtalloc.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTALLOC.DRV",
+      "size_bytes": 2632,
+      "git_blob_sha": "f667ee3f784bbf448398d13ea6e4024e600aca0e",
+      "granules": [
+        17,
+        18
+      ]
+    },
+    {
+      "path": "extracted/bench/xtapi.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTAPI.DRV",
+      "size_bytes": 2398,
+      "git_blob_sha": "539ef1fdfdb9a84f94dae2538bf5b1833852e06b",
+      "granules": [
+        23,
+        70
+      ]
+    },
+    {
+      "path": "extracted/bench/xtarena.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTARENA.DRV",
+      "size_bytes": 2766,
+      "git_blob_sha": "cced1e17da142dd4c385f92cd84e863ede58e0ec",
+      "granules": [
+        19,
+        21
+      ]
+    },
+    {
+      "path": "extracted/bench/xtgc.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTGC.DRV",
+      "size_bytes": 2931,
+      "git_blob_sha": "6e2c2d69ec4a78a2d9582217a94f2d51427ad94c",
+      "granules": [
+        26,
+        27
+      ]
+    },
+    {
+      "path": "extracted/bench/xthw.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTHW.DRV",
+      "size_bytes": 2149,
+      "git_blob_sha": "a0c01fee85cc7641f47b098d16fed42b6d762905",
+      "granules": [
+        16
+      ]
+    },
+    {
+      "path": "extracted/bench/xtmath.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTMATH.DRV",
+      "size_bytes": 5481,
+      "git_blob_sha": "78091f62631ea6a7f22fc995f2840bd5aa107232",
+      "granules": [
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "path": "extracted/bench/xtobj.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTOBJ.DRV",
+      "size_bytes": 2957,
+      "git_blob_sha": "22e9ebaebb6908c267d8063de4ac047b067ec44e",
+      "granules": [
+        24,
+        25
+      ]
+    },
+    {
+      "path": "extracted/bench/xtpage.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTPAGE.DRV",
+      "size_bytes": 1495,
+      "git_blob_sha": "59998b3095b6ea6c9cc6e1785cb5a196c9969007",
+      "granules": [
+        36
+      ]
+    },
+    {
+      "path": "extracted/bench/xtsign.drv",
+      "disk": "EDB_v15_512k_bench.dsk",
+      "internal_name": "XTSIGN.DRV",
+      "size_bytes": 2687,
+      "git_blob_sha": "2927247ccad2930e6de3dce92684c30613bf65d4",
+      "granules": [
+        33,
+        57
+      ]
+    },
+    {
+      "path": "extracted/boot/*.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "*.BAS",
+      "size_bytes": 886,
+      "git_blob_sha": "2d268cd2f7fa7a6e42ed2a585d94f9f5526df2ea",
+      "granules": [
+        42
+      ]
+    },
+    {
+      "path": "extracted/boot/admin.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "ADMIN.BAS",
+      "size_bytes": 2266,
+      "git_blob_sha": "9c120aa934754194f8264318b1ebb5c0436db59e",
+      "granules": [
+        54
+      ]
+    },
+    {
+      "path": "extracted/boot/admin.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "admin.inf",
+      "size_bytes": 37,
+      "git_blob_sha": "fb319189ae3730f8d4715799c3fbb89482ec6b90",
+      "granules": [
+        63
+      ]
+    },
+    {
+      "path": "extracted/boot/autorun.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "AUTORUN.BAS",
+      "size_bytes": 3434,
+      "git_blob_sha": "431c47ddc435e0b1f5ed210afa7f77a5c6667321",
+      "granules": [
+        62,
+        72
+      ]
+    },
+    {
+      "path": "extracted/boot/boot.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "BOOT.DRV",
+      "size_bytes": 1229,
+      "git_blob_sha": "923182267deab66fb902c41133ece0d53a371a8d",
+      "granules": [
+        27
+      ]
+    },
+    {
+      "path": "extracted/boot/bootinst.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "BOOTINST.DRV",
+      "size_bytes": 1159,
+      "git_blob_sha": "caf7cec6d42fe63f0f3d0eadd100d33011928674",
+      "granules": [
+        15
+      ]
+    },
+    {
+      "path": "extracted/boot/cd.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CD.BAS",
+      "size_bytes": 8513,
+      "git_blob_sha": "15d563622b76164f3761a1ad4cca52efcc9d3b86",
+      "granules": [
+        38,
+        39,
+        40,
+        44
+      ]
+    },
+    {
+      "path": "extracted/boot/cdinit.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CDINIT.DRV",
+      "size_bytes": 3535,
+      "git_blob_sha": "31520c241d172478e07515503a5165d2b196a933",
+      "granules": [
+        51,
+        57
+      ]
+    },
+    {
+      "path": "extracted/boot/cdseq.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CDSEQ.DRV",
+      "size_bytes": 2214,
+      "git_blob_sha": "236577fa0846e1e687555711d241182fc7b060e6",
+      "granules": [
+        48
+      ]
+    },
+    {
+      "path": "extracted/boot/color.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "COLOR.BAS",
+      "size_bytes": 4492,
+      "git_blob_sha": "7137d08bcc28a87d613441ffbaae7552b87d30e4",
+      "granules": [
+        1,
+        67
+      ]
+    },
+    {
+      "path": "extracted/boot/commands.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "COMMANDS.DRV",
+      "size_bytes": 2160,
+      "git_blob_sha": "60a50547a09fc401e2d67435222f28fed94f08fb",
+      "granules": [
+        16
+      ]
+    },
+    {
+      "path": "extracted/boot/cpu.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CPU.DRV",
+      "size_bytes": 1465,
+      "git_blob_sha": "7246cab16a470603ddcc15f6c287092e5fc8c5fa",
+      "granules": [
+        50
+      ]
+    },
+    {
+      "path": "extracted/boot/cpuid.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CPUID.BAS",
+      "size_bytes": 313,
+      "git_blob_sha": "5d00986835633918a8066329d76c3b5ede4d6620",
+      "granules": [
+        53
+      ]
+    },
+    {
+      "path": "extracted/boot/cursor.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "CURSOR.BAS",
+      "size_bytes": 384,
+      "git_blob_sha": "f10293b2ec07a5f50e46cb389f3b287eb3a56805",
+      "granules": [
+        68
+      ]
+    },
+    {
+      "path": "extracted/boot/del.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DEL.BAS",
+      "size_bytes": 404,
+      "git_blob_sha": "bf896f1d226b1a6bb629cc4f61d40217056bd5af",
+      "granules": [
+        28
+      ]
+    },
+    {
+      "path": "extracted/boot/dir.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DIR.BAS",
+      "size_bytes": 2828,
+      "git_blob_sha": "10e8911fc04df1a0385eca06b5f4a33b1e5db856",
+      "granules": [
+        37,
+        49
+      ]
+    },
+    {
+      "path": "extracted/boot/diskfix.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DISKFIX.DRV",
+      "size_bytes": 989,
+      "git_blob_sha": "a5c51376730dcc6f522529117a94980053f70860",
+      "granules": [
+        2
+      ]
+    },
+    {
+      "path": "extracted/boot/dos.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DOS.DRV",
+      "size_bytes": 5313,
+      "git_blob_sha": "1fd047823fb1000f8ba5735baaef4aea32921fb1",
+      "granules": [
+        3,
+        18,
+        26
+      ]
+    },
+    {
+      "path": "extracted/boot/dosboot.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DOSBOOT.DRV",
+      "size_bytes": 271,
+      "git_blob_sha": "bcddaac44adc80b4effa1f32ac42490004550c2f",
+      "granules": [
+        61
+      ]
+    },
+    {
+      "path": "extracted/boot/doscore.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "DOSCORE.DRV",
+      "size_bytes": 22746,
+      "git_blob_sha": "304f185b064c28eb57366a4a9c586a716b7e6752",
+      "granules": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "path": "extracted/boot/edit.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "EDIT.BAS",
+      "size_bytes": 1673,
+      "git_blob_sha": "8afa846f2706cdf26197bc495897ff047063b9c3",
+      "granules": [
+        70
+      ]
+    },
+    {
+      "path": "extracted/boot/edit.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "EDIT.DRV",
+      "size_bytes": 2072,
+      "git_blob_sha": "ea16074862c8add29785b556694dcfcf2aa8291b",
+      "granules": [
+        25
+      ]
+    },
+    {
+      "path": "extracted/boot/ezrun.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "EZRUN.DRV",
+      "size_bytes": 234,
+      "git_blob_sha": "8f3e4df7f2a0d0a4723829e7b4ee2ba735b2ad38",
+      "granules": [
+        4
+      ]
+    },
+    {
+      "path": "extracted/boot/flip.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "flip.inf",
+      "size_bytes": 25,
+      "git_blob_sha": "b8b753eccbd6505166921f37af6c6a7ae66b80b7",
+      "granules": [
+        64
+      ]
+    },
+    {
+      "path": "extracted/boot/format.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "FORMAT.BAS",
+      "size_bytes": 1899,
+      "git_blob_sha": "9466e93e82f92ad0fd4c87facbe22650bf0fa116",
+      "granules": [
+        22
+      ]
+    },
+    {
+      "path": "extracted/boot/help.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "HELP.BAS",
+      "size_bytes": 1150,
+      "git_blob_sha": "133e1b04a86d7dbe89e3af431de6bf64672466a4",
+      "granules": [
+        17
+      ]
+    },
+    {
+      "path": "extracted/boot/history.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "HISTORY.DRV",
+      "size_bytes": 1711,
+      "git_blob_sha": "7f34109874c2e3a51b222921692b96c8867dfab1",
+      "granules": [
+        21
+      ]
+    },
+    {
+      "path": "extracted/boot/id.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "ID.BAS",
+      "size_bytes": 471,
+      "git_blob_sha": "8a6a902cb47d1faec369cbbc8bcecdd4b728b848",
+      "granules": [
+        41
+      ]
+    },
+    {
+      "path": "extracted/boot/keyrep.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "KEYREP.BAS",
+      "size_bytes": 1474,
+      "git_blob_sha": "7e58bdfbfbc730e9bded419fe67452a6fb982b01",
+      "granules": [
+        71
+      ]
+    },
+    {
+      "path": "extracted/boot/keyrep.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "keyrep.inf",
+      "size_bytes": 9,
+      "git_blob_sha": "a1a59db7d676aea8e841ef7869af816f9e08038a",
+      "granules": [
+        60
+      ]
+    },
+    {
+      "path": "extracted/boot/label.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "LABEL.BAS",
+      "size_bytes": 943,
+      "git_blob_sha": "59df13ad1ffca702bf483a2ea45f2f62d7eb18fb",
+      "granules": [
+        33
+      ]
+    },
+    {
+      "path": "extracted/boot/last.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "LAST.BAS",
+      "size_bytes": 560,
+      "git_blob_sha": "f16f24e05c9a330f5004a7dfb9e0fbdbb0415e6c",
+      "granules": [
+        20
+      ]
+    },
+    {
+      "path": "extracted/boot/path.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "PATH.BAS",
+      "size_bytes": 501,
+      "git_blob_sha": "22a1c060e29f08f1b7eeea3e85f13ba72923d146",
+      "granules": [
+        36
+      ]
+    },
+    {
+      "path": "extracted/boot/path.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "PATH.DRV",
+      "size_bytes": 767,
+      "git_blob_sha": "bce8a8dfe1c255b8de7798c3cbbf0b73c2e3629e",
+      "granules": [
+        23
+      ]
+    },
+    {
+      "path": "extracted/boot/prompt.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "PROMPT.DRV",
+      "size_bytes": 232,
+      "git_blob_sha": "1eed14f7fe93f51bf245c4b74e5f1d8b393da843",
+      "granules": [
+        66
+      ]
+    },
+    {
+      "path": "extracted/boot/ramboot.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "RAMBOOT.DRV",
+      "size_bytes": 3936,
+      "git_blob_sha": "d1dee87d9f34cab7ee89fda84d3c55c28be71ecf",
+      "granules": [
+        29,
+        30
+      ]
+    },
+    {
+      "path": "extracted/boot/ramdisk.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "RAMDISK.DRV",
+      "size_bytes": 454,
+      "git_blob_sha": "930533c970c7ca0e31fa56edf17b19487a91042c",
+      "granules": [
+        52
+      ]
+    },
+    {
+      "path": "extracted/boot/reboot.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "REBOOT.BAS",
+      "size_bytes": 291,
+      "git_blob_sha": "54cea186a9a9dbc3fa8b1a8bf505d80aecc6e6f6",
+      "granules": [
+        19
+      ]
+    },
+    {
+      "path": "extracted/boot/ren.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "REN.BAS",
+      "size_bytes": 2186,
+      "git_blob_sha": "6914687b3ed1f2a0c95f26d13398dbdbdbefc631",
+      "granules": [
+        46
+      ]
+    },
+    {
+      "path": "extracted/boot/seq.bin",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SEQ.BIN",
+      "size_bytes": 144,
+      "git_blob_sha": "a040f3089fef7c459d1fec4a8a22b80f227b5f15",
+      "granules": [
+        59
+      ]
+    },
+    {
+      "path": "extracted/boot/silent.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SILENT.DRV",
+      "size_bytes": 73,
+      "git_blob_sha": "f719ef4add8b900677dcec239366deadce8c696d",
+      "granules": [
+        69
+      ]
+    },
+    {
+      "path": "extracted/boot/spinner.drv",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SPINNER.DRV",
+      "size_bytes": 782,
+      "git_blob_sha": "d61c622da36d43d77298ec90afeebb5504e113ce",
+      "granules": [
+        0
+      ]
+    },
+    {
+      "path": "extracted/boot/startup.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "STARTUP.BAS",
+      "size_bytes": 2052,
+      "git_blob_sha": "0a2047f0e129e4342185c09ddc09dceb82b3f07c",
+      "granules": [
+        56
+      ]
+    },
+    {
+      "path": "extracted/boot/startup.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "startup.inf",
+      "size_bytes": 41,
+      "git_blob_sha": "9bfa0a6277b50c66d1faeb2eb5cd3ce3fa5c9673",
+      "granules": [
+        58
+      ]
+    },
+    {
+      "path": "extracted/boot/startup.x32",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "startup.x32",
+      "size_bytes": 630,
+      "git_blob_sha": "38bac2de011a6690b4faf9f8c602b9e7be68bf71",
+      "granules": [
+        45
+      ]
+    },
+    {
+      "path": "extracted/boot/sysabank.bin",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SYSABANK.BIN",
+      "size_bytes": 2602,
+      "git_blob_sha": "0cb57e34503dd9370a01620dc588a1c9cbb1aaf2",
+      "granules": [
+        73,
+        74
+      ]
+    },
+    {
+      "path": "extracted/boot/sysabins.bin",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SYSABINS.BIN",
+      "size_bytes": 115,
+      "git_blob_sha": "77677e5be98aa5aaf3b47337fdceb4c86f3d95f8",
+      "granules": [
+        75
+      ]
+    },
+    {
+      "path": "extracted/boot/sysaguar.bin",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "SYSAGUAR.BIN",
+      "size_bytes": 141,
+      "git_blob_sha": "87756a411bb4705dc627209b34b75f7b04d49112",
+      "granules": [
+        76
+      ]
+    },
+    {
+      "path": "extracted/boot/sysinfo.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "sysinfo.inf",
+      "size_bytes": 35,
+      "git_blob_sha": "2c0bcdbcb8868df5816e6d7af72b2394e6cf42d9",
+      "granules": [
+        35
+      ]
+    },
+    {
+      "path": "extracted/boot/upgrade.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "UPGRADE.BAS",
+      "size_bytes": 2257,
+      "git_blob_sha": "baf675afbe07d04640fe52e5ebf625615e9efb14",
+      "granules": [
+        55
+      ]
+    },
+    {
+      "path": "extracted/boot/user.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "USER.BAS",
+      "size_bytes": 2262,
+      "git_blob_sha": "1a198ad1168c4e4d7b2c6fcac5df6359cdc50849",
+      "granules": [
+        47
+      ]
+    },
+    {
+      "path": "extracted/boot/user.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "user.inf",
+      "size_bytes": 37,
+      "git_blob_sha": "f7d41026be81da9ddbd014918c049de565d9e938",
+      "granules": [
+        43
+      ]
+    },
+    {
+      "path": "extracted/boot/vcc.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "VCC.BAS",
+      "size_bytes": 278,
+      "git_blob_sha": "c5da79da887820139990024bb73810c067895e54",
+      "granules": [
+        65
+      ]
+    },
+    {
+      "path": "extracted/boot/ver.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "VER.BAS",
+      "size_bytes": 815,
+      "git_blob_sha": "7994f4d37073bd055a47685b9dbd322b220cabae",
+      "granules": [
+        24
+      ]
+    },
+    {
+      "path": "extracted/boot/vol.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "VOL.BAS",
+      "size_bytes": 1089,
+      "git_blob_sha": "72a231f48960c6aee0273ba836e3f201fbd1553e",
+      "granules": [
+        32
+      ]
+    },
+    {
+      "path": "extracted/boot/volume.inf",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "volume.inf",
+      "size_bytes": 13,
+      "git_blob_sha": "bd8f7854048be300d3c4721f0e2c234b168a348c",
+      "granules": [
+        31
+      ]
+    },
+    {
+      "path": "extracted/boot/width.bas",
+      "disk": "EDB_v15_512k_boot.dsk",
+      "internal_name": "WIDTH.BAS",
+      "size_bytes": 770,
+      "git_blob_sha": "fe2d6029d48eef948cce5df7dd12602f33b85ba9",
+      "granules": [
+        34
+      ]
+    },
+    {
+      "path": "extracted/tools/chkdsk.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "CHKDSK.BAS",
+      "size_bytes": 911,
+      "git_blob_sha": "56a369d3f482d776cbecc33a99b7cfd1bd0e625f",
+      "granules": [
+        32
+      ]
+    },
+    {
+      "path": "extracted/tools/chkdsk35.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "CHKDSK35.BAS",
+      "size_bytes": 3809,
+      "git_blob_sha": "a0b4361e3890aad09be40c86223cd401ac1d9604",
+      "granules": [
+        46,
+        47
+      ]
+    },
+    {
+      "path": "extracted/tools/chkdsk40.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "CHKDSK40.BAS",
+      "size_bytes": 5174,
+      "git_blob_sha": "642e7057d2c72a197565c43dc5cd514c545ea329",
+      "granules": [
+        23,
+        24,
+        34
+      ]
+    },
+    {
+      "path": "extracted/tools/compare.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "COMPARE.BAS",
+      "size_bytes": 1061,
+      "git_blob_sha": "f36319b76c5e05139745b515ef1fde141a3169c7",
+      "granules": [
+        14
+      ]
+    },
+    {
+      "path": "extracted/tools/diskcopy.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "DISKCOPY.BAS",
+      "size_bytes": 4943,
+      "git_blob_sha": "0dcfc8458a2e3639463db5e1f443b56b36549718",
+      "granules": [
+        17,
+        0,
+        8
+      ]
+    },
+    {
+      "path": "extracted/tools/find.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "FIND.BAS",
+      "size_bytes": 407,
+      "git_blob_sha": "a8bb8e75b6cd00bf71c3b65c7771cdfffd15968a",
+      "granules": [
+        44
+      ]
+    },
+    {
+      "path": "extracted/tools/flip.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "FLIP.BAS",
+      "size_bytes": 3174,
+      "git_blob_sha": "2c5894f788ecbabfb3c2db9c02ce569dffc02d1e",
+      "granules": [
+        65,
+        66
+      ]
+    },
+    {
+      "path": "extracted/tools/help.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "HELP.BAS",
+      "size_bytes": 10812,
+      "git_blob_sha": "afb82a867e4b36168a9c7b7b82634ae0cb29597f",
+      "granules": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "path": "extracted/tools/install.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "INSTALL.BAS",
+      "size_bytes": 4657,
+      "git_blob_sha": "a832cc96735ba0b1f60c64afe4f83262212ed39b",
+      "granules": [
+        1,
+        12,
+        13
+      ]
+    },
+    {
+      "path": "extracted/tools/jump.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "JUMP.BAS",
+      "size_bytes": 1488,
+      "git_blob_sha": "b610cb91068d82e40f97232c441837afc3405495",
+      "granules": [
+        9
+      ]
+    },
+    {
+      "path": "extracted/tools/keypeek.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "KEYPEEK.BAS",
+      "size_bytes": 3049,
+      "git_blob_sha": "f01db44c01f2b73095b69f020e49bc4741975a79",
+      "granules": [
+        33,
+        30
+      ]
+    },
+    {
+      "path": "extracted/tools/mem.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "MEM.BAS",
+      "size_bytes": 1944,
+      "git_blob_sha": "083af4983f8675bfd356b6aeb38ba33687dd5d00",
+      "granules": [
+        16
+      ]
+    },
+    {
+      "path": "extracted/tools/sysmap.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "SYSMAP.BAS",
+      "size_bytes": 350,
+      "git_blob_sha": "71f6a3f2672536ade2f8ed5ecc24b5a89f943bc4",
+      "granules": [
+        10
+      ]
+    },
+    {
+      "path": "extracted/tools/t40.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "T40.BAS",
+      "size_bytes": 392,
+      "git_blob_sha": "7c582e4e2814c9d2bc026b74cd42800dbd13ca06",
+      "granules": [
+        18
+      ]
+    },
+    {
+      "path": "extracted/tools/type.bas",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "TYPE.BAS",
+      "size_bytes": 5331,
+      "git_blob_sha": "60ef44b3c9ab29e064c428e7d167630f93e3811c",
+      "granules": [
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "path": "extracted/tools/volume.inf",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "volume.inf",
+      "size_bytes": 14,
+      "git_blob_sha": "5c904633f6ed287cb4a0629da5506d7eaf7e926e",
+      "granules": [
+        35
+      ]
+    },
+    {
+      "path": "extracted/tools/xkey.drv",
+      "disk": "EDB_v15_512k_tools.dsk",
+      "internal_name": "XKEY.DRV",
+      "size_bytes": 319,
+      "git_blob_sha": "e81f44e9eacc5e65770588fd7cf57bfd46098826",
+      "granules": [
+        51
+      ]
+    }
+  ],
+  "verification": [
+    "BOOT and TOOLS are the exact owner-approved December 10 uploads; BENCH is the unchanged previous distribution disk.",
+    "All three Git blob hashes independently recomputed from retrieved bytes; every FAT chain, file size, unique directory name and granule ownership checked.",
+    "Extracted payload Git hashes independently computed and matched to repository objects; no executable bytes modified by extraction.",
+    "New runtime testing not performed during repository synchronization."
+  ],
+  "credits": "Brian Holman proposed FD-502 AutoSequence detection for VCC Plus for Mac and reported the CDSEQ cache routing issue; EDB owner approved the resulting integration."
+}
