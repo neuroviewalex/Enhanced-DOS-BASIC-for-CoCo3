@@ -1,6 +1,6 @@
 # EDB X-screen file format specification (.X32, .X40, .X80)
 
-**Specification revision:** 1.0 — 2026-12-02  
+**Specification revision:** 1.0 — 2026-12-02 (reviewed December 10, 2026; layout unchanged)  
 **Origin:** Enhanced DOS BASIC (EDB) for the Tandy Color Computer 3  
 **Status:** Published project interoperability specification for the existing EDB v15 X-screen family; not a claim of an adopted industry-wide standard.
 
@@ -224,7 +224,7 @@ For a no-edit round trip using the input itself as an independently trusted temp
 
 ## 10. EDB relationship and references
 
-EDB developed the XSAVE, XEDIT/XCOLOR/X32ED and mouse-based screen-tool families around this representation. Availability and command syntax depend on the particular EDB utility/media revision; the format is independent of a specific editor UI. This publication documents the audited X-screen layouts and does not add utilities or templates to the core BOOT/TOOLS/BENCH disks. Obtain the compatible screen-tool media separately if not included in the release being used.
+EDB developed the XSAVE, XEDIT/XCOLOR/X32ED and mouse-based screen-tool families around this representation. Availability and command syntax depend on the particular EDB utility/media revision; the format is independent of a specific editor UI. This publication documents the audited X-screen layouts and does not add utilities or templates to the core BOOT/TOOLS/BENCH disks. Obtain compatible screen-tool media separately if not included. The v15.39 BENCH screen templates are byte-identical to the prior distribution; BOOT routing and SYSALLOC changes do not change X-screen layout.
 
 Implementation basis: EDB v15 X-screen/XSAVE format audit (2026-11-24), auto-wait integration audit, and lossless-screen and screen-editor UI audits (2026-11-24/25). The profile lengths and addresses were checked against development artifacts. This document does not establish a new tested binary baseline or certify every loader on every CoCo configuration.
 
@@ -233,6 +233,6 @@ Hardware references:
 - [Programming in C on the CoCo 3 — color and palette reference](https://vccplus.brianholman.com/manuals/programming-in-c/colors/)
 - [Super Extended BASIC hardware/ROM reference (Unravelled series)](https://os9projects.com/CD_Archive/TUTORIAL/COCO/UNRAVELLED/SuperExtendedBasic.pdf)
 
-Project: [Enhanced DOS BASIC for CoCo 3](../README.md). See also the [EDB v15 user manual](USER_MANUAL.md).
+Project: [Enhanced DOS BASIC for CoCo 3](../readme.md). See also the [EDB v15 user manual](user_manual.md).
 
 Contributions from other CoCo developers are welcome through the project repository. Changes to stored dimensions, byte order, header semantics or palette representation should be discussed explicitly rather than introduced silently under existing extensions.

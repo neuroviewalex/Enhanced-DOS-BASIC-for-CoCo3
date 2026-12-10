@@ -3,7 +3,8 @@
 **Technical architecture and capabilities report**  
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
 **Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
-**Published:** December 4, 2026
+**Originally published:** December 4, 2026  
+**Reviewed:** December 10, 2026 (EDB v15.39)
 
 ## 1. Overview
 
@@ -11,7 +12,7 @@ The native graphics architecture developed under Enhanced DOS BASIC combines hig
 
 The central technique is to treat the GIME as a programmable raster display controller. Instead of selecting one BASIC graphics mode and a static palette for the entire application, native code controls the display mode, physical video address and palette registers at appropriate synchronization boundaries.
 
-Star Bridge demonstrates this architecture in an interactive application, alongside the native four-voice PCM audio subsystem. The graphics techniques are applicable to other EDB applications.
+Accepted Star Bridge audiovisual demonstrations establish this renderer alongside the native PCM mixer. Later shared-core/SYSALLOC integration remains in development; these demonstrations do not qualify the latest game.
 
 | Property | Demonstrated configuration |
 | --- | --- |
@@ -197,9 +198,9 @@ The demonstrated animation cache contains 24 full 320 × 225 four-bit pixel fram
 
 The actual cached frame files are 36,096 bytes each, including storage beyond the active pixel payload, or 866,304 bytes in total on disk. Resident allocation and alignment can require additional space.
 
-Frames are prepared and loaded before animation playback. Loading is separate from presentation: an application can keep a loading display visible until its animated content is ready.
+Prepare and load each required asset once during the approved startup/loading animation, then consume cached content. Later SYSALLOC development allocates the 960 KiB warp cache with full 10-bit video-page rebasing. Do not assume fixed physical frame banks.
 
-The [8 MiB expanded-memory addressing reference](VCC_EDB_8MIB_MEMORY_ADDRESSING.md) describes the CPU and video addressing model in greater detail.
+The [8 MiB expanded-memory addressing reference](vcc_edb_8mib_memory_addressing.md) describes the CPU and video addressing model in greater detail.
 
 ## 9. Hardware page flipping
 
@@ -287,7 +288,7 @@ The resulting responsibilities are:
 
 These are interleaved activities on one emulated CPU. There is no independent GPU, audio DSP or hardware DMA mixer.
 
-See the companion [Native Real-Time Polyphonic PCM Audio Engine](STAR_BRIDGE_AUDIO_ENGINE.md) for the sound architecture.
+See the companion [Native Real-Time Polyphonic PCM Audio Engine](star_bridge_audio_engine.md) for the sound architecture.
 
 ## 12. High-resolution consoles and high-colour viewscreens in one application
 
@@ -321,9 +322,9 @@ High-resolution interface artwork and raster high-colour media are complementary
 | Visual consistency | 60 sampled viewscreen frames across two recorded runs matched reference pixels for known palette colours within the compared region |
 | Application integration | Owner runtime acceptance |
 
-The figures for palette stores, colour counts and cache payload are derived from the accepted application media, not theoretical marketing figures. The captured-frame results are sample-based; they do not constitute continuous verification of every possible rendered frame or an independent acoustic certification.
+The historical demonstration figures for palette stores, colour counts and cache payload are derived from the accepted application media, not theoretical marketing figures. The captured-frame results are sample-based; they do not constitute continuous verification of every possible rendered frame or an independent acoustic certification.
 
-The demonstration uses cached audiovisual playback. Earlier development has established buffered media streaming techniques, but sustained simultaneous disk-streamed video and audio is a separate workload and is not claimed as verified here.
+The accepted demonstration uses cached audiovisual playback; current integrated-game multimedia, station transitions and recovery remain to be qualified. Earlier development has established buffered media streaming techniques, but sustained simultaneous disk-streamed video and audio is a separate workload and is not claimed as verified here.
 
 The 60 FPS figure is the nominal maximum requested animation cadence in the target environment. Actual host presentation depends on emulator timing, display settings and system performance.
 
@@ -352,11 +353,13 @@ The design exploits the GIME's programmable palette and physical video addressin
 
 ## Related documentation
 
-- [EDB repository README](../README.md)
-- [EDB v15 user manual](USER_MANUAL.md)
-- [Native Real-Time Polyphonic PCM Audio Engine](STAR_BRIDGE_AUDIO_ENGINE.md)
-- [8 MiB expanded-memory addressing](VCC_EDB_8MIB_MEMORY_ADDRESSING.md)
+- [EDB repository README](../readme.md)
+- [EDB v15 user manual](user_manual.md)
+- [Native Real-Time Polyphonic PCM Audio Engine](star_bridge_audio_engine.md)
+- [8 MiB expanded-memory addressing](vcc_edb_8mib_memory_addressing.md)
 - [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB)
 - [VCC-EDB raster timing implementation](https://github.com/neuroviewalex/VCC-EDB/blob/main/coco3.cpp)
 
 This is an architectural report for the native companion multimedia subsystem, not a new BASIC graphics command, a complete driver API specification, or a claim that the engine is included on the three core EDB release disks.
+
+**Current integration status (December 10, 2026):** Star Bridge is a separate single-player application targeting 8 MiB and 125.28 MHz native 6309. The accepted A9A.2 development baseline is limited autonomous crew AI; later graphical/shared-core A9B/A9C and FIX7/FIX7B builds remain candidates. SYSALLOC owns shared state and panel, PCM, warp and infrastructure resources. The ten-handle integration uses a 28-bank station cache of 24 payloads. FIX7 verified transfer of eight Engineering panels (61,440 bytes) from that cache with no discrepancies, eliminating 302 redundant reads in the tested startup path. Preserve the original starfield loading animation, preload once and diagnose failures only. A FIX5 recovery case restored 33,104 protected bytes and released ten handles; later builds need separate qualification. FIX7B passed cold boot/launch with the restored writer; full multimedia initialization, cross-station gameplay, mixer-active stress and reliable SHIFT+BREAK/restart remain open. See [current application architecture](star_bridge_development.md). Earlier accepted audio/graphics demonstrations are not full qualification of the latest game.

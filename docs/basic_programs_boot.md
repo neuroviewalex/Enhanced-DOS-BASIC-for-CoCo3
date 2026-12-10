@@ -1,11 +1,11 @@
 # EDB v15 BASIC Program Reference - BOOT Disk
 
-**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Coverage:** All 26 `.BAS` directory entries in the promoted v15 BOOT disk, including the literal file named `*.BAS`.  
 **Method:** Inspected the tokenized BASIC source in `extracted/boot/` and identified command paths, local GOSUB routines, dependencies and side effects.  
 **Status:** Source-level documentation - not a new hardware/emulator test.  
-**Companion references:** [Complete program index](BASIC_PROGRAM_REFERENCE.md) | [User manual](USER_MANUAL.md) | [TOOLS programs](BASIC_PROGRAMS_TOOLS.md) | [BENCH programs](BASIC_PROGRAMS_BENCH.md).
+**Companion references:** [Complete program index](basic_program_reference.md) | [User manual](user_manual.md) | [TOOLS programs](basic_programs_tools.md) | [BENCH programs](basic_programs_bench.md).
 
 The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line number is an internal routine entry point, not a separate EDB command. EDB's input command tail is often stored at `$FC80`; many programs read it using PEEK and use their line-60000 helper to detect a trailing question mark and call the separate HELP program. Entries marked **destructive** or **system state** deserve particular care.
 
@@ -42,7 +42,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 ## *.BAS - BOOT entry stub
 
-**Source:** [extracted/boot/\*.BAS](../extracted/boot/*.BAS) - the asterisk is part of this CoCo directory filename, not an instruction to run every BASIC file.
+**Source:** [extracted/boot/\*.bas](../extracted/boot/*.bas) - the asterisk is part of this CoCo directory filename, not an instruction to run every BASIC file.
 
 **Use:** Internal startup path; not a general-purpose editing or file command. It detects the CoCoSDC / FD-50X environment, refuses incompatible hardware, initializes video palette and text width, then runs `BOOT.DRV`.
 
@@ -97,7 +97,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 **Use:** Select a drive by number or by a case-insensitive substring of `volume.inf`; `CD ALL` lists mounted volume labels. Relative forms such as `CD .`, `CD ..`, `CD /` return to drive 0 as implemented. A missing visible-volume match can invoke VCC-EDB's drive-3 playlist search via `CDSEQ.DRV`, if supported.
 
-**Main control flow:** Lines 5-190 parse commands, search current drive, cache drive, boot drive, remaining drives, then optionally the playlist; 195-400 select the drive and dispatch the volume/autorun display.
+**Main control flow:** Lines 5-190 parse commands, search current drive, cache drive, boot drive, remaining drives, then optionally the playlist; 191/2300–2395 guard automatic cache restoration; 200–400 select the drive and dispatch the volume/autorun display.
 
 **Internal routines:**
 
@@ -110,10 +110,15 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 | 1700-1800 | Render banner and restore prompt display state. |
 | 1900-1980 | Parse/apply startup colour values. |
 | 2000-2210 | Read volume.inf and find case-insensitive substring matches. |
+| 2300–2395 | Guarded cache-route restoration and rollback. |
 | 2990; 8600-8995 | Bootstrap/menu and profile selection, including user/admin boot configuration. |
 | 50000-50050 | Format long volume labels for display. |
 
 **Dependencies:** `CDINIT.DRV`, `CDSEQ.DRV`, `VOL.BAS`, `DIR.BAS`, `USER.BAS`, `ADMIN.BAS`, `SPINNER.DRV`, `sysinfo.inf`, `autorun.inf`, `startup.inf`, and VCC-EDB playlist protocol. Native-state flags influence cache routing.
+
+A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
+
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
 
 **Caution:** CD can change the active drive, screen mode and colours and may launch an autorun program. Playlist searching is emulator-specific; do not assume it works on real hardware.
 
@@ -187,8 +192,6 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 **Important architecture distinction:** Native `EDIT line-number`, bare `EDIT`, and SHIFT + Up/Down navigation are handled by the **machine-code `EDIT.DRV`**, not the filename dispatcher. EDIT R3 retains the earlier EOF navigation repair and uses controlled redraws with the original ROM typing/keyboard-repeat path.
 
-**Release VCC.BAS:** The owner-uploaded copy includes the period in the positive VCC result message; the negative result ends with an exclamation point.
-
 **Caution:** Loading an editor target changes current BASIC memory. Back up unsaved program edits first.
 
 ## FORMAT.BAS - Initialize a disk directory
@@ -257,7 +260,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 **Internal routines:** 10-20 read `$5EE0-$5EEC`; 30-40 read `$5EED-$5EF9`; 41-45 read `$78DE-$78EA`; 60000-60060 HELP.
 
-**Caution:** A history entry is not proof that the file still exists or that the loaded BASIC program is saved. See the [programming chapter](USER_MANUAL.md#3-last---filename-history).
+**Caution:** A history entry is not proof that the file still exists or that the loaded BASIC program is saved. See the [programming chapter](user_manual.md#3-last---filename-history).
 
 ## PATH.BAS - Drive search order
 
@@ -311,7 +314,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 **Internal routines:** 20-90 parse command; 200-310 full install; 500-510 cache refresh; 600-795 targeted copy and refresh; 800-840 normalize filenames; 1000-1150 enumerate disk directory; 2000-2030 remove destination if present; 3000-3080 generate `UPGRADE.DRV` data manifest; 900-950 report failures; 60000-60060 HELP.
 
-**Dependencies:** Native `RAMBOOT.DRV`, cache drive 3 and filesystem operations. The approved cache baseline includes SEQ.BIN and CDSEQ/CDINIT dependencies.
+**Dependencies:** Native `RAMBOOT.DRV`, cache drive 3 and filesystem operations. The cache includes VCC.BAS, SEQ.BIN and CDSEQ/CDINIT dependencies. The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 
 **Caution:** **System-file overwrite and RAM cache mutation.** It can replace installed programs and change BOOT or cache content. Use only with verified disks and backups.
 
@@ -329,11 +332,11 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 **Syntax:** `VCC`.
 
-**Use:** Reads several memory-mapped registers at `$FF90`, `$FF91`, `$FF94`, `$FF98`, `$FF9C`, `$FF9F`. If all are decimal 27, prints that EDB v15 is running on VCC; otherwise prints the VCC requirement.
+**Use:** `VCC` checks the FD-502 AutoSequence signature `$ED` at `$7F05` and a nonzero version at `$7F06` (standard base `$7F00`). It leaves an already active interface active; otherwise it saves `$7F02`, writes `$ED` to activate extended reads and checks the signature. On success it disables the interface and restores the saved byte unless it was `$ED` (which would reactivate it); on failure it restores the saved byte. No disk-switch request is issued. Exact messages: `EDB is running under VCC-EDB.` or `EDB requires VCC-EDB.`. The positive result indicates protocol availability, not uniquely an emulator brand; compatible implementations such as VCC Plus can pass. CDSEQ requires protocol version 1. A positive result is not proof of a populated playlist or full compatibility. Nondefault base addresses and coincidental RAM signatures remain limitations. There is no GIME fallback; VCC.BAS is included in the boot RAM cache.
 
-**Internal routines:** No GOSUB subroutines; lines 10-40 implement the check.
+**Internal routines:** Lines 10–80 perform the signature check and cleanup; line 100 prints the positive result.
 
-**Scope:** Detects the expected emulator register signature, not a generic emulator-identification API.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
 
 ## VER.BAS - Version information
 
@@ -370,8 +373,14 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 - Many interactive wrappers read `$FC80` for command-tail arguments and implement `? -> HELP.BAS` at lines 60000-60060.
 - Native system files ending in `.DRV` are separate from the BASIC wrappers. This reference documents the BASIC caller and dependencies, not the machine-code internals of every driver.
 - `volume.inf`, `startup.inf`, `user.inf`, `admin.inf`, `autorun.inf`, `keyrep.inf`, and `sysinfo.inf` are persistent files with distinct purposes.
-- Approved EDIT R3 adds filename handoff and first-line entry; the earlier FIX5 `DOSCORE.DRV` SAVE correction is retained in the local candidate. Details belong in the [main manual](USER_MANUAL.md).
+- Approved EDIT R3 adds filename handoff and first-line entry; the earlier FIX5 `DOSCORE.DRV` SAVE correction is retained in the local candidate. Details belong in the [main manual](user_manual.md).
 
 **Source audit:** All 26 v15 BOOT `.BAS` directory entries; contents are original tokenized CoCo BASIC. Subroutine descriptions identify ranges visible in the saved source, not independent emulator tests.
 
-The uploaded BOOT's sysinfo.inf records CoCo3 512k Hitachi 6309 125.28MHz. This is cached data, not a new probe; AUTORUN.BAS and HELP.BAS remain unchanged from the prior repository image.
+The approved BOOT sysinfo.inf records CoCo3 8192k Hitachi 6309 125.28MHz (cached, not a fresh probe). BOOT has 57 active files and one free granule.
+
+## Native SYSALLOC files (v15.39)
+
+The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+
+[sysabank.bin](../extracted/boot/sysabank.bin), [sysabins.bin](../extracted/boot/sysabins.bin), [sysaguar.bin](../extracted/boot/sysaguar.bin).

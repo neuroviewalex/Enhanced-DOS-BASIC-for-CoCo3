@@ -3,7 +3,8 @@
 **Technical architecture and capabilities report**  
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
 **Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
-**Updated:** December 4, 2026
+**Originally published:** December 4, 2026  
+**Updated:** December 10, 2026 (EDB v15.39)
 
 ## 1. Overview
 
@@ -11,7 +12,7 @@ A native, persistent four-voice digital sound engine has been developed for appl
 
 The engine performs mixing in software and sends the result through the original Color Computer 3 six-bit DAC. No additional sound card, hardware mixer, sound coprocessor, audio DMA engine, or additional DAC is required.
 
-The accelerated 6309 and expanded memory of the VCC-EDB environment make the demonstrated configuration practical. Star Bridge is a working application of the engine, but the underlying audio architecture is not specific to that game.
+The accelerated 6309 and expanded memory of the VCC-EDB environment make the demonstrated configuration practical. Previously accepted Star Bridge demonstrations establish the engine capabilities. The later shared-core/SYSALLOC production integration remains unqualified.
 
 | Specification | Value |
 | --- | --- |
@@ -204,7 +205,7 @@ Once an asset is cached, triggering it does not require reopening its file. This
 
 The demonstrated eight-bit resident configuration contains 409,600 bytes of PCM across three cache regions. At one byte per sample and 11,040 samples/sec, that capacity is equivalent to about 37.10 seconds of distinct mono sample data if entirely occupied by audio. It does not limit the total playback duration: looping and repeated triggering reuse samples.
 
-The expanded-memory architecture avoids placing the entire audio library inside conventional BASIC program space. Native bank access must preserve the foreground memory mappings and the protected execution workspace.
+The expanded-memory architecture avoids placing the entire audio library inside conventional BASIC program space. Later SYSALLOC development owns the 400 KiB PCM banks, rebases the effect table, and manages 16 KiB of animation/audio infrastructure through the application lease. These are ownership/lifecycle changes, not changes to DAC precision or proof of arbitrary-bank relocatability. Native bank access must preserve the foreground memory mappings and the protected execution workspace.
 
 ## 8. FX02 packed audio format
 
@@ -340,19 +341,19 @@ Star Bridge demonstrates the native subsystem operating alongside an interactive
 | --- | --- |
 | Four-voice software PCM mixing | Demonstrated in native audio development |
 | One buffered FX02 stream mixed with resident audio | Earlier streaming verification |
-| Eight-bit cached PCM and 16-bit mixing | Current resident implementation |
-| Persistent looping ambience and independent effects | Current application demonstration |
-| Dynamic priority attenuation and gain recovery | Current application demonstration |
-| Concurrent cached animation and PCM playback | Current application demonstration |
-| Audio continuing after display restoration | Current application demonstration |
+| Eight-bit cached PCM and 16-bit mixing | Accepted resident demonstration |
+| Persistent looping ambience and independent effects | Accepted application demonstration |
+| Dynamic priority attenuation and gain recovery | Accepted application demonstration |
+| Concurrent cached animation and PCM playback | Accepted application demonstration |
+| Audio continuing after display restoration | Accepted application demonstration |
 | Expanded-memory resident data integrity | Recorded verification of 409,600 cached PCM bytes |
 | Original six-bit DAC interface | Native driver output path |
 
 The earlier streaming verification reported approximately 11,048 Hz, zero observed buffer underruns and extended sample holds in its tested workload, and continued foreground interaction. These results refer to that particular streaming configuration rather than every possible later workload.
 
-The current resident implementation has undergone emulator-based functional checks and application-owner runtime acceptance. The recorded tests include concurrent audio, looping, gain transitions, completion and foreground interaction. They do not establish exhaustive real-time latency bounds, all possible mixed-signal combinations, a fresh acoustic certification of every asset, or a full streaming regression with the newest resident mixer. The stated native-mode configuration is the design target; CPU mode was not independently confirmed in every test.
+The previously accepted resident implementation underwent emulator-based functional checks and application-owner runtime acceptance. The recorded tests include concurrent audio, looping, gain transitions, completion and foreground interaction. They do not establish exhaustive real-time latency bounds, all possible mixed-signal combinations, a fresh acoustic certification of every asset, or a full streaming regression with the newest resident mixer. The stated native-mode configuration is the design target; CPU mode was not independently confirmed in every test.
 
-The demonstration uses cached audio and cached animation. Simultaneous continuous disk streaming of both video and audio is not claimed to be verified.
+The accepted demonstration uses cached audio and cached animation. Later shared-core integration keeps the mixer resident across station transitions and uses preloaded caches; full current-build multimedia initialization, FIRQ coexistence, stress and recovery remain open. Simultaneous continuous disk streaming of both video and audio is not claimed to be verified.
 
 ## 14. Comparison with dedicated audio hardware
 
@@ -380,8 +381,10 @@ The important distinction is that the original sound hardware has not been repla
 
 ## Related documentation
 
-- [EDB repository README](../README.md)
-- [EDB v15 user manual](USER_MANUAL.md)
+- [EDB repository README](../readme.md)
+- [EDB v15 user manual](user_manual.md)
 - [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB)
 
 This report describes the architecture demonstrated under EDB, not a complete callable driver API specification or a claim that all companion audio components are included in the three core EDB release disks.
+
+**Current integration status (December 10, 2026):** Star Bridge is a separate single-player application targeting 8 MiB and 125.28 MHz native 6309. The accepted A9A.2 development baseline is limited autonomous crew AI; later graphical/shared-core A9B/A9C and FIX7/FIX7B builds remain candidates. SYSALLOC owns shared state and panel, PCM, warp and infrastructure resources. The ten-handle integration uses a 28-bank station cache of 24 payloads. FIX7 verified transfer of eight Engineering panels (61,440 bytes) from that cache with no discrepancies, eliminating 302 redundant reads in the tested startup path. Preserve the original starfield loading animation, preload once and diagnose failures only. A FIX5 recovery case restored 33,104 protected bytes and released ten handles; later builds need separate qualification. FIX7B passed cold boot/launch with the restored writer; full multimedia initialization, cross-station gameplay, mixer-active stress and reliable SHIFT+BREAK/restart remain open. See [current application architecture](star_bridge_development.md). Earlier accepted audio/graphics demonstrations are not full qualification of the latest game.

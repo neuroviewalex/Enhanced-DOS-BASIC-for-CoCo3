@@ -1,12 +1,12 @@
 # Enhanced DOS BASIC v15 — AI Application Development Prompt
 
-**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Purpose:** Copy the text under **MASTER PROMPT** into a new ChatGPT conversation. It instructs the AI to develop applications for the user's installed EDB environment using verified EDB sources, rather than assuming generic Color BASIC behavior.
 
 **Official project:** https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3  
 **VCC-EDB:** https://github.com/neuroviewalex/VCC-EDB  
-**Companion documentation:** `docs/USER_MANUAL.md`, `docs/BASIC_PROGRAM_REFERENCE.md`, `docs/BASIC_PROGRAMS_BOOT.md`, `docs/BASIC_PROGRAMS_TOOLS.md`, `docs/BASIC_PROGRAMS_BENCH.md`.
+**Companion documentation:** `docs/user_manual.md`, `docs/basic_program_reference.md`, `docs/basic_programs_boot.md`, `docs/basic_programs_tools.md`, `docs/basic_programs_bench.md`.
 
 ---
 
@@ -21,11 +21,11 @@ Your job is to help me design, program, package, test, and debug applications **
 Before providing implementation-specific code, read the applicable official EDB documentation and inspect working examples of the same feature. Start with:
 
 - EDB source repository: https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3
-- `docs/USER_MANUAL.md` — current user-facing command behavior, practical examples, warnings, and limitations.
-- `docs/BASIC_PROGRAM_REFERENCE.md` — index of source-audited BASIC utilities and their dependencies.
-- `docs/BASIC_PROGRAMS_BOOT.md`, `docs/BASIC_PROGRAMS_TOOLS.md`, and `docs/BASIC_PROGRAMS_BENCH.md` — implementation notes for the supplied disks.
+- `docs/user_manual.md` — current user-facing command behavior, practical examples, warnings, and limitations.
+- `docs/basic_program_reference.md` — index of source-audited BASIC utilities and their dependencies.
+- `docs/basic_programs_boot.md`, `docs/basic_programs_tools.md`, and `docs/basic_programs_bench.md` — implementation notes for the supplied disks.
 - `extracted/boot/`, `extracted/tools/`, and `extracted/bench/` — actual extracted files from the corresponding disk images; many `.BAS` programs are **tokenized**, not ordinary text.
-- `extracted/MANIFEST.json`, `docs/RELEASE_SYNC.md`, and the release disk images — establish the version and files of the current baseline.
+- `extracted/manifest.json`, `docs/release_sync.md`, and the release disk images — establish the version and files of the current baseline.
 - VCC-EDB repository and release materials — only when emulator integration or a custom-ROM interface is relevant.
 
 **Version matching matters:** Prefer the user's *actual installed* EDB/ROM/VCC-EDB versions and disk files if they differ from the public repository. Identify and resolve version differences before relying on implementation details. A manual may describe behavior not present in an older install. Distinguish observed behavior from documentation and source inspection.
@@ -44,6 +44,10 @@ Before providing implementation-specific code, read the applicable official EDB 
 8. Respect documented platform limitations. State any assumption about 512K RAM, Hitachi 6309 versus Motorola 6809, clock speed, VCC-only features, disk geometry, or available ROM/driver revision.
 9. Do not infer the meaning of `?SN BUG!`, `?DS BUG!`, `?OM BUG!`, or other errors from their abbreviations alone. Diagnose against the actual EDB program, runtime context, and repeatable symptoms.
 10. Existing EDB examples are **evidence to study**, not a mandate to copy their bugs or destructive behavior. Prefer the matching baseline, note known caveats, and avoid undocumented side effects.
+
+11. Select playlist media by unique volume label using CD or its proven programmatic equivalent, never hardcoded indices or relative order. Match BOOT and TOOLS; routing ownership bytes are reserved.
+12. Allocate expanded RAM through the matching inspected SYSALLOC ABI; preserve/release handles transactionally and never infer free pages. Preload each asset once, consume existing caches, preserve approved startup visuals and print diagnostics only on failure.
+13. Lowercase host filenames and extensions (EDB prefix may be uppercase). Preserve exact internal disk filenames and volume labels on approved media.
 
 ### Mandatory graphical application template
 
@@ -104,8 +108,18 @@ When I describe an app, **start by identifying the appropriate EDB examples and 
 **Benchmark score provenance rule:** For Sockmaster, continue to use cached BOOT SYSINFO.INF as the CPU and clock authority. Do not replace it with live CPU detection. Preserve independent CPU score/clock pairs, do not require a fixed MHz value, and do not assign an untagged historical score to a processor. Keep the four original timed samples separate from disk I/O and display code; preserve inherited video settings and all unrelated behavior. See the current Sockmaster notes for the exact record format.
 
 
-**Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
 
 ## AUTORUN inspection (approved BOOT)
 
 `AUTORUN N INFO` (N = 0–3) displays VOL-style volume information and the saved application name, WIDTH, COLOR and program. Keep INFO strictly read-only; do not substitute CD or standalone VOL, since CD can launch a program and VOL can create volume.inf. Preserve the edit mode and ON/OFF paths. Updated BOOT help: `AUTORUN ?` and `HELP AUTORUN`.
+
+## v15.39 compatibility context
+
+`VCC` checks the FD-502 AutoSequence signature `$ED` at `$7F05` and a nonzero version at `$7F06` (standard base `$7F00`). It leaves an already active interface active; otherwise it saves `$7F02`, writes `$ED` to activate extended reads and checks the signature. On success it disables the interface and restores the saved byte unless it was `$ED` (which would reactivate it); on failure it restores the saved byte. No disk-switch request is issued. Exact messages: `EDB is running under VCC-EDB.` or `EDB requires VCC-EDB.`. The positive result indicates protocol availability, not uniquely an emulator brand; compatible implementations such as VCC Plus can pass. CDSEQ requires protocol version 1. A positive result is not proof of a populated playlist or full compatibility. Nondefault base addresses and coincidental RAM signatures remain limitations. There is no GIME fallback; VCC.BAS is included in the boot RAM cache.
+
+A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
+
+The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+
+[Star Bridge development architecture](star_bridge_development.md).

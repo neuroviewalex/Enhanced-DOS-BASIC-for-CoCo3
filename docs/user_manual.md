@@ -1,20 +1,20 @@
 # Enhanced DOS BASIC (EDB) v15 - Official User Manual
 
-**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Platform:** Tandy Color Computer 3 with 512K RAM  
-**Edition:** Complete BASIC-program user handbook - 2026-11-27  
-**Baseline:** All three owner-uploaded v15 release attachments are authoritative; root images and extracted sources are synchronized.
+**Edition:** Complete BASIC-program user handbook — EDB v15.39, 2026-12-10  
+**Baseline:** December 10 approved BOOT/TOOLS and unchanged BENCH; root images and 120 extracted files synchronized.
 
-**Official downloads:** [BOOT](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_boot.dsk) | [TOOLS](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_TOOLS.dsk) | [BENCH](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/download/v15/EDB_v15_512k_BENCH.dsk).
+**Official downloads:** [BOOT](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) | [TOOLS](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_tools.dsk) | [BENCH](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk).
 
 This is the **main, living EDB v15 handbook**. It explains the entire current BASIC utility environment - startup, volumes, program editing, files, backups, colour, keyboard, memory management, diagnostics and benchmarks - rather than only the original five-command programming workflow.
 
-The authoritative text is versioned in GitHub alongside the verified source extractions. For installation and current downloads, see the [repository README](../README.md).
+The authoritative text is versioned in GitHub alongside the verified source extractions. For installation and current downloads, see the [repository README](../readme.md).
 
 
 
-**Companion application engineering report:** [Star Bridge — Real-Time Digital Audio Engine](STAR_BRIDGE_AUDIO_ENGINE.md) describes the four-channel native software mixer, resident audio sprites, buffered FX02 disk streaming, original CoCo DAC output and the GATE8B warp demo. It covers an accelerated VCC-EDB application (125.28 MHz native 6309, 8 MiB), not a new command or requirement of the three core 512K EDB release disks.
+**Companion application engineering reports:** [Star Bridge audio](star_bridge_audio_engine.md), [raster graphics](edb_raster_graphics_engine.md) and [current development architecture](star_bridge_development.md) describe accepted demonstrations and later shared-core/SYSALLOC development for the separate 8 MiB, 125.28 MHz native-6309 application. These are not built-in EDB commands.
 
 ## Contents
 
@@ -37,7 +37,7 @@ The authoritative text is versioned in GitHub alongside the verified source extr
 
 ## 1. Getting started
 
-EDB v15 is an enhanced BASIC and disk-command environment for the 512K CoCo 3. It can be used on compatible real hardware or with [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Some EDB capabilities require the matching emulator.
+EDB v15 is an enhanced BASIC and disk-command environment for the 512K CoCo 3. It can be used on compatible real hardware or with [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Some EDB capabilities require the matching emulator. Recommended accelerated profile: 125.28 MHz native 6309. Latest VCC-EDB release checked December 10: 2.1.9.36. VCC Plus for Mac 3.9.0 is a separate development integration.
 
 The repository publishes three companion disk images:
 
@@ -80,7 +80,7 @@ Most user commands accept a trailing question mark for their built-in help. The 
 | Area | Commands and utilities |
 | --- | --- |
 | Start, log in, configure | `*` (boot stub), `DOS`, `STARTUP`, `USER`, `ADMIN`, `AUTORUN`, `REBOOT`, `UPGRADE` |
-| Disks and paths | `CD`, `JUMP`, `FLIP`, `DIR`, `VOL`, `LABEL`, `PATH`, `DRIVE` |
+| Disks and paths | `CD`, `SEQ`, `JUMP`, `FLIP`, `DIR`, `VOL`, `LABEL`, `PATH`, `DRIVE` |
 | BASIC development | `LOAD`, `SAVE`, `RUN`, `LIST`, `LAST`, `FIND`, `EDIT`, `TYPE` |
 | Files and backups | `DEL`, `REN`, `COMPARE`, `DISKCOPY`, `INSTALL`, `CHKDSK`, `T40`, `FORMAT`, `COPY`, `KILL`, `RENAME` |
 | Screen and keyboard | `WIDTH`, `COLOR`, `CURSOR`, `KEYREP` |
@@ -174,7 +174,7 @@ UPGRADE EDIT.DRV:3
 
 `UPGRADE` without arguments installs a set of files from the drive-3 source to BOOT; `UPGRADE CACHE` requests a refresh of the RAM-backed drive-3 cache; a filename optionally qualified by source drive selects a targeted upgrade. The program calls `RAMBOOT.DRV` and includes a manifest-generation path. It protects disk-specific `volume.inf` from the single-file upgrade mode.
 
-**Treat UPGRADE as a system-maintenance command, not a read-only refresh.** It may overwrite installed files and alter cache state. Make a backup before running it. The current cache/driver implementation is specific to this EDB baseline.
+**Treat UPGRADE as a system-maintenance command, not a read-only refresh.** It may overwrite installed files and alter cache state. Make a backup before running it. The cache includes VCC.BAS. Use matching BOOT and TOOLS; avoid refresh over active native application ownership without a proven procedure.
 
 ### HELP - on-disk documentation
 
@@ -204,7 +204,13 @@ CD ..
 
 `CD` selects drive 0 when no argument is supplied. Drives 0-3 can be selected numerically. A name such as `TOOLS` searches `volume.inf` labels case-insensitively, starting with visible drives. `CD ALL` lists mounted disk labels; period/slash forms can return to drive 0.
 
-On compatible VCC-EDB versions, a miss among visible drives can trigger a search of drive 3's disk-image playlist via native `CDSEQ.DRV`. That extension is **not** a generic real-CoCo feature. `CD` also coordinates volume display, screen preferences, and optional AUTORUN launching.
+On compatible VCC-EDB versions, a miss among visible drives can trigger a search of drive 3's disk-image playlist via tokenized `CDSEQ.DRV`. That extension is **not** a generic real-CoCo feature. `CD` also coordinates volume display, screen preferences, and optional AUTORUN launching.
+
+A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
+
+From D0 BOOT, `CD BENCH` searches FD3; `CD 0` returns to physical BOOT and restores D3 cache if automatically owned. Inspect `PATH`, `DIR` and `VCC`. A failed boot probe can produce `BOOT routing restore failed` and roll back. `SEQ` is explicit sequential/indexed playlist navigation; software selects media by volume label.
+
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
 
 ### DIR - see files and free space
 
@@ -259,7 +265,7 @@ FLIP 3
 FLIP 0
 ```
 
-FLIP manipulates EDB's RAM-cache and physical-disk routing after checking expected 512K driver signatures, and then displays the resulting volume or hands control to CD.
+FLIP manipulates RAM/physical routing after checking native signatures, then displays the volume or hands control to CD. Matched FLIP/JUMP relinquish automatic ownership after successful manual changes.
 
 **Current v15 caveat:** The `FLIP.BAS` source has an immediate branch that routes a requested `FLIP 2` to its "Drive 2 is physical" message before the later drive-2 toggle code. Do not rely on `FLIP 2` as an available toggle in this baseline without testing and a separately approved repair.
 
@@ -710,7 +716,13 @@ CPUID
 VCC
 ```
 
-Checks the expected VCC-EDB signature in several memory-mapped registers. A successful message indicates that particular expected signature was detected; it is not a generic emulator compatibility benchmark.
+`VCC` checks the FD-502 AutoSequence signature `$ED` at `$7F05` and a nonzero version at `$7F06` (standard base `$7F00`). It leaves an already active interface active; otherwise it saves `$7F02`, writes `$ED` to activate extended reads and checks the signature. On success it disables the interface and restores the saved byte unless it was `$ED` (which would reactivate it); on failure it restores the saved byte. No disk-switch request is issued. Exact messages: `EDB is running under VCC-EDB.` or `EDB requires VCC-EDB.`. The positive result indicates protocol availability, not uniquely an emulator brand; compatible implementations such as VCC Plus can pass. CDSEQ requires protocol version 1. A positive result is not proof of a populated playlist or full compatibility. Nondefault base addresses and coincidental RAM signatures remain limitations. There is no GIME fallback; VCC.BAS is included in the boot RAM cache.
+
+### SYSALLOC — native expanded-memory ownership
+
+The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+
+See [8 MiB addressing](vcc_edb_8mib_memory_addressing.md). The distributed sysinfo.inf stores an 8192K native-6309 profile, not a live detector or an ordinary EDB requirement.
 
 ### MEM and MEM MAP - BASIC workspace
 
@@ -829,7 +841,7 @@ The separate 13,544 reference was reported by the project author on VCC-EDB with
 
 ### BENCH HELP.BAS
 
-BENCH and TOOLS contain the full HELP engine; BOOT has the smaller dispatcher. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised. See [BENCH technical reference](BASIC_PROGRAMS_BENCH.md) for program internals and [Sockmaster notes](SOCKMASTER_BENCH.md) for measurement details.
+BENCH and TOOLS contain the full HELP engine; BOOT has the smaller dispatcher. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised. See [BENCH technical reference](basic_programs_bench.md) for program internals and [Sockmaster notes](sockmaster_bench.md) for measurement details.
 
 **Verification scope:** On the approved local candidates, VCC-EDB 6309 at 125.28 MHz successfully completed full XMM benchmark and System Info routes from WIDTH 80 with cyan/red colors, plus menu exits from WIDTH 40 (yellow/blue) and WIDTH 32 (green/black). Before/after visible RGB colors matched. The EDIT R3 local candidate passed bare EDIT, empty memory, named and numbered entry, missing-file preservation and LAST tracking; R2 also passed SAVE/NEW/LOAD/RUN and short tests at WIDTH 32/40/80. BREAK, long lines, disk-read failure, abnormal-exit recovery, and further 6809 regression testing are still outstanding. These are earlier candidate test results, not a new test of the uploaded release bytes.
 
@@ -1025,6 +1037,7 @@ A safe habit for valuable programs is **save to a new name, reload, inspect, and
 
 | Situation | Recommended action |
 | --- | --- |
+| `VCC` fails after returning from a playlist | Check v15.39 BOOT and matched TOOLS, PATH and physical BOOT access. Do not POKE routing bytes manually. |
 | `CD TOOLS` cannot locate a volume | Use `CD ALL`, `DIR`, and `VOL`; check which drives or playlist are actually mounted. |
 | A disk command unexpectedly launches a program | Inspect `AUTORUN` and `AUTORUN N INFO`; use `AUTORUN OFF` for manual navigation. |
 | A loaded program disappears after WIDTH or DIR | Those BASIC utilities can end using `NEW` or replace the in-memory program. Save first. |
@@ -1052,76 +1065,76 @@ This table is included **inside the user manual** so every filename is discovera
 
 | File | Documentation | Direct source |
 | --- | --- | --- |
-| `*.BAS` | [Startup stub](BASIC_PROGRAMS_BOOT.md#bas---boot-entry-stub) | [File](../extracted/boot/*.BAS) |
-| `ADMIN.BAS` | [Administrator profile](BASIC_PROGRAMS_BOOT.md#adminbas---administrator-profile) | [File](../extracted/boot/ADMIN.BAS) |
-| `AUTORUN.BAS` | [Autorun state and profile](BASIC_PROGRAMS_BOOT.md#autorunbas---per-disk-autorun) | [File](../extracted/boot/AUTORUN.BAS) |
-| `CD.BAS` | [Drive/volume and playlist navigation](BASIC_PROGRAMS_BOOT.md#cdbas---drive-and-volume-navigation) | [File](../extracted/boot/CD.BAS) |
-| `COLOR.BAS` | [Foreground/background/palette](BASIC_PROGRAMS_BOOT.md#colorbas---text-colour-and-palette) | [File](../extracted/boot/COLOR.BAS) |
-| `CPUID.BAS` | [Hardware-identity dispatcher](BASIC_PROGRAMS_BOOT.md#cpuidbas---hardware-identification) | [File](../extracted/boot/CPUID.BAS) |
-| `CURSOR.BAS` | [Cursor restoration](BASIC_PROGRAMS_BOOT.md#cursorbas---cursor-restoration) | [File](../extracted/boot/CURSOR.BAS) |
-| `DEL.BAS` | [Delete file](BASIC_PROGRAMS_BOOT.md#delbas---delete-a-file) | [File](../extracted/boot/DEL.BAS) |
-| `DIR.BAS` | [Directory filters and free space](BASIC_PROGRAMS_BOOT.md#dirbas---directory-and-free-space) | [File](../extracted/boot/DIR.BAS) |
-| `EDIT.BAS` | [Filename-based editor dispatcher](BASIC_PROGRAMS_BOOT.md#editbas---edit-filename-dispatcher) | [File](../extracted/boot/EDIT.BAS) |
-| `FORMAT.BAS` | [Directory/FAT initialization](BASIC_PROGRAMS_BOOT.md#formatbas---initialize-a-disk-directory) | [File](../extracted/boot/FORMAT.BAS) |
-| `HELP.BAS` | [Help dispatcher](BASIC_PROGRAMS_BOOT.md#helpbas---boot-help-dispatcher) | [File](../extracted/boot/HELP.BAS) |
-| `ID.BAS` | [Cached system information](BASIC_PROGRAMS_BOOT.md#idbas---cached-system-information) | [File](../extracted/boot/ID.BAS) |
-| `KEYREP.BAS` | [Key repeat settings](BASIC_PROGRAMS_BOOT.md#keyrepbas---keyboard-repeat) | [File](../extracted/boot/KEYREP.BAS) |
-| `LABEL.BAS` | [Volume label editor](BASIC_PROGRAMS_BOOT.md#labelbas---change-volume-label) | [File](../extracted/boot/LABEL.BAS) |
-| `LAST.BAS` | [File history](BASIC_PROGRAMS_BOOT.md#lastbas---filename-history) | [File](../extracted/boot/LAST.BAS) |
-| `PATH.BAS` | [Disk search order](BASIC_PROGRAMS_BOOT.md#pathbas---drive-search-order) | [File](../extracted/boot/PATH.BAS) |
-| `REBOOT.BAS` | [Native reboot](BASIC_PROGRAMS_BOOT.md#rebootbas---restart-edb) | [File](../extracted/boot/REBOOT.BAS) |
-| `REN.BAS` | [Verified rename](BASIC_PROGRAMS_BOOT.md#renbas---verified-file-rename) | [File](../extracted/boot/REN.BAS) |
-| `STARTUP.BAS` | [Startup profile](BASIC_PROGRAMS_BOOT.md#startupbas---active-startup-profile) | [File](../extracted/boot/STARTUP.BAS) |
-| `UPGRADE.BAS` | [Install and cache refresh](BASIC_PROGRAMS_BOOT.md#upgradebas---install-and-refresh-cache) | [File](../extracted/boot/UPGRADE.BAS) |
-| `USER.BAS` | [User profile](BASIC_PROGRAMS_BOOT.md#userbas---user-profile-and-login) | [File](../extracted/boot/USER.BAS) |
-| `VCC.BAS` | [Emulator signature](BASIC_PROGRAMS_BOOT.md#vccbas---emulator-check) | [File](../extracted/boot/VCC.BAS) |
-| `VER.BAS` | [EDB version](BASIC_PROGRAMS_BOOT.md#verbas---version-information) | [File](../extracted/boot/VER.BAS) |
-| `VOL.BAS` | [Disk volume display](BASIC_PROGRAMS_BOOT.md#volbas---volume-name) | [File](../extracted/boot/VOL.BAS) |
-| `WIDTH.BAS` | [32/40/80 text mode](BASIC_PROGRAMS_BOOT.md#widthbas---text-display-width) | [File](../extracted/boot/WIDTH.BAS) |
+| `*.BAS` | [Startup stub](basic_programs_boot.md#bas---boot-entry-stub) | [File](../extracted/boot/*.bas) |
+| `ADMIN.BAS` | [Administrator profile](basic_programs_boot.md#adminbas---administrator-profile) | [File](../extracted/boot/admin.bas) |
+| `AUTORUN.BAS` | [Autorun state and profile](basic_programs_boot.md#autorunbas---per-disk-autorun) | [File](../extracted/boot/autorun.bas) |
+| `CD.BAS` | [Drive/volume and playlist navigation](basic_programs_boot.md#cdbas---drive-and-volume-navigation) | [File](../extracted/boot/cd.bas) |
+| `COLOR.BAS` | [Foreground/background/palette](basic_programs_boot.md#colorbas---text-colour-and-palette) | [File](../extracted/boot/color.bas) |
+| `CPUID.BAS` | [Hardware-identity dispatcher](basic_programs_boot.md#cpuidbas---hardware-identification) | [File](../extracted/boot/cpuid.bas) |
+| `CURSOR.BAS` | [Cursor restoration](basic_programs_boot.md#cursorbas---cursor-restoration) | [File](../extracted/boot/cursor.bas) |
+| `DEL.BAS` | [Delete file](basic_programs_boot.md#delbas---delete-a-file) | [File](../extracted/boot/del.bas) |
+| `DIR.BAS` | [Directory filters and free space](basic_programs_boot.md#dirbas---directory-and-free-space) | [File](../extracted/boot/dir.bas) |
+| `EDIT.BAS` | [Filename-based editor dispatcher](basic_programs_boot.md#editbas---edit-filename-dispatcher) | [File](../extracted/boot/edit.bas) |
+| `FORMAT.BAS` | [Directory/FAT initialization](basic_programs_boot.md#formatbas---initialize-a-disk-directory) | [File](../extracted/boot/format.bas) |
+| `HELP.BAS` | [Help dispatcher](basic_programs_boot.md#helpbas---boot-help-dispatcher) | [File](../extracted/boot/help.bas) |
+| `ID.BAS` | [Cached system information](basic_programs_boot.md#idbas---cached-system-information) | [File](../extracted/boot/id.bas) |
+| `KEYREP.BAS` | [Key repeat settings](basic_programs_boot.md#keyrepbas---keyboard-repeat) | [File](../extracted/boot/keyrep.bas) |
+| `LABEL.BAS` | [Volume label editor](basic_programs_boot.md#labelbas---change-volume-label) | [File](../extracted/boot/label.bas) |
+| `LAST.BAS` | [File history](basic_programs_boot.md#lastbas---filename-history) | [File](../extracted/boot/last.bas) |
+| `PATH.BAS` | [Disk search order](basic_programs_boot.md#pathbas---drive-search-order) | [File](../extracted/boot/path.bas) |
+| `REBOOT.BAS` | [Native reboot](basic_programs_boot.md#rebootbas---restart-edb) | [File](../extracted/boot/reboot.bas) |
+| `REN.BAS` | [Verified rename](basic_programs_boot.md#renbas---verified-file-rename) | [File](../extracted/boot/ren.bas) |
+| `STARTUP.BAS` | [Startup profile](basic_programs_boot.md#startupbas---active-startup-profile) | [File](../extracted/boot/startup.bas) |
+| `UPGRADE.BAS` | [Install and cache refresh](basic_programs_boot.md#upgradebas---install-and-refresh-cache) | [File](../extracted/boot/upgrade.bas) |
+| `USER.BAS` | [User profile](basic_programs_boot.md#userbas---user-profile-and-login) | [File](../extracted/boot/user.bas) |
+| `VCC.BAS` | [AutoSequence compatibility check](basic_programs_boot.md#vccbas---emulator-check) | [File](../extracted/boot/vcc.bas) |
+| `VER.BAS` | [EDB version](basic_programs_boot.md#verbas---version-information) | [File](../extracted/boot/ver.bas) |
+| `VOL.BAS` | [Disk volume display](basic_programs_boot.md#volbas---volume-name) | [File](../extracted/boot/vol.bas) |
+| `WIDTH.BAS` | [32/40/80 text mode](basic_programs_boot.md#widthbas---text-display-width) | [File](../extracted/boot/width.bas) |
 
 ### TOOLS - 15 programs
 
 | File | Documentation | Direct source |
 | --- | --- | --- |
-| `CHKDSK.BAS` | [Geometry dispatcher](BASIC_PROGRAMS_TOOLS.md#chkdskbas---geometry-aware-checker-dispatcher) | [File](../extracted/tools/CHKDSK.BAS) |
-| `CHKDSK35.BAS` | [35-track engine](BASIC_PROGRAMS_TOOLS.md#chkdsk35bas---35-track-fat-audit-and-repair) | [File](../extracted/tools/CHKDSK35.BAS) |
-| `CHKDSK40.BAS` | [40-track engine](BASIC_PROGRAMS_TOOLS.md#chkdsk40bas---40-track-fat-audit-and-repair) | [File](../extracted/tools/CHKDSK40.BAS) |
-| `COMPARE.BAS` | [File comparison](BASIC_PROGRAMS_TOOLS.md#comparebas---byte-for-byte-file-comparison) | [File](../extracted/tools/COMPARE.BAS) |
-| `DISKCOPY.BAS` | [Verified copy / FULL](BASIC_PROGRAMS_TOOLS.md#diskcopybas---verified-file-copy-or-full-disk-backup) | [File](../extracted/tools/DISKCOPY.BAS) |
-| `FIND.BAS` | [FIND dispatcher](BASIC_PROGRAMS_TOOLS.md#findbas---find-dispatcher) | [File](../extracted/tools/FIND.BAS) |
-| `FLIP.BAS` | [RAM and physical drive routing](BASIC_PROGRAMS_TOOLS.md#flipbas---ram-and-physical-drive-routing) | [File](../extracted/tools/FLIP.BAS) |
-| `HELP.BAS` | [Full help engine](BASIC_PROGRAMS_TOOLS.md#helpbas---integrated-topic-reference) | [File](../extracted/tools/HELP.BAS) |
-| `INSTALL.BAS` | [Guarded install/backup](BASIC_PROGRAMS_TOOLS.md#installbas---guarded-file-install-and-backup) | [File](../extracted/tools/INSTALL.BAS) |
-| `JUMP.BAS` | [Drive/program navigation](BASIC_PROGRAMS_TOOLS.md#jumpbas---drive-navigation-with-optional-program) | [File](../extracted/tools/JUMP.BAS) |
-| `KEYPEEK.BAS` | Keyboard diagnostic (tokenized source) | [File](../extracted/tools/KEYPEEK.BAS) |
-| `MEM.BAS` | [Memory status/map](BASIC_PROGRAMS_TOOLS.md#membas---basic-memory-status-and-map) | [File](../extracted/tools/MEM.BAS) |
-| `SYSMAP.BAS` | [Memory map explainer](BASIC_PROGRAMS_TOOLS.md#sysmapbas---legacy-and-512k-map-overview) | [File](../extracted/tools/SYSMAP.BAS) |
-| `T40.BAS` | [Compatibility CHKDSK wrapper](BASIC_PROGRAMS_TOOLS.md#t40bas---geometry-checker-compatibility-wrapper) | [File](../extracted/tools/T40.BAS) |
-| `TYPE.BAS` | [TYPE and FIND engine](BASIC_PROGRAMS_TOOLS.md#typebas---disk-file-viewer-and-find-engine) | [File](../extracted/tools/TYPE.BAS) |
+| `CHKDSK.BAS` | [Geometry dispatcher](basic_programs_tools.md#chkdskbas---geometry-aware-checker-dispatcher) | [File](../extracted/tools/chkdsk.bas) |
+| `CHKDSK35.BAS` | [35-track engine](basic_programs_tools.md#chkdsk35bas---35-track-fat-audit-and-repair) | [File](../extracted/tools/chkdsk35.bas) |
+| `CHKDSK40.BAS` | [40-track engine](basic_programs_tools.md#chkdsk40bas---40-track-fat-audit-and-repair) | [File](../extracted/tools/chkdsk40.bas) |
+| `COMPARE.BAS` | [File comparison](basic_programs_tools.md#comparebas---byte-for-byte-file-comparison) | [File](../extracted/tools/compare.bas) |
+| `DISKCOPY.BAS` | [Verified copy / FULL](basic_programs_tools.md#diskcopybas---verified-file-copy-or-full-disk-backup) | [File](../extracted/tools/diskcopy.bas) |
+| `FIND.BAS` | [FIND dispatcher](basic_programs_tools.md#findbas---find-dispatcher) | [File](../extracted/tools/find.bas) |
+| `FLIP.BAS` | [RAM and physical drive routing](basic_programs_tools.md#flipbas---ram-and-physical-drive-routing) | [File](../extracted/tools/flip.bas) |
+| `HELP.BAS` | [Full help engine](basic_programs_tools.md#helpbas---integrated-topic-reference) | [File](../extracted/tools/help.bas) |
+| `INSTALL.BAS` | [Guarded install/backup](basic_programs_tools.md#installbas---guarded-file-install-and-backup) | [File](../extracted/tools/install.bas) |
+| `JUMP.BAS` | [Drive/program navigation](basic_programs_tools.md#jumpbas---drive-navigation-with-optional-program) | [File](../extracted/tools/jump.bas) |
+| `KEYPEEK.BAS` | Keyboard diagnostic (tokenized source) | [File](../extracted/tools/keypeek.bas) |
+| `MEM.BAS` | [Memory status/map](basic_programs_tools.md#membas---basic-memory-status-and-map) | [File](../extracted/tools/mem.bas) |
+| `SYSMAP.BAS` | [Memory map explainer](basic_programs_tools.md#sysmapbas---legacy-and-512k-map-overview) | [File](../extracted/tools/sysmap.bas) |
+| `T40.BAS` | [Compatibility CHKDSK wrapper](basic_programs_tools.md#t40bas---geometry-checker-compatibility-wrapper) | [File](../extracted/tools/t40.bas) |
+| `TYPE.BAS` | [TYPE and FIND engine](basic_programs_tools.md#typebas---disk-file-viewer-and-find-engine) | [File](../extracted/tools/type.bas) |
 
 ### BENCH - 8 programs
 
 | File | Documentation | Direct source |
 | --- | --- | --- |
-| `HELP.BAS` | [Duplicate full help engine](BASIC_PROGRAMS_BENCH.md#helpbas---integrated-help-copy) | [File](../extracted/bench/HELP.BAS) |
-| `XBENCH.BAS` | [XMEM/XMATH service benchmark](BASIC_PROGRAMS_BENCH.md#xbenchbas---legacy-xmemxmath-service-benchmark) | [File](../extracted/bench/XBENCH.BAS) |
-| `XMBCPU.BAS` | [6809 / 6309 native tests](BASIC_PROGRAMS_BENCH.md#xmbcpubas---6809-and-6309-native-memory-comparison) | [File](../extracted/bench/XMBCPU.BAS) |
-| `SMBENCH.BAS` | [Sockmaster Classic BASIC](BASIC_PROGRAMS_BENCH.md#smbenchbas---sockmaster-classic-basic-benchmark) | [File](../extracted/bench/SMBENCH.BAS) |
-| `XMM.BAS` | [Diagnostics controller](BASIC_PROGRAMS_BENCH.md#xmmbas---xmm-diagnostics-controller) | [File](../extracted/bench/XMM.BAS) |
-| `XMSHOW.BAS` | [Saved benchmark viewer](BASIC_PROGRAMS_BENCH.md#xmshowbas---saved-results-viewer) | [File](../extracted/bench/XMSHOW.BAS) |
-| `XMENU.BAS` | [Full-color main menu](BASIC_PROGRAMS_BENCH.md#xmenubas---mouse-driven-main-menu) | [File](../extracted/bench/XMENU.BAS) |
-| `XMALL.BAS` | [System information viewer](BASIC_PROGRAMS_BENCH.md#xmallbas---system-information-viewer) | [File](../extracted/bench/XMALL.BAS) |
+| `HELP.BAS` | [Duplicate full help engine](basic_programs_bench.md#helpbas---integrated-help-copy) | [File](../extracted/bench/help.bas) |
+| `XBENCH.BAS` | [XMEM/XMATH service benchmark](basic_programs_bench.md#xbenchbas---legacy-xmemxmath-service-benchmark) | [File](../extracted/bench/xbench.bas) |
+| `XMBCPU.BAS` | [6809 / 6309 native tests](basic_programs_bench.md#xmbcpubas---6809-and-6309-native-memory-comparison) | [File](../extracted/bench/xmbcpu.bas) |
+| `SMBENCH.BAS` | [Sockmaster Classic BASIC](basic_programs_bench.md#smbenchbas---sockmaster-classic-basic-benchmark) | [File](../extracted/bench/smbench.bas) |
+| `XMM.BAS` | [Diagnostics controller](basic_programs_bench.md#xmmbas---xmm-diagnostics-controller) | [File](../extracted/bench/xmm.bas) |
+| `XMSHOW.BAS` | [Saved benchmark viewer](basic_programs_bench.md#xmshowbas---saved-results-viewer) | [File](../extracted/bench/xmshow.bas) |
+| `XMENU.BAS` | [Full-color main menu](basic_programs_bench.md#xmenubas---mouse-driven-main-menu) | [File](../extracted/bench/xmenu.bas) |
+| `XMALL.BAS` | [System information viewer](basic_programs_bench.md#xmallbas---system-information-viewer) | [File](../extracted/bench/xmall.bas) |
 
 
 ## 13. Technical notes and function reference
 
-This manual is written for people using EDB. The [source-audited BASIC program reference](BASIC_PROGRAM_REFERENCE.md) complements it with internal BASIC function-group documentation, including GOSUB addresses, dependencies, native hooks and limits.
+This manual is written for people using EDB. The [source-audited BASIC program reference](basic_program_reference.md) complements it with internal BASIC function-group documentation, including GOSUB addresses, dependencies, native hooks and limits.
 
 **Per-disk technical reference:**
 
-- [BOOT - 26 BASIC entries](BASIC_PROGRAMS_BOOT.md) - startup, profiles, CD, file utilities, display and cache maintenance.
-- [TOOLS - 15 BASIC entries](BASIC_PROGRAMS_TOOLS.md) - disk checkers, guarded copying, HELP, FIND/TYPE and routing.
-- [BENCH - 8 BASIC entries](BASIC_PROGRAMS_BENCH.md) - XMM menu, 6809/6309 native benchmarks and result handling.
+- [BOOT - 26 BASIC entries](basic_programs_boot.md) - startup, profiles, CD, file utilities, display and cache maintenance.
+- [TOOLS - 15 BASIC entries](basic_programs_tools.md) - disk checkers, guarded copying, HELP, FIND/TYPE and routing.
+- [BENCH - 8 BASIC entries](basic_programs_bench.md) - XMM menu, 6809/6309 native benchmarks and result handling.
 
 ### How the commands communicate
 
@@ -1129,9 +1142,10 @@ Many EDB BASIC wrappers use the command text at `$FC80` and a 60000-series funct
 
 ### Native dependencies are separate programs
 
-Some important routines are machine code, not `.BAS`:
+Some routines are machine code; the `.DRV` extension alone does not determine file type:
 
-- `BOOT.DRV`, `DOSCORE.DRV`, `EDIT.DRV`, `CDINIT.DRV`, `CDSEQ.DRV`, `RAMBOOT.DRV` - native boot, editing, disk and cache integration.
+- `BOOT.DRV`, `CDINIT.DRV`, `CDSEQ.DRV`, `RAMBOOT.DRV` — tokenized boot/disk/cache helpers; `DOSCORE.DRV`, `EDIT.DRV` — native code.
+- `SYSABANK.BIN`, `SYSABINS.BIN`, `SYSAGUAR.BIN` — native allocator, installer and guard.
 - `XKEY.DRV`, `HISTORY.DRV`, the `XT*.DRV` diagnostic modules and `XMM6809.BIN` / `XMM6309.BIN` - keyboard/history and native XMM tests.
 - `XMMHW.DRV` and `XMATH.DRV` - the legacy service interfaces timed by XBENCH.
 
@@ -1146,7 +1160,7 @@ The 49 BASIC entries are indexed above. The new BENCH descriptions reflect the s
 
 ## 14. Maintaining this manual
 
-The authoritative manual is this file: [`docs/USER_MANUAL.md`](USER_MANUAL.md), on the repository's `main` branch.
+The authoritative manual is this file: [`docs/user_manual.md`](user_manual.md), on the repository's `main` branch.
 
 - Add or revise chapters in this file, preserving existing material unless the user approves a change.
 - Verify command descriptions against the current extracted EDB implementation, built-in HELP, and promoted disk baseline.
@@ -1155,14 +1169,14 @@ The authoritative manual is this file: [`docs/USER_MANUAL.md`](USER_MANUAL.md), 
 - Manual-only changes must not silently alter disk images, BASIC programs, or binary drivers.
 - Record documentation changes through Git commits. Changes to the official EDB software baseline continue to require the user's explicit authorization.
 
-**Source references:** 46 existing program reference entries with documented dependencies; `KEYPEEK.BAS` is additionally available in `extracted/tools/`.
+**Source references:** 49 BASIC entries; exact paths and native dependencies in [manifest](../extracted/manifest.json).
 
 
 ## 15. AI-assisted application development
 
 EDB users can use an AI assistant such as ChatGPT to create BASIC applications **for Enhanced DOS BASIC v15**, while following the system's own programming conventions rather than relying on generic CoCo BASIC examples.
 
-The companion file [`EDB_AI_PROGRAMMING_PROMPT.md`](EDB_AI_PROGRAMMING_PROMPT.md) is a ready-to-paste instruction set for ChatGPT. It is a **development aid**, not a new EDB command or a guarantee of executable code.
+The companion file [`edb_ai_programming_prompt.md`](edb_ai_programming_prompt.md) is a ready-to-paste instruction set for ChatGPT. It is a **development aid**, not a new EDB command or a guarantee of executable code.
 
 ### What you need
 
@@ -1173,7 +1187,7 @@ The companion file [`EDB_AI_PROGRAMMING_PROMPT.md`](EDB_AI_PROGRAMMING_PROMPT.md
 
 ### Get started
 
-1. Open `EDB_AI_PROGRAMMING_PROMPT.md` and paste the **MASTER PROMPT** section into a new ChatGPT conversation.
+1. Open `edb_ai_programming_prompt.md` and paste the **MASTER PROMPT** section into a new ChatGPT conversation.
 2. Supply the official EDB source repository link and state which EDB/VCC-EDB/ROM versions you actually installed. Attach relevant source or disk files if the AI cannot access the repository or decode tokenized BASIC.
 3. Describe your application and the target screen or hardware mode. For example: “Create a mouse-controlled BASIC application for EDB in WIDTH 80, using working EDB examples, and save it on a separate application disk.”
 4. Review the AI's source references and proposed file changes. Approve modifications to existing files **before** they are made.
@@ -1181,7 +1195,7 @@ The companion file [`EDB_AI_PROGRAMMING_PROMPT.md`](EDB_AI_PROGRAMMING_PROMPT.md
 
 ### EDB-specific rules for AI-generated programs
 
-- Use **the installed EDB baseline and its real examples as the authority**. Read the [BASIC program reference](BASIC_PROGRAM_REFERENCE.md) and the [BOOT](BASIC_PROGRAMS_BOOT.md), [TOOLS](BASIC_PROGRAMS_TOOLS.md), and [BENCH](BASIC_PROGRAMS_BENCH.md) guides before reimplementing existing functionality.
+- Use **the installed EDB baseline and its real examples as the authority**. Read the [BASIC program reference](basic_program_reference.md) and the [BOOT](basic_programs_boot.md), [TOOLS](basic_programs_tools.md), and [BENCH](basic_programs_bench.md) guides before reimplementing existing functionality.
 - Distinguish **native BASIC statements**, **native extensions**, and **BASIC command utilities**. A utility such as FIND or TYPE can replace the BASIC program currently in memory; it is not necessarily safe to invoke as a subroutine from an application.
 - Reuse verified display, keyboard, mouse, file, disk, and native-driver patterns. Do not invent undocumented commands, memory addresses, or calling conventions.
 - Save ordinary EDB `.BAS` programs in **tokenized BASIC format** unless an ASCII export is deliberately requested. Use `SAVE "NAME.BAS",A` only when an ASCII-format file is intended.
@@ -1196,8 +1210,8 @@ Generated code can still have errors. Keep working backup disk images; provide r
 
 ### Related references
 
-- [AI development master prompt](EDB_AI_PROGRAMMING_PROMPT.md)
-- [Complete BASIC program and function reference](BASIC_PROGRAM_REFERENCE.md)
+- [AI development master prompt](edb_ai_programming_prompt.md)
+- [Complete BASIC program and function reference](basic_program_reference.md)
 - [EDB source repository](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3)
 - [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB)
 
@@ -1208,8 +1222,8 @@ Generated code can still have errors. Keep working backup disk images; provide r
 **Sockmaster dual-CPU verification:** Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
 
 
-**Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
 
 ## Current release data
 
-The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 512k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.
+The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309: 13,001; both at 125.28 MHz), XMSCORE.DAT, XBSCORE.DAT and an autorun.inf profile (XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS). These are stored results/configuration from the uploaded image, not fresh measurements. BOOT sysinfo.inf contains CoCo3 8192k Hitachi 6309 125.28MHz; this is cached data, not a new hardware probe.

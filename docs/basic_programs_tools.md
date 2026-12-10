@@ -1,11 +1,11 @@
 # EDB v15 BASIC Program Reference - TOOLS Disk
 
-**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
-**Coverage:** All 14 `.BAS` files on the promoted v15 TOOLS disk.  
+**Coverage:** All 15 `.BAS` files on the promoted v15 TOOLS disk.  
 **Method:** Source audit of the tokenized BASIC in `extracted/tools/`; internal numbered routines are listed by their entry lines.  
 **Status:** Static source-level behavior, not a fresh VCC-EDB runtime certification.  
-**Links:** [Full program index](BASIC_PROGRAM_REFERENCE.md) | [User manual](USER_MANUAL.md) | [BOOT](BASIC_PROGRAMS_BOOT.md) | [BENCH](BASIC_PROGRAMS_BENCH.md).
+**Links:** [Full program index](basic_program_reference.md) | [User manual](user_manual.md) | [BOOT](basic_programs_boot.md) | [BENCH](basic_programs_bench.md).
 
 TOOLS includes a number of potentially destructive disk utilities. **CHKDSK without REPAIR is diagnostic; CHKDSK REPAIR and DISKCOPY FULL modify the target disk.** Keep backup images before running repair, copy or install commands.
 
@@ -120,7 +120,7 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 
 **Internal routines:** 10-50 transform command buffer; 60 invokes `TYPE.BAS`; 60000-60060 routes `?` to HELP.
 
-**Important:** When filename is omitted, TYPE selects the recorded **Last load** `.BAS` disk file. Searching is not performed against unsaved BASIC program memory. See [FIND in the user manual](USER_MANUAL.md#5-find---locating-text).
+**Important:** When filename is omitted, TYPE selects the recorded **Last load** `.BAS` disk file. Searching is not performed against unsaved BASIC program memory. See [FIND in the user manual](user_manual.md#5-find---locating-text).
 
 **Implementation note:** A command-length warning exists at line 35, but the forward loop at lines 20-30 branches directly to 40 on NUL, so do not assume the warning constitutes a comprehensive buffer bound.
 
@@ -133,6 +133,8 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 **Main functions:** 5-67 parse options; 100-180 validate capability and routing; 200-265 contain drive-2 routing code; 300-399 swap cache/physical drive-3 routing and restore; 700-714 dispatch follow-up commands; 800-890 report errors; 60000-60060 HELP.
 
 **Current-source quirk:** In this v15 file, line 143 immediately routes `N=2` to line 890 (`Drive 2 is physical`). The subsequent branch at line 145 for `N=2` cannot be reached through that path. Thus the present source does **not** justify documenting `FLIP 2` as an always-working toggle. This is a documentation observation, **not a code change**.
+
+**v15.39:** Successful manual cache-routing changes at 360/396 clear automatic CDSEQ ownership at $632A/$632B. Use matching BOOT and TOOLS.
 
 **Caution:** Changes disk routing and may influence which drive receives subsequent writes.
 
@@ -185,7 +187,7 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 
 **Use:** Attempt to select the requested drive, switch RAM/physical disk routing where appropriate and supported, then RUN an optional program. With no program, display the directory by chaining to `DIR.BAS`.
 
-**Functions:** 5-65 parse drive and program argument; 100-390 inspect and change routing; 690/700-730 report routing failures, select drive and dispatch. No local GOSUB entry points.
+**Functions:** 5-65 parse drive and program argument; 100-390 inspect and change routing; 690/700-730 report routing failures, select drive and dispatch. No local GOSUB entry points. Successful manual cache-routing changes at 360/390 clear automatic ownership.
 
 **Caution:** Driver checks can skip unavailable FLIP operations and continue; verify which drive actually became active. If a filename is supplied, it is passed to RUN, replacing the active BASIC program.
 
@@ -255,3 +257,7 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 - Native `.DRV` dependencies are not themselves BASIC programs; they are referenced where the .BAS code invokes them.
 
 **Source audit:** All 14 v15 TOOLS `.BAS` entries. No BOOT, TOOLS or BENCH disk images or executables are modified by this documentation.
+
+## Cache-routing interoperability
+
+A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.

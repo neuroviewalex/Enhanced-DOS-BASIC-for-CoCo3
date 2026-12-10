@@ -2,7 +2,8 @@
 
 **Technical reference for Enhanced DOS BASIC v15 and Star Bridge**  
 **Architecture:** CoCo 3 GIME MMU, NoCan3-compatible memory expansion  
-**Star Bridge target:** VCC-EDB, Hitachi 6309 native mode at 125.28 MHz, 8192 KiB RAM
+**Star Bridge target:** VCC-EDB, Hitachi 6309 native mode at 125.28 MHz, 8192 KiB RAM  
+**Reviewed:** December 10, 2026 (EDB v15.39)
 
 ## 1. Logical and physical memory
 
@@ -140,7 +141,7 @@ Changing $FF9B changes the prefix for subsequent MMU writes and updates the inde
 - Where necessary, use a short interrupt-protected critical section, preserving and restoring the original interrupt-mask state. Do not disable audio interrupts across long transfers.
 - Preserve the video-bank field on CPU remapping, and preserve the CPU prefix when deliberately changing the video bank.
 - Restore each changed MMU entry using its original upper and lower page bits. Restoring $FF9B alone does not restore previously changed mappings.
-- Keep executing code, stack, interrupt handlers and essential system data outside any window being temporarily remapped, and respect the EDB memory manager's allocation and ownership rules.
+- Keep executing code, stack, interrupt handlers and essential system data outside any window being temporarily remapped, and respect EDB SYSALLOC ownership and explicit handles. Raw mappings do not allocate pages.
 - Confirm the configured RAM capacity before using extended pages. Never assume the extension exists on an unexpanded physical CoCo 3.
 
 ## 8. Application to Star Bridge
@@ -157,16 +158,20 @@ An engine can temporarily map a needed page into an available window, operate on
 
 Star Bridge's target is VCC-EDB with an 8 MiB expansion and a 125.28 MHz native Hitachi 6309. This document describes the memory architecture that makes these uses possible; it does not certify a particular game-build page allocation or imply stock-speed physical hardware compatibility.
 
-See also [Star Bridge — Real-Time Digital Audio Engine](STAR_BRIDGE_AUDIO_ENGINE.md).
+Later integration uses SYSALLOC for shared state, PCM, animation and station caches. Preserve full 10-bit mappings, video bank, CPU prefix and interrupt state. See [current development architecture](star_bridge_development.md).
+
+See also [Star Bridge — Real-Time Digital Audio Engine](star_bridge_audio_engine.md).
 
 ## 9. Source verification and attribution
 
 The expansion mechanism is existing VCC functionality, not a new EDB-specific MMU design.
 
-The VCC-EDB source was statically checked on December 3, 2026:
+The addressing mechanism was statically checked on December 3, 2026 (dated source audit). Latest published VCC-EDB checked December 10: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36):
 
 - [tcc1014mmu.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014mmu.cpp): RAM configurations and masks; `SetMmuRegister`; `SetDistoRamBank`; `SetMmuPrefix`; logical-to-physical memory access. Audited blob: `bc91d70fd66b90e60f232f6d85b273c8ebecf6ec`.
 - [tcc1014registers.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014registers.cpp): GIME write dispatch for $FF9B, MMU register access, task selection and readback behavior. Audited blob: `e236a8f3f88f60429533a7759c000bc2bd2dee5f`.
 - [Upstream VCC project](https://github.com/VCCE/VCC).
 
 Verification scope: static source inspection and address arithmetic; no new emulator execution, physical hardware test, or Star Bridge memory-allocation audit was performed for this reference.
+
+The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.

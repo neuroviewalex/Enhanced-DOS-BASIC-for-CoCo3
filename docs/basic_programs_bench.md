@@ -1,8 +1,8 @@
 # EDB v15 BASIC Program Reference - BENCH Disk
 
-**Release synchronization status (2026-11-28):** All three owner-uploaded v15 release attachments, root DSKs on `main`, and extracted payloads match byte-for-byte. The release tag still points to an earlier source snapshot; use the release attachments or `main` images. See [release synchronization status](RELEASE_SYNC.md).
+**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
-**Coverage:** Eight BASIC programs in the verified 45-file extraction, with updated approved XMM behavior. Latest approved BENCH repository SHA-256 `fcb67dd772c976720138c32746285d139cc95accdf060b322737df577e80de3e`. See [manifest](../extracted/MANIFEST.json) for the exact current extraction.
+**Coverage:** Eight BASIC programs in the verified 46-file extraction; current unchanged BENCH SHA-256 `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13`. See [manifest](../extracted/manifest.json) for the exact current extraction.
 
 ## Complete BENCH file inventory
 
@@ -12,7 +12,7 @@
 | Screen templates | XMMMENU.X32, BENCH1–5.X32, XMMALL1–10.X32 | 16 |
 | Native engines and UI | XMM6809.BIN, XMM6309.BIN, XHOVER.BIN, XKEY.DRV, HRTANDY.DRV, XMMHW.DRV, XMATH.DRV | 7 |
 | Diagnostic modules | XTHW.DRV, XTALLOC.DRV, XTARENA.DRV, XTAPI.DRV, XTOBJ.DRV, XTGC.DRV, XTMATH.DRV, XTSIGN.DRV, XTPAGE.DRV | 9 |
-| Data/configuration | XMSCORE.DAT, XBSCORE.DAT, XBREF.DAT, SMBSCORE.DAT, volume.inf | 5 |
+| Data/configuration | XMSCORE.DAT, XBSCORE.DAT, XBREF.DAT, SMBSCORE.DAT, volume.inf, autorun.inf | 6 |
 
 ## HELP.BAS - Integrated HELP copy
 
@@ -22,7 +22,7 @@
 
 **Routines and behavior:** Main lines 10-60 parse the command tail; 70-240 search REM topic markers in the tokenized BASIC program and patch the dynamic jump line; 300 displays "No help for this topic"; 400-500 resolve the dispatch target. Each 10000-40100 topic block provides on-screen help.
 
-**Reference:** See the [TOOLS HELP.BAS documentation](BASIC_PROGRAMS_TOOLS.md#helpbas---integrated-topic-reference) for the topic catalogue, corrected FIND wording, and dispatcher implementation.
+**Reference:** See the [TOOLS HELP.BAS documentation](basic_programs_tools.md#helpbas---integrated-topic-reference) for the topic catalogue, corrected FIND wording, and dispatcher implementation.
 
 **Note:** The separate BOOT `HELP.BAS` is only a dispatcher; it is not identical to this compact 10,812-byte HELP engine.
 
@@ -121,7 +121,7 @@ SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, foll
 | 1000–1091 | Read cached CPU/MHz from BOOT SYSINFO.INF |
 | 1100–1191 | Load and validate old/new score record; legacy migration |
 
-See [Sockmaster benchmark documentation](SOCKMASTER_BENCH.md).
+See [Sockmaster benchmark documentation](sockmaster_bench.md).
 
 ## XMM.BAS - XMM diagnostics controller
 
@@ -191,8 +191,10 @@ The executable files and templates in [extracted/bench](../extracted/bench/) are
 **Sockmaster dual-CPU verification:** Approved dual-CPU candidate tests: direct 6809 at cached 125.28 MHz (13,194 points), then 6309 at 125.28 MHz (13,237), preserving the 6809 row, and 6309 at 101.12 MHz (10,596), preserving the earlier 6809 result. Full 6309 XMM suite and WIDTH 80 cyan-on-red restoration passed. Full 6809 suite regression and disk-error recovery remain untested. These are candidate test results, not scores seeded in the distributed image.
 
 
-**Approved BENCH FIX13 baseline (2026-11-28):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
+**Historical BENCH FIX13 implementation (2026-11-28; preceding the 46-file distribution):** Normal button labels and delimiters are yellow on black. During hover, only the label flashes white/black; angle-bracket delimiters stay yellow. The white lowercase x stays visible during hover and blinks elsewhere. The FIX9 fractional timing, green PASS and score/value colors, white separators, cached CPU identification and benchmark handoff are preserved. Compared with FIX11, only 18 disk bytes in XHOVER.BIN changed; 44 other files and all 16 templates are identical. Static verification passed; FIX13 live testing and a full scoring regression remain outstanding. Live legacy-console multicolor rendering remains outstanding. The disk has 45 files and six free granules.
 
 ## Current release data
 
-The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The new autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS. All executable files match the earlier approved FIX13 implementation. These are stored measurements, not a new runtime test.
+The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The included autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS. All executable files match the earlier approved FIX13 implementation. These are stored measurements, not a new runtime test.
+
+**v15.39:** BENCH is unchanged. BOOT now installs SYSALLOC; honor active allocation ownership when running native diagnostics. Publication did not run a new benchmark.
