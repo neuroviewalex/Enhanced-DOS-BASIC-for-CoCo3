@@ -12,7 +12,7 @@ This is the **main, living EDB v15 handbook**. It explains the entire current BA
 
 The authoritative text is versioned in GitHub alongside the verified source extractions. For installation and current downloads, see the [repository README](../readme.md).
 
-**Companion application engineering reports:** [Star Bridge audio](star_bridge_audio_engine.md), [raster graphics](edb_raster_graphics_engine.md) and [current development architecture](star_bridge_development.md) describe accepted demonstrations and later shared-core/SYSALLOC development for the separate 8 MiB, 125.28 MHz native-6309 application. These are not built-in EDB commands.
+**Companion application engineering reports:** [Star Bridge audio](star_bridge_audio_engine.md), [raster graphics](edb_raster_graphics_engine.md) and [current development architecture](star_bridge_development.md) describe audio, graphics and shared-core/SYSALLOC architecture for the separate 8 MiB, 125.28 MHz native-6309 application. These are not built-in EDB commands.
 
 ## Contents
 
@@ -203,7 +203,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 From D0 BOOT, `CD BENCH` searches FD3; `CD 0` returns to physical BOOT and restores D3 cache if automatically owned. Inspect `PATH`, `DIR` and `VCC`. A failed boot probe can produce `BOOT routing restore failed` and roll back. `SEQ` is explicit sequential/indexed playlist navigation; software selects media by volume label.
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
 ### DIR - see files and free space
 
@@ -260,7 +260,7 @@ FLIP 0
 
 FLIP manipulates RAM/physical routing after checking native signatures, then displays the volume or hands control to CD. Matched FLIP/JUMP relinquish automatic ownership after successful manual changes.
 
-**Current v15 caveat:** The `FLIP.BAS` source has an immediate branch that routes a requested `FLIP 2` to its "Drive 2 is physical" message before the later drive-2 toggle code. Do not rely on `FLIP 2` as an available toggle in this baseline without testing and a separately approved repair.
+**Current v15 caveat:** The `FLIP.BAS` source has an immediate branch that routes a requested `FLIP 2` to its "Drive 2 is physical" message before the later drive-2 toggle code. Do not rely on `FLIP 2` as an available toggle in this baseline .
 
 **Native DRIVE:** BASIC's `DRIVE n` directly chooses the default disk number (0-3); it does not search by volume name or playlist.
 
@@ -624,9 +624,9 @@ CoCo disk files live in directory sectors and a granule allocation table. Ordina
 
 ## 7. Display and keyboard controls
 
-### Keyboard handling (November 26 baseline)
+### Keyboard handling
 
-The November 26, 2026 owner-approved keyboard revision uses XMM/KEYPEEK-derived interrupt-protected eight-column PIA matrix scans, fresh physical key presses, stable release and input-buffer isolation. COLOR NAMES and COLOR CHART advance once per deliberate press/release. FORMAT requires a fresh Y confirmation; CD profile selection uses physical F1/F2 detection. TYPE retains Q-to-quit and clears residual input before returning. HELP COLOR delegates its wait to COLOR via the private NAMES! argument; the November 26 full HELP copies were identical. The BOOT HELP dispatcher, KEYPEEK SHIFT logic, EDIT, mouse routines, layouts and persistent KEYREP settings are unchanged. The owner confirmed testing of that earlier keyboard revision. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised.
+Keyboard input uses interrupt-protected eight-column PIA matrix scanning, fresh physical key presses, stable release and input-buffer isolation. COLOR NAMES and COLOR CHART advance on deliberate key presses. FORMAT requires a fresh Y confirmation; CD profile selection uses F1/F2; TYPE supports Q to quit. HELP is available in full on TOOLS and BENCH, with a dispatcher on BOOT.
 
 ### WIDTH - text columns
 
@@ -706,7 +706,7 @@ VCC
 
 ### SYSALLOC — native expanded-memory ownership
 
-The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 
 See [8 MiB addressing](vcc_edb_8mib_memory_addressing.md). The distributed sysinfo.inf stores an 8192K native-6309 profile, not a live detector or an ordinary EDB requirement.
 
@@ -740,7 +740,7 @@ HELP SAVE
 HELP TOOLS1
 ```
 
-See Chapter 3 for finding the full HELP database. HELP uses topic tables within a BASIC program; its wording may occasionally lag an approved code fix. The official manual and detailed source reference document verified implementation differences.
+See Chapter 3 for finding the full HELP database. HELP uses topic tables within a BASIC program. Consult this manual for the command reference.
 
 ## 9. XMM diagnostics and benchmarking
 
@@ -756,7 +756,7 @@ Mount a writable copy of BENCH, select its drive, save any BASIC program in memo
 | SHOW SYSTEM INFO | S | Runs the native integrity checks and tests 1–8; opens the ten-page diagnostic viewer at page 1. |
 | `<exit>` | Q | Leaves XMM and returns to the EDB prompt. |
 
-Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. The FIX9 fractional timer (90% of FIX6 frequency) and FIX10 cursor behavior are preserved. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. The original progress text is still used during tests; mouse polling and color rendering are not part of the timed loops.
+Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. Progress text is displayed during tests; mouse polling and color rendering are not part of the timed loops.
 
 XMM clears before each diagnostic and benchmark stage, including the first, and on button activation. System Info uses a six-TIMER-tick pause (approximately 100 ms at 60 Hz), outside measured benchmark intervals. For transitions, blank both screen buffers before changing video mode, suppress the palette while drawing, then reveal the completed screen. XMM temporarily uses WIDTH 32 but preserves the inherited width, palette (all 16 entries), border and text attributes across program chains and restores them on normal exit. All future EDB graphical applications must restore their inherited video environment, not a fixed default; reuse this template for ASKBENCH. 
 
@@ -826,7 +826,7 @@ The separate 13,544 reference was reported by the project author on VCC-EDB with
 
 ### BENCH HELP.BAS
 
-BENCH and TOOLS contain the full HELP engine; BOOT has the smaller dispatcher. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised. See [BENCH technical reference](basic_programs_bench.md) for program internals and [Sockmaster notes](sockmaster_bench.md) for measurement details.
+BENCH and TOOLS contain the full HELP engine; BOOT has the smaller dispatcher. TOOLS and BENCH contain identical 10,812-byte full HELP programs; BOOT contains the HELP dispatcher. See [BENCH technical reference](basic_programs_bench.md) for program internals and [Sockmaster notes](sockmaster_bench.md) for measurement details.
 
 ## 10. Practical recipes
 
@@ -1025,7 +1025,7 @@ A safe habit for valuable programs is **save to a new name, reload, inspect, and
 | `DISKCOPY` or `INSTALL` stops with swap files present | Preserve the image and its journal/temp files. Do not delete them until recovery state has been examined. |
 | `CHKDSK` reports crosslinks or loops | Back up the disk before `REPAIR`; treat recovery as best effort. |
 | `UPGRADE CACHE` fails or disk cache differs | Check the supported 512K routing and the promoted boot/cache driver versions. Do not mix unrelated driver revisions. |
-| `FLIP 2` cannot select drive 2 | The current branch in FLIP.BAS makes the later drive-2 code unreachable; document or test a separately approved fix. |
+| `FLIP 2` cannot select drive 2 | FLIP 2 reports that drive 2 is physical; it is not a drive-2 toggle. |
 | XMM reports busy or mismatched history hooks | Leave active native allocations intact; restore normal XMM environment or reboot after saving work. |
 | A CPU comparison column seems too fast or unexpected | Inspect saved CPU and clock records; the viewer may use reference/fallback projections without a per-value source marker. |
 

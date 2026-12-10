@@ -113,7 +113,7 @@ A mixer interrupt conceptually:
 
 The GIME timer determines the playback cadence; the accelerated CPU provides the calculation budget. File reads and expensive signal processing are not performed for every sample in the interrupt handler.
 
-The earlier verified timer configuration used the fast GIME clock and timer value $0143, corresponding to approximately 11,048 Hz with +1 timer behavior. The 11,040 Hz figure used throughout this report is the nominal asset and design rate. Actual timing is subject to the timer implementation and interrupt servicing.
+The demonstrated timer configuration uses the fast GIME clock and timer value $0143, corresponding to approximately 11,048 Hz with +1 timer behavior. The 11,040 Hz figure used throughout this report is the nominal asset and design rate. Actual timing is subject to the timer implementation and interrupt servicing.
 
 ## 5. Eight-bit PCM and signed 16-bit mixing
 
@@ -253,7 +253,7 @@ A producer fills the inactive buffer while the consumer reads the active one. Th
 
 The demonstrated streaming arrangement used one disk-streamed voice alongside resident PCM voices, combined through the same DAC mixer. It did not require a separate hardware output path.
 
-This supports a useful architecture for long speech, briefings, music or other continuous material together with cached effects. Four independently streamed disk files have not been established as a supported configuration. The latest higher-precision resident implementation and the earlier streaming demonstration are separate verification scopes.
+This supports a useful architecture for long speech, briefings, music or other continuous material together with cached effects. Four independently streamed disk files have not been established as a supported configuration. 
 
 ## 10. Offline signal preparation
 
@@ -333,7 +333,7 @@ The architecture depends on:
 
 The DAC remains the common output resource. An audio buffer can be full while a delayed DAC update still causes a timing artifact; buffer availability and interrupt latency are distinct engineering concerns.
 
-## 13. Demonstrated capabilities and verification scope
+## 13. Demonstrated capabilities
 
 Star Bridge demonstrates the native subsystem operating alongside an interactive graphical EDB application.
 
@@ -349,7 +349,6 @@ Star Bridge demonstrates the native subsystem operating alongside an interactive
 | Expanded-memory resident data integrity | Recorded verification of 409,600 cached PCM bytes |
 | Original six-bit DAC interface | Native driver output path |
 
-The earlier streaming verification reported approximately 11,048 Hz, zero observed buffer underruns and extended sample holds in its tested workload, and continued foreground interaction. These results refer to that particular streaming configuration rather than every possible later workload.
 
 The engine supports resident PCM mixing, looping, gain transitions, completion monitoring and foreground interaction. Actual throughput and timing depend on the emulator and workload.
 

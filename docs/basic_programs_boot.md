@@ -118,7 +118,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
 **Caution:** CD can change the active drive, screen mode and colours and may launch an autorun program. Playlist searching is emulator-specific; do not assume it works on real hardware.
 
@@ -314,7 +314,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Internal routines:** 20-90 parse command; 200-310 full install; 500-510 cache refresh; 600-795 targeted copy and refresh; 800-840 normalize filenames; 1000-1150 enumerate disk directory; 2000-2030 remove destination if present; 3000-3080 generate `UPGRADE.DRV` data manifest; 900-950 report failures; 60000-60060 HELP.
 
-**Dependencies:** Native `RAMBOOT.DRV`, cache drive 3 and filesystem operations. The cache includes VCC.BAS, SEQ.BIN and CDSEQ/CDINIT dependencies. The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+**Dependencies:** Native `RAMBOOT.DRV`, cache drive 3 and filesystem operations. The cache includes VCC.BAS, SEQ.BIN and CDSEQ/CDINIT dependencies. BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 
 **Caution:** **System-file overwrite and RAM cache mutation.** It can replace installed programs and change BOOT or cache content. Use only with verified disks and backups.
 
@@ -336,7 +336,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Internal routines:** Lines 10–80 perform the signature check and cleanup; line 100 prints the positive result.
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
 ## VER.BAS - Version information
 
@@ -377,10 +377,10 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Source audit:** All 26 v15 BOOT `.BAS` directory entries; contents are original tokenized CoCo BASIC. Subroutine descriptions identify ranges visible in the saved source, not independent emulator tests.
 
-The approved BOOT sysinfo.inf records CoCo3 8192k Hitachi 6309 125.28MHz (cached, not a fresh probe). BOOT has 57 active files and one free granule.
+BOOT sysinfo.inf records CoCo3 8192k Hitachi 6309 125.28MHz (cached, not a fresh probe). BOOT has 57 active files and one free granule.
 
 ## Native SYSALLOC files (v15)
 
-The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 
 [sysabank.bin](../extracted/boot/sysabank.bin), [sysabins.bin](../extracted/boot/sysabins.bin), [sysaguar.bin](../extracted/boot/sysaguar.bin).

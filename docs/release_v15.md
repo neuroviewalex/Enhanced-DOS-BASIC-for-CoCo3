@@ -1,14 +1,14 @@
 # EDB v15 — December 10, 2026 release
 
-The on-disk EDB v15 identity is retained. The exact approved BOOT/TOOLS pair and unchanged BENCH constitute this distribution.
+Enhanced DOS BASIC v15 for the CoCo 3, December 10, 2026 distribution.
 
-- AutoSequence-based VCC detection without reliance on the legacy GIME signature.
-- VCC.BAS added to the RAM cache.
-- Guarded automatic cache restoration on explicit boot-drive return; matched manual FLIP/JUMP relinquish ownership.
-- SYSALLOC bank service, installer and guard from the approved BOOT.
-- 120 exact extracted files and updated documentation. Lowercase host filenames/extensions; uppercase EDB prefix permitted.
+- FD-502 AutoSequence compatibility detection.
+- RAM-cached VCC command.
+- Automatic cache routing when returning to the boot drive, coordinated with manual FLIP/JUMP routing.
+- SYSALLOC expanded-memory bank service, installer and RAM-disk guard.
+- 120 extracted files and comprehensive documentation.
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |

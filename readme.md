@@ -10,7 +10,7 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 
 [**Official v15 User Manual**](docs/user_manual.md) | [**BASIC program and function reference**](docs/basic_program_reference.md) | [**Downloads / v15**](#official-v15-disk-images--current-baselines)
 
-### Star Bridge — real-time digital audio
+### Star Bridge — companion application
 
 Star Bridge is a single-player companion application for VCC-EDB, targeting an 8 MiB memory expansion and a 125.28 MHz Hitachi 6309 in native mode. Its architecture uses one authoritative shared game-state core, separately loaded station programs, autonomous crew control, background scheduling, and SYSALLOC-managed resources. The player commands the Captain's station. The multimedia design combines a resident four-voice PCM mixer, cached raster high-colour animation, BESCII consoles and station artwork. Application media are selected by volume label. Star Bridge is in development and is not included in the core EDB distribution.
 
@@ -49,7 +49,7 @@ The CoCo's disk filesystem is still relevant. EDB uses directory entries and all
 
 ### Reliable keyboard input
 
-The November 26, 2026 owner-approved keyboard revision uses XMM/KEYPEEK-derived interrupt-protected eight-column PIA matrix scans, fresh physical key presses, stable release and input-buffer isolation. COLOR NAMES and COLOR CHART advance once per deliberate press/release. FORMAT requires a fresh Y confirmation; CD profile selection uses physical F1/F2 detection. TYPE retains Q-to-quit and clears residual input before returning. HELP COLOR delegates its wait to COLOR via the private NAMES! argument; the November 26 full HELP copies were identical. The BOOT HELP dispatcher, KEYPEEK SHIFT logic, EDIT, mouse routines, layouts and persistent KEYREP settings are unchanged. The owner confirmed testing of that earlier keyboard revision. The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised.
+Keyboard input uses interrupt-protected eight-column PIA matrix scanning, fresh physical key presses, stable release and input-buffer isolation. COLOR NAMES and COLOR CHART advance on deliberate key presses. FORMAT requires a fresh Y confirmation; CD profile selection uses F1/F2; TYPE supports Q to quit. HELP is available in full on TOOLS and BENCH, with a dispatcher on BOOT.
 
 ### A more practical command prompt
 
@@ -111,9 +111,9 @@ PATH
 
 With the matching **VCC-EDB** emulator integration, `CD` can search a disk-image playlist exposed through drive 3 using `CDSEQ.DRV` / `CDINIT.DRV`. This is an extended emulator workflow, not a claim that an original stock drive controller implements playlists.
 
-A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
+A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. CDSEQ records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
 `AUTORUN` controls whether entering a disk through CD can launch an `autorun.inf` configuration. Use `AUTORUN OFF` when you want to explore a disk without launching its program.
 
@@ -199,7 +199,7 @@ XMM BENCH
 - **VCC** reports FD-502 AutoSequence availability instead of the old GIME signature.
 - **XMM** manages the native memory diagnostic suite.
 
-The approved BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. Use the matching inspected allocator ABI and retain/release handles; raw MMU mappings do not allocate pages. This is system-wide ownership infrastructure, separate from BASIC workspace and XMM diagnostics, not a full callable-ABI specification or the Star Bridge game.
+BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. Use the matching inspected allocator ABI and retain/release handles; raw MMU mappings do not allocate pages. This is system-wide ownership infrastructure, separate from BASIC workspace and XMM diagnostics, not a full callable-ABI specification or the Star Bridge game.
 
 The XMM suite tests MMU isolation, allocation, arenas, API calls, objects, garbage collection, math, signed arithmetic and the native engine. Pager test 9 is available separately but excluded from SHOW SYSTEM INFO.
 
@@ -217,7 +217,7 @@ Mount a writable copy of BENCH, select its drive, save any BASIC program in memo
 | SHOW SYSTEM INFO | S | Runs the native integrity checks and tests 1–8; opens the ten-page diagnostic viewer at page 1. |
 | `<exit>` | Q | Leaves XMM and returns to the EDB prompt. |
 
-Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. The FIX9 fractional timer (90% of FIX6 frequency) and FIX10 cursor behavior are preserved. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. The original progress text is still used during tests; mouse polling and color rendering are not part of the timed loops.
+Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. Progress text is displayed during tests; mouse polling and color rendering are not part of the timed loops.
 
 SHOW SYSTEM INFO checks hardware/MMU isolation, allocation, arenas, the callable API, object management, garbage collection, vector/math, signed/fixed-point arithmetic and native CPU-specific memory operations. The native-engine check runs before the numbered test chain; the signed tests are included in the math chain. Pager test 9 is excluded from this workflow; `XMM PAGE` and `XTPAGE.DRV` remain available separately. The diagnostic path verifies the expected history hooks, a compatible 512K profile and conflicting live allocations before sensitive operations. Save work first; do not run with incompatible memory managers active.
 
@@ -235,7 +235,7 @@ See the [BENCH technical reference](docs/basic_programs_bench.md), [user manual]
 
 ## Official v15 disk images — current baselines
 
-**Owner-approved distribution — December 10, 2026.** BOOT and TOOLS are the exact latest uploads; BENCH is unchanged. Download the exact root images below or consult [release notes](docs/release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+**Current distribution — December 10, 2026.** BOOT, TOOLS and BENCH form the complete EDB disk suite. Download the exact root images below or consult [release notes](docs/release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |

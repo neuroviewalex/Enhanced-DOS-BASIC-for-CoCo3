@@ -166,7 +166,7 @@ See also [Star Bridge — Real-Time Digital Audio Engine](star_bridge_audio_engi
 
 The expansion mechanism is existing VCC functionality, not a new EDB-specific MMU design.
 
-The addressing mechanism was statically checked on December 3, 2026 (dated source audit). Latest published VCC-EDB checked December 10: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36):
+The addressing mechanism was statically checked on December 3, 2026 (dated source audit). VCC-EDB release at publication: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36):
 
 - [tcc1014mmu.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014mmu.cpp): RAM configurations and masks; `SetMmuRegister`; `SetDistoRamBank`; `SetMmuPrefix`; logical-to-physical memory access. Audited blob: `bc91d70fd66b90e60f232f6d85b273c8ebecf6ec`.
 - [tcc1014registers.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014registers.cpp): GIME write dispatch for $FF9B, MMU register access, task selection and readback behavior. Audited blob: `e236a8f3f88f60429533a7759c000bc2bd2dee5f`.
@@ -174,4 +174,4 @@ The addressing mechanism was statically checked on December 3, 2026 (dated sourc
 
 Verification scope: static source inspection and address arithmetic; no new emulator execution, physical hardware test, or Star Bridge memory-allocation audit was performed for this reference.
 
-The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
+BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.

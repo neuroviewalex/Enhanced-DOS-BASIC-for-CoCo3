@@ -152,7 +152,7 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 
 **Topics include:** Boot and Tools command indexes; `*`, `DOSBOOT`, `USER`, `ADMIN`, `STARTUP`, `AUTORUN`, `CD`, `COLOR`, `UPGRADE`, `XMM`, `ASK`, `COPY`, `DRIVE`, `KILL`, `RENAME`, `CURSOR`, `VCC`, `CPUID`, `DEL`, `DIR`, `DISKCOPY`, `EDIT`, `FORMAT`, `ID`, `LABEL`, `LAST`, `LOAD`, `PATH`, `REBOOT`, `REN`, `KEYREP`, `SAVE`, `VER`, `VOL`, `WIDTH`, `JUMP`, `INSTALL`, `INFO`, `SYSMAP`, `COMPARE`, `FIND`, `CHKDSK`, `FLIP`, `TYPE`, `T40`, `MEM`, `XBENCH`, `XEDIT` and related companion-disk tools.
 
-**Duplicate:** The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised.
+**Duplicate:** TOOLS and BENCH contain identical 10,812-byte full HELP programs; BOOT contains the HELP dispatcher.
 
 **FIND help correction:** FIND without a filename searches the saved Last load file, not the live listing in BASIC RAM. The compact HELP now states this explicitly.
 

@@ -307,7 +307,7 @@ This distinction is important: the current implementation does not claim two ind
 
 High-resolution interface artwork and raster high-colour media are complementary display capabilities, coordinated by the same native application rather than by additional graphics hardware.
 
-## 13. Demonstrated capabilities and verification scope
+## 13. Demonstrated capabilities
 
 | Capability | Evidence |
 | --- | --- |

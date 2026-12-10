@@ -8,7 +8,7 @@ Expanded memory is managed by SYSALLOC. The application maintains resident PCM s
 
 ## Bridge stations
 
-The Captain is player-controlled. Helm, Tactical, Engineering and Operations use the shared state and autonomous crew architecture. Each station has its own program and disk media; media selection uses volume labels. The shared core coordinates repairs, mission state, communications, arbitration and crew actions.
+The Captain is player-controlled. Helm, Tactical, Engineering and Operations are designed around shared state and autonomous crew control. Each station has its own program and disk media; media selection uses volume labels. The shared core coordinates repairs, mission state, communications, arbitration and crew actions.
 
 ## Technical references
 

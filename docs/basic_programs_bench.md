@@ -16,7 +16,7 @@
 
 ## HELP.BAS - Integrated HELP copy
 
-**HELP audit:** The owner-approved compact HELP.BAS on TOOLS and BENCH is byte-for-byte identical (10,812 bytes). It corrects EDIT, XMM, XBENCH and FIND wording, removes obsolete XMEM terminology, and recovers one granule per disk. The BOOT dispatcher is distinct. Targeted VCC-EDB tests passed on the 6809 and 6309, including WIDTH 32/40/80 on the 6309; not every HELP topic was exercised.
+**HELP audit:** TOOLS and BENCH contain identical 10,812-byte full HELP programs; BOOT contains the HELP dispatcher.
 
 **Use:** Full topic-based EDB HELP reference, stored on BENCH as a convenience. The full HELP payload is identical on TOOLS and BENCH (Git blob afb82a867e4b36168a9c7b7b82634ae0cb29597f).
 
@@ -143,7 +143,7 @@ Mount a writable copy of BENCH, select its drive, save any BASIC program in memo
 | SHOW SYSTEM INFO | S | Runs the native integrity checks and tests 1–8; opens the ten-page diagnostic viewer at page 1. |
 | `<exit>` | Q | Leaves XMM and returns to the EDB prompt. |
 
-Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. The FIX9 fractional timer (90% of FIX6 frequency) and FIX10 cursor behavior are preserved. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. The original progress text is still used during tests; mouse polling and color rendering are not part of the timed loops.
+Both viewers support mouse PREV/NEXT with wraparound, the centered `<exit>` button to return to the main menu, and keyboard N/P/Q. S jumps to page 5 in the benchmark viewer or page 1 in the system-information viewer. The white lowercase x cursor blinks outside buttons and remains continuously visible over a button while its label flashes white/black and its angle-bracket delimiters stay yellow; moving away restores steady yellow text and cursor blinking. Position the pointer over a button before clicking; very fast movement and clicking together can select the previous sample. The UI renders native GIME 32-column attributes: yellow standard text and buttons, green PASS, measured values and scores, white separators and cursor, black background. No inverse hover. It restores the exact inherited display on normal exit. Progress text is displayed during tests; mouse polling and color rendering are not part of the timed loops.
 
 Lines 10–14 initialize the keyboard/mouse/display and load XMMMENU.X32. Lines 20–25 dispatch B/S/Q. Lines 800–802 restore input/display state and return to EDB or chain to XMM. Lines 9000–9060 calibrate the mouse timing using the system clock profile; 9100–9164 sample the mouse, debounce selection and determine hover targets. XHOVER.BIN is the common renderer.
 

@@ -1,6 +1,6 @@
 # EDB v15 release synchronization
 
-**Owner-designated authority — December 10, 2026.** The exact uploaded BOOT and TOOLS replace the prior distribution pair; BENCH is unchanged. Internal disk bytes and labels are preserved. Each image is 184,320 bytes.
+**Owner-designated authority — December 10, 2026.** The BOOT, TOOLS and BENCH images constitute the current distribution. Internal disk bytes and labels are preserved. Each image is 184,320 bytes.
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |
@@ -16,17 +16,17 @@
 
 ## Exact extraction
 
-The [manifest](../extracted/manifest.json) records all 120 payloads, internal names, lowercase host paths, lengths, Git blob hashes and allocation chains. All 120 payloads are extracted directly from the distribution disks. All three FATs and directory chains validated; no executable bytes changed during synchronization. BOOT has one free granule. Use matching BOOT and TOOLS.
+The [manifest](../extracted/manifest.json) records all 120 payloads, internal names, lowercase host paths, lengths, Git blob hashes and allocation chains. All 120 payloads are extracted directly from the distribution disks. All three FATs and directory chains are validated. BOOT has one free granule. Use matching BOOT and TOOLS.
 
-## Changes and attribution
+## Features and attribution
 
-**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and identification of the playlist cache-routing issue.
+**Credit — Brian Holman (VCC Plus for Mac):** AutoSequence-based emulator detection, compatibility testing on Apple Silicon, and playlist cache-routing analysis.
 
-A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
+A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. CDSEQ records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
 
 `VCC` checks the FD-502 AutoSequence signature `$ED` at `$7F05` and a nonzero version at `$7F06` (standard base `$7F00`). It preserves an already active interface; otherwise it temporarily activates extended reads at `$7F02`, checks the signature, disables on success and restores the saved inactive byte unless that byte was `$ED` (which would reactivate it); failure restores the saved byte. No disk-switch request is issued. The exact outputs are `EDB is running under VCC-EDB.` and `EDB requires VCC-EDB.`. The positive message indicates protocol availability rather than emulator brand; CDSEQ requires protocol version 1. Nondefault bases and coincidental RAM signatures are limitations. No legacy GIME fallback remains. VCC.BAS is included in the RAM cache.
 
-The approved BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. Use the matching inspected allocator ABI and retain/release handles; raw MMU mappings do not allocate pages. This is system-wide ownership infrastructure, separate from BASIC workspace and XMM diagnostics, not a full callable-ABI specification or the Star Bridge game.
+BOOT includes `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`; DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. Use the matching inspected allocator ABI and retain/release handles; raw MMU mappings do not allocate pages. This is system-wide ownership infrastructure, separate from BASIC workspace and XMM diagnostics, not a full callable-ABI specification or the Star Bridge game.
 
 ## Verification scope
 
