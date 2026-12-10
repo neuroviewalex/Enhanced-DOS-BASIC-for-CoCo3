@@ -1,9 +1,9 @@
 # Enhanced DOS BASIC (EDB) v15 - Official User Manual
 
-**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Platform:** Tandy Color Computer 3 with 512K RAM  
-**Edition:** Complete BASIC-program user handbook — EDB v15.39, 2026-12-10  
+**Edition:** Complete BASIC-program user handbook — EDB v15, 2026-12-10  
 **Baseline:** December 10 approved BOOT/TOOLS and unchanged BENCH; root images and 120 extracted files synchronized.
 
 **Official downloads:** [BOOT](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) | [TOOLS](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_tools.dsk) | [BENCH](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk).
@@ -210,7 +210,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 From D0 BOOT, `CD BENCH` searches FD3; `CD 0` returns to physical BOOT and restores D3 cache if automatically owned. Inspect `PATH`, `DIR` and `VCC`. A failed boot probe can produce `BOOT routing restore failed` and roll back. `SEQ` is explicit sequential/indexed playlist navigation; software selects media by volume label.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
 
 ### DIR - see files and free space
 
@@ -1037,7 +1037,7 @@ A safe habit for valuable programs is **save to a new name, reload, inspect, and
 
 | Situation | Recommended action |
 | --- | --- |
-| `VCC` fails after returning from a playlist | Check v15.39 BOOT and matched TOOLS, PATH and physical BOOT access. Do not POKE routing bytes manually. |
+| `VCC` fails after returning from a playlist | Check v15 BOOT and matched TOOLS, PATH and physical BOOT access. Do not POKE routing bytes manually. |
 | `CD TOOLS` cannot locate a volume | Use `CD ALL`, `DIR`, and `VOL`; check which drives or playlist are actually mounted. |
 | A disk command unexpectedly launches a program | Inspect `AUTORUN` and `AUTORUN N INFO`; use `AUTORUN OFF` for manual navigation. |
 | A loaded program disappears after WIDTH or DIR | Those BASIC utilities can end using `NEW` or replace the in-memory program. Save first. |

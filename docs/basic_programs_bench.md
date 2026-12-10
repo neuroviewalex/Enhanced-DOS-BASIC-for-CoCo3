@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BENCH Disk
 
-**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Coverage:** Eight BASIC programs in the verified 46-file extraction; current unchanged BENCH SHA-256 `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13`. See [manifest](../extracted/manifest.json) for the exact current extraction.
 
@@ -197,4 +197,4 @@ The executable files and templates in [extracted/bench](../extracted/bench/) are
 
 The owner-uploaded BENCH contains 46 files and five free granules. SMBSCORE2 stores 6809: 13,112 and 6309: 13,001, both at 125.28 MHz. XMSCORE.DAT and XBSCORE.DAT contain saved results. The included autorun.inf sets XMM, WIDTH 32, COLOR YELLOW ON BLACK, XMM.BAS. All executable files match the earlier approved FIX13 implementation. These are stored measurements, not a new runtime test.
 
-**v15.39:** BENCH is unchanged. BOOT now installs SYSALLOC; honor active allocation ownership when running native diagnostics. Publication did not run a new benchmark.
+**v15:** BENCH is unchanged. BOOT now installs SYSALLOC; honor active allocation ownership when running native diagnostics. Publication did not run a new benchmark.

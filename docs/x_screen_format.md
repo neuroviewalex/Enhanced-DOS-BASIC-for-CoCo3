@@ -224,7 +224,7 @@ For a no-edit round trip using the input itself as an independently trusted temp
 
 ## 10. EDB relationship and references
 
-EDB developed the XSAVE, XEDIT/XCOLOR/X32ED and mouse-based screen-tool families around this representation. Availability and command syntax depend on the particular EDB utility/media revision; the format is independent of a specific editor UI. This publication documents the audited X-screen layouts and does not add utilities or templates to the core BOOT/TOOLS/BENCH disks. Obtain compatible screen-tool media separately if not included. The v15.39 BENCH screen templates are byte-identical to the prior distribution; BOOT routing and SYSALLOC changes do not change X-screen layout.
+EDB developed the XSAVE, XEDIT/XCOLOR/X32ED and mouse-based screen-tool families around this representation. Availability and command syntax depend on the particular EDB utility/media revision; the format is independent of a specific editor UI. This publication documents the audited X-screen layouts and does not add utilities or templates to the core BOOT/TOOLS/BENCH disks. Obtain compatible screen-tool media separately if not included. The v15 BENCH screen templates are byte-identical to the prior distribution; BOOT routing and SYSALLOC changes do not change X-screen layout.
 
 Implementation basis: EDB v15 X-screen/XSAVE format audit (2026-11-24), auto-wait integration audit, and lossless-screen and screen-editor UI audits (2026-11-24/25). The profile lengths and addresses were checked against development artifacts. This document does not establish a new tested binary baseline or certify every loader on every CoCo configuration.
 

@@ -4,7 +4,7 @@
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
 **Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
 **Originally published:** December 4, 2026  
-**Updated:** December 10, 2026 (EDB v15.39)
+**Updated:** December 10, 2026 (EDB v15)
 
 ## 1. Overview
 

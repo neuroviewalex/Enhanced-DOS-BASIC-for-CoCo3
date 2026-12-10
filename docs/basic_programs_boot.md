@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BOOT Disk
 
-**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Coverage:** All 26 `.BAS` directory entries in the promoted v15 BOOT disk, including the literal file named `*.BAS`.  
 **Method:** Inspected the tokenized BASIC source in `extracted/boot/` and identified command paths, local GOSUB routines, dependencies and side effects.  
@@ -118,7 +118,7 @@ The filenames below are the **actual files on the BOOT disk**. A `GOSUB` line nu
 
 A successful CDSEQ search may move the RAM cache from logical D3 to the physical boot drive number (0 or 1) to expose physical FD3. CDSEQ records automatic ownership at reserved RAMDISK bytes `$632A–$632B`. An explicit numeric, empty or supported relative CD returning to the boot drive restores D3 cache routing only when ownership, native signatures and routing tuple agree; it probes/selects physical BOOT. Failure or BREAK during guarded restoration rolls back routing and attempts to restore the previous drive. The selected playlist image remains mounted but is masked by the restored RAM cache until a later search re-exposes FD3. Named-volume CD retains existing behavior. Successful manual FLIP/JUMP routing changes clear automatic ownership; use matched BOOT and TOOLS. Direct DRIVE and raw POKEs are not equivalent to restoration. Application media must be selected by unique volume label, never by playlist index or order.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
 
 **Caution:** CD can change the active drive, screen mode and colours and may launch an autorun program. Playlist searching is emulator-specific; do not assume it works on real hardware.
 
@@ -336,7 +336,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 **Internal routines:** Lines 10–80 perform the signature check and cleanup; line 100 prints the positive result.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final .39 media.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed the AutoSequence check in place of GIME register detection, supplied the revised VCC.BAS listing, verified EDB boot/save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and isolated the playlist cache-routing issue. EDB integrated his suggestions into the final detection command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests were on his tested build, not a certification of the final December 10 media.
 
 ## VER.BAS - Version information
 
@@ -379,7 +379,7 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 
 The approved BOOT sysinfo.inf records CoCo3 8192k Hitachi 6309 125.28MHz (cached, not a fresh probe). BOOT has 57 active files and one free granule.
 
-## Native SYSALLOC files (v15.39)
+## Native SYSALLOC files (v15)
 
 The approved BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. Updated DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 

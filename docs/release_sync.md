@@ -1,4 +1,4 @@
-# EDB v15.39 release synchronization
+# EDB v15 release synchronization
 
 **Owner-designated authority — December 10, 2026.** The exact uploaded BOOT and TOOLS replace the prior distribution pair; BENCH is unchanged. Internal disk bytes and labels are preserved. Each image is 184,320 bytes.
 
@@ -20,7 +20,7 @@ The [manifest](../extracted/manifest.json) records all 120 payloads, internal na
 
 ## Changes and attribution
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final .39 disks.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final December 10 disks.
 
 A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
 
@@ -36,4 +36,4 @@ BENCH retains its 46 files, five free granules, SMBSCORE2 records (6809: 13,112;
 
 ## Historical records
 
-Previous EDIT, XMM, HELP, AUTORUN and Sockmaster records and predecessor hashes remain in the [November 28 synchronization record](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/blob/4b05196fca6e7eaa9759dbbcca2df0dceb3fd007/docs/RELEASE_SYNC.md). These are dated historical evidence, not current metadata. See [v15.39 release notes](release_v15.39.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+Previous EDIT, XMM, HELP, AUTORUN and Sockmaster records and predecessor hashes remain in the [November 28 synchronization record](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/blob/4b05196fca6e7eaa9759dbbcca2df0dceb3fd007/docs/RELEASE_SYNC.md). These are dated historical evidence, not current metadata. See [v15 release notes](release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).

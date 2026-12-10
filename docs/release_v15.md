@@ -1,4 +1,4 @@
-# EDB v15.39 — December 10, 2026
+# EDB v15 — December 10, 2026 release
 
 The on-disk EDB v15 identity is retained. The exact approved BOOT/TOOLS pair and unchanged BENCH constitute this distribution.
 
@@ -8,7 +8,7 @@ The on-disk EDB v15 identity is retained. The exact approved BOOT/TOOLS pair and
 - SYSALLOC bank service, installer and guard from the approved BOOT.
 - 120 exact extracted files and updated documentation. Lowercase host filenames/extensions; uppercase EDB prefix permitted.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final .39 disks.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final December 10 disks.
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |

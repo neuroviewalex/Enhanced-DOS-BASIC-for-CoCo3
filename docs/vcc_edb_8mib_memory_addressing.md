@@ -3,7 +3,7 @@
 **Technical reference for Enhanced DOS BASIC v15 and Star Bridge**  
 **Architecture:** CoCo 3 GIME MMU, NoCan3-compatible memory expansion  
 **Star Bridge target:** VCC-EDB, Hitachi 6309 native mode at 125.28 MHz, 8192 KiB RAM  
-**Reviewed:** December 10, 2026 (EDB v15.39)
+**Reviewed:** December 10, 2026 (EDB v15)
 
 ## 1. Logical and physical memory
 

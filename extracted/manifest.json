@@ -1,6 +1,6 @@
 {
   "format": "EDB extraction manifest v2",
-  "distribution": "v15.39",
+  "distribution": "v15",
   "source_repository": "neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3",
   "source_branch": "main",
   "source_commit_note": "Authoritative source is the owner-approved disk bytes; source commit and release tag should contain these exact blobs.",

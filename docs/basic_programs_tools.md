@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - TOOLS Disk
 
-**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Coverage:** All 15 `.BAS` files on the promoted v15 TOOLS disk.  
 **Method:** Source audit of the tokenized BASIC in `extracted/tools/`; internal numbered routines are listed by their entry lines.  
@@ -134,7 +134,7 @@ TOOLS includes a number of potentially destructive disk utilities. **CHKDSK with
 
 **Current-source quirk:** In this v15 file, line 143 immediately routes `N=2` to line 890 (`Drive 2 is physical`). The subsequent branch at line 145 for `N=2` cannot be reached through that path. Thus the present source does **not** justify documenting `FLIP 2` as an always-working toggle. This is a documentation observation, **not a code change**.
 
-**v15.39:** Successful manual cache-routing changes at 360/396 clear automatic CDSEQ ownership at $632A/$632B. Use matching BOOT and TOOLS.
+**v15:** Successful manual cache-routing changes at 360/396 clear automatic CDSEQ ownership at $632A/$632B. Use matching BOOT and TOOLS.
 
 **Caution:** Changes disk routing and may influence which drive receives subsequent writes.
 

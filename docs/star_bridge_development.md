@@ -13,6 +13,6 @@ Shared core owns persistent game state, background repairs, mission branching, c
 - [PCM engine](star_bridge_audio_engine.md)
 - [Raster graphics](edb_raster_graphics_engine.md)
 - [8 MiB addressing](vcc_edb_8mib_memory_addressing.md)
-- [EDB v15.39 manual](user_manual.md)
+- [EDB v15 manual](user_manual.md)
 
 The application is separate from the three core EDB disks. Its approved baselines and original media are not modified by this repository synchronization.

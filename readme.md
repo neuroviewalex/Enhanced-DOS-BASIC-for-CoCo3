@@ -8,7 +8,7 @@ The project has roots dating to **1989**, with continued development in **2026**
 
 EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT**, **TOOLS** and **BENCH** disks work together through tokenized BASIC programs, native `.DRV` and `.BIN` modules, system state, and persistent configuration files.
 
-[**Official v15 User Manual**](docs/user_manual.md) | [**BASIC program and function reference**](docs/basic_program_reference.md) | [**Downloads / v15.39**](#official-v1539-disk-images--current-baselines)
+[**Official v15 User Manual**](docs/user_manual.md) | [**BASIC program and function reference**](docs/basic_program_reference.md) | [**Downloads / v15**](#official-v15-disk-images--current-baselines)
 
 ### Star Bridge — real-time digital audio
 
@@ -31,7 +31,7 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 | **Benchmarks** | Automatic native CPU, services/vector/math and Sockmaster benchmarks; five-page full-color mouse viewer |
 | **Documentation** | On-screen HELP, complete user handbook, per-program technical references and verified extracted source |
 
-**Current v15.39 core inventory:** 57 BOOT, 17 TOOLS and 46 BENCH files — **120 files**, including 49 tokenized BASIC entries (26 BOOT, 15 TOOLS, 8 BENCH).
+**Current v15 core inventory:** 57 BOOT, 17 TOOLS and 46 BENCH files — **120 files**, including 49 tokenized BASIC entries (26 BOOT, 15 TOOLS, 8 BENCH).
 
 ## How EDB works
 
@@ -113,7 +113,7 @@ With the matching **VCC-EDB** emulator integration, `CD` can search a disk-image
 
 A successful CDSEQ playlist search can relocate the RAM cache from logical drive 3 onto the physical boot drive number (0 or 1), exposing physical FD3. The approved build records automatic relocation ownership at reserved RAMDISK bytes `$632A–$632B`. Explicit numeric, empty and supported relative CD forms returning to the boot drive restore the D3 cache only if the ownership record, driver signatures and routing tuple match. CD probes/selects physical BOOT; failure or BREAK during the guarded restore rolls back routing and attempts to restore the previous drive. The selected playlist image stays mounted but is masked by the restored cache until a later search exposes it. Named-volume CD retains its behavior. Successful manual FLIP/JUMP routing transitions relinquish automatic ownership. Use matched BOOT/TOOLS, and select application media by unique volume label, never playlist order or index. Direct DRIVE or external POKEs are not equivalent to this restoration.
 
-**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final .39 disks.
+**Credit — Brian Holman (VCC Plus for Mac):** Brian proposed using the FD-502 AutoSequence signature instead of emulator-specific GIME registers, supplied the revised VCC.BAS listing, tested boot, BASIC save/reload and FD3 CD/SEQ at 125.28 MHz on Apple Silicon, and traced the cache-routing issue after a successful playlist search. EDB integrated these suggestions into its final VCC command, cache manifest and guarded routing correction. His VCC Plus 3.9.0 development tests refer to his tested build, not independent certification of the final December 10 disks.
 
 `AUTORUN` controls whether entering a disk through CD can launch an `autorun.inf` configuration. Use `AUTORUN OFF` when you want to explore a disk without launching its program.
 
@@ -235,9 +235,9 @@ SMBSCORE.DAT uses the SMBSCORE2 marker after the first successful new save, foll
 
 See the [BENCH technical reference](docs/basic_programs_bench.md), [user manual](docs/user_manual.md#9-xmm-diagnostics-and-benchmarking) and [Sockmaster benchmark notes](docs/sockmaster_bench.md).
 
-## Official v15.39 disk images — current baselines
+## Official v15 disk images — current baselines
 
-**Owner-approved distribution — December 10, 2026.** BOOT and TOOLS are the exact latest uploads; BENCH is unchanged. Download the exact root images below or consult [release notes](docs/release_v15.39.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+**Owner-approved distribution — December 10, 2026.** BOOT and TOOLS are the exact latest uploads; BENCH is unchanged. Download the exact root images below or consult [release notes](docs/release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |
@@ -254,7 +254,7 @@ The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309:
 **Recommended for all features:** [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Latest published emulator version checked December 10: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36). For the accelerated profile use native Hitachi 6309 at 125.28 MHz; select 8 MiB for Star Bridge. Ordinary EDB targets 512K or greater. VCC Plus for Mac 3.9.0 is a separate development integration of the FD-502 protocol.
 
 1. Configure a compatible VCC-EDB installation with 512K RAM and the EDB-compatible ROM/driver environment.
-2. Download the matching v15.39 images above.
+2. Download the matching v15 images above.
 3. Boot from BOOT. Mount TOOLS when using the full HELP and file utilities, and BENCH for XMM diagnostics/benchmark comparisons.
 4. At EDB's prompt, explore:
 
@@ -316,7 +316,7 @@ The source inventory and technical documents identify internal GOSUB routines, f
 - [8 MiB addressing](docs/vcc_edb_8mib_memory_addressing.md)
 - [X-screen format](docs/x_screen_format.md)
 - [Star Bridge current architecture](docs/star_bridge_development.md)
-- [Release notes](docs/release_v15.39.md) and [synchronization](docs/release_sync.md)
+- [Release notes](docs/release_v15.md) and [synchronization](docs/release_sync.md)
 
 The repository contains the **core BOOT / TOOLS / BENCH suite**. EDB also has separate related companion disks/projects for specialized editors, graphics, sound and development work; this three-disk core is not a catalog of every companion project.
 

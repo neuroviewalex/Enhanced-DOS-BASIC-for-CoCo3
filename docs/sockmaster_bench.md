@@ -1,6 +1,6 @@
 # EDB v15 — Sockmaster Classic BASIC benchmark
 
-**Release synchronization (2026-12-10; EDB v15.39):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
 
 **Status:** Unchanged owner-approved BENCH distribution with four-trial Sockmaster implementation and verified extraction.
 
