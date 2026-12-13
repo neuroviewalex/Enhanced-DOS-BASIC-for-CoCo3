@@ -1,6 +1,6 @@
-# EDB v15 — December 10, 2026 release
+# EDB v15 — December 12, 2026 release
 
-Enhanced DOS BASIC v15 for the CoCo 3, December 10, 2026 distribution.
+Enhanced DOS BASIC v15 for the CoCo 3, December 12, 2026 distribution.
 
 - FD-502 AutoSequence compatibility detection.
 - RAM-cached VCC command.
@@ -20,6 +20,6 @@ All three disks are 184,320 bytes. All three disk images and 120 extracted files
 
 ## Coordinated compatibility
 
-The December 12, 2026 owner-approved coordinated Star Bridge development baseline uses these unchanged December 10 EDB v15 disks. Its emulator source is the approved VCC-EDB timing/AutoSequence integration at `aa3010d8b8cf127ad8c050fa47eef27c19aedeca`. VCC-EDB 2.1.9.39 is the designated next release; use the [official releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published binaries. Star Bridge remains a separate development application, not part of the EDB release.
+EDB v15 is synchronized with the December 12 coordinated development baseline and VCC-EDB 2.1.9.39 source. See [VCC-EDB releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published emulator binaries. Star Bridge is a separate application.
 
-All three disk images and all 120 extracted payloads were independently matched to the approved package on December 12. The original disk bytes, extracted payloads and historical release remain unchanged.
+The release bundles the verified BOOT, TOOLS and BENCH images, extracted source, documentation and SHA-256 checksums. The approved disk payloads retain their original identities.

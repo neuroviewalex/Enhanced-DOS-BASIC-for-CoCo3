@@ -1,0 +1,59 @@
+name: EDB v15 dated release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event.head_commit.message == 'Publish EDB v15 December 12 coordinated distribution'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify approved disk images and extraction manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, json
+          root = pathlib.Path('.')
+          m = json.loads((root/'extracted/manifest.json').read_text())
+          assert m['release_tag'] == 'v15-20261212'
+          expected = {
+              'boot': '3802ba78fa57a9939bb75f5d1d87f6c84a02ed86dd69e4b2a5e9327e63a6f2a6',
+              'tools': '28f1fdc5ac24bd7227666545381facce2e50a0f8aded441d48ba90f1a4c75f60',
+              'bench': '8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13',
+          }
+          for name, digest in expected.items():
+              p = root/f'EDB_v15_512k_{name}.dsk'
+              b = p.read_bytes()
+              assert len(b) == 184320 and hashlib.sha256(b).hexdigest() == digest, p
+              for entry in m['disks']:
+                  if entry['filename'] == p.name:
+                      assert entry['sha256'] == digest
+                      break
+              else:
+                  raise ValueError(p)
+          assert len([p for p in (root/'extracted').rglob('*') if p.is_file() and p.name != 'manifest.json']) == 120
+          PY
+      - name: Package current distribution
+        run: |
+          set -euo pipefail
+          mkdir release-assets
+          cp EDB_v15_512k_*.dsk release-assets/
+          zip -q -r release-assets/edb_v15_20261212_source_docs.zip extracted docs readme.md
+          cd release-assets
+          sha256sum *.dsk *.zip > sha256sums.txt
+          sha256sum -c sha256sums.txt
+          unzip -tq edb_v15_20261212_source_docs.zip
+      - name: Publish December 12 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v15-20261212 >/dev/null 2>&1; then
+            echo 'Existing release will not be overwritten' >&2
+            exit 1
+          fi
+          gh release create v15-20261212 release-assets/* --target "$GITHUB_SHA" --title 'EDB v15 — December 12, 2026' --notes 'Current coordinated EDB v15 distribution for the CoCo 3. Includes verified BOOT, TOOLS and BENCH disk images, complete extracted payloads, current documentation and SHA-256 checksums. Disk contents preserve the approved baseline. Star Bridge is a separate application.'

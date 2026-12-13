@@ -3,7 +3,7 @@
   "distribution": "v15",
   "source_repository": "neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3",
   "source_branch": "main",
-  "source_commit_note": "Current distribution is defined by the exact disk hashes recorded below.",
+  "source_commit_note": "December 12, 2026 distribution; disk identities are defined by the SHA-256 values below. Original disk approval date is retained.",
   "approved": "2026-12-10",
   "extraction": {
     "disk_geometry": "40 tracks x 18 sectors x 256 bytes",
@@ -1375,5 +1375,7 @@
     "extracted_payloads_matched": 120,
     "source": "Owner-approved coordinated development package",
     "disk_contents_changed": false
-  }
+  },
+  "release_date": "2026-12-12",
+  "release_tag": "v15-20261212"
 }

@@ -1,10 +1,10 @@
 # Enhanced DOS BASIC (EDB) v15 - Official User Manual
 
-**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-12; EDB v15):** BOOT, TOOLS and BENCH are the verified coordinated distribution. All 120 extracted payloads match the root disk images. See [release synchronization](release_sync.md).
 
 **Platform:** Tandy Color Computer 3 with 512K RAM  
-**Edition:** Complete BASIC-program user handbook — EDB v15, 2026-12-10  
-**Baseline:** December 10 approved BOOT/TOOLS and unchanged BENCH; root images and 120 extracted files synchronized.
+**Edition:** Complete BASIC-program user handbook — EDB v15, 2026-12-12  
+**Baseline:** December 12 coordinated distribution; approved disk bytes and 120 extracted files synchronized.
 
 **Official downloads:** [BOOT](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_boot.dsk) | [TOOLS](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_tools.dsk) | [BENCH](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk).
 

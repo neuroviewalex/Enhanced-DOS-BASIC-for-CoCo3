@@ -2,6 +2,8 @@
 
 ### The CoCo 3 BASIC environment, expanded into a capable DOS-style workspace
 
+**Current EDB v15 distribution: December 12, 2026.** [Official releases and downloads](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+
 **Enhanced DOS BASIC (EDB) v15** is a comprehensive command, programming, disk-management, and diagnostics environment for the **Tandy Color Computer 3 with 512K RAM**. It builds on the familiar CoCo BASIC experience, adding native extensions, BASIC command utilities, flexible disk navigation, integrated help, editor improvements, file and disk maintenance, configurable startup profiles, and a native 512K memory management and benchmarking suite.
 
 The project has roots dating to **1989**, with continued development in **2026**. The goal is straightforward: preserve the experience of programming and using a CoCo 3 while making it easier to develop software, organize projects, manage disks, configure the machine, and measure what it can do.
@@ -14,7 +16,7 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 
 Star Bridge is a single-player companion application for VCC-EDB, targeting an 8 MiB memory expansion and a 125.28 MHz Hitachi 6309 in native mode. Its architecture uses one authoritative shared game-state core, separately loaded station programs, autonomous crew control, background scheduling, and SYSALLOC-managed resources. The player commands the Captain's station. The multimedia design combines a resident four-voice PCM mixer, cached raster high-colour animation, BESCII consoles and station artwork. Application media are selected by volume label. Star Bridge is in development and is not included in the core EDB distribution.
 
-The December 12, 2026 owner-approved coordinated Star Bridge development baseline uses these unchanged December 10 EDB v15 disks. Its emulator source is the approved VCC-EDB timing/AutoSequence integration at `aa3010d8b8cf127ad8c050fa47eef27c19aedeca`. VCC-EDB 2.1.9.39 is the designated next release; use the [official releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published binaries. Star Bridge remains a separate development application, not part of the EDB release.
+EDB v15 is synchronized with the December 12 coordinated development baseline and VCC-EDB 2.1.9.39 source. See [VCC-EDB releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published emulator binaries. Star Bridge is a separate application.
 
 [Current development architecture](docs/star_bridge_development.md) | [Raster graphics](docs/edb_raster_graphics_engine.md).
 
@@ -237,7 +239,7 @@ See the [BENCH technical reference](docs/basic_programs_bench.md), [user manual]
 
 ## Official v15 disk images — current baselines
 
-**Current distribution — December 10, 2026.** BOOT, TOOLS and BENCH form the complete EDB disk suite. Download the exact root images below or consult [release notes](docs/release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
+**Current distribution — December 12, 2026.** BOOT, TOOLS and BENCH form the complete EDB disk suite. Download the exact root images below or consult [release notes](docs/release_v15.md) and [GitHub releases](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases).
 
 | Disk | Direct download | Files | Free granules | SHA-256 |
 | --- | --- | ---: | ---: | --- |
