@@ -34,7 +34,7 @@ The authoritative text is versioned in GitHub alongside the verified source extr
 
 ## 1. Getting started
 
-EDB v15 is an enhanced BASIC and disk-command environment for the 512K CoCo 3. It can be used on compatible real hardware or with [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Some EDB capabilities require the matching emulator. Recommended accelerated profile: 125.28 MHz native 6309. See the official VCC-EDB releases for published binaries; 2.1.9.39 is the designated next release. VCC Plus for Mac 3.9.0 is a separate development integration.
+EDB v15 is an enhanced BASIC and disk-command environment for the 512K CoCo 3. It can be used on compatible real hardware or with [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Some EDB capabilities require the matching emulator. Recommended accelerated profile: 125.28 MHz native 6309. The current published emulator is [VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39); both Windows architectures passed automated release qualification. VCC Plus for Mac 3.9.0 is a separate development integration.
 
 The repository publishes three companion disk images:
 

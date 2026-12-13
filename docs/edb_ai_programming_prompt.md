@@ -1,6 +1,6 @@
 # Enhanced DOS BASIC v15 — AI Application Development Prompt
 
-**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-12; EDB v15):** BOOT, TOOLS and BENCH form the verified [December 12 distribution](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15-20261212). All 120 extracted payloads match the approved disk images. See [release synchronization](release_sync.md).
 
 **Purpose:** Copy the text under **MASTER PROMPT** into a new ChatGPT conversation. It instructs the AI to develop applications for the user's installed EDB environment using verified EDB sources, rather than assuming generic Color BASIC behavior.
 
@@ -114,6 +114,8 @@ When I describe an app, **start by identifying the appropriate EDB examples and 
 `AUTORUN N INFO` (N = 0–3) displays VOL-style volume information and the saved application name, WIDTH, COLOR and program. Keep INFO strictly read-only; do not substitute CD or standalone VOL, since CD can launch a program and VOL can create volume.inf. Preserve the edit mode and ON/OFF paths. Updated BOOT help: `AUTORUN ?` and `HELP AUTORUN`.
 
 ## v15 compatibility context
+
+The current accelerated emulator is [VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39). Treat guest PCM timing, emulator output sampling and host audio buffering as distinct domains. Use native bounded staging for bulk cache loads, preserve the 10-bit MMU and interrupt context, and avoid unbounded waits or unnecessary temporary-string allocation in tight BASIC multimedia paths. These are application design constraints, not additional built-in BASIC commands.
 
 `VCC` checks the FD-502 AutoSequence signature `$ED` at `$7F05` and a nonzero version at `$7F06` (standard base `$7F00`). It leaves an already active interface active; otherwise it saves `$7F02`, writes `$ED` to activate extended reads and checks the signature. On success it disables the interface and restores the saved byte unless it was `$ED` (which would reactivate it); on failure it restores the saved byte. No disk-switch request is issued. Exact messages: `EDB is running under VCC-EDB.` or `EDB requires VCC-EDB.`. The positive result indicates protocol availability, not uniquely an emulator brand; compatible implementations such as VCC Plus can pass. CDSEQ requires protocol version 1. A positive result is not proof of a populated playlist or full compatibility. Nondefault base addresses and coincidental RAM signatures remain limitations. There is no GIME fallback; VCC.BAS is included in the boot RAM cache.
 

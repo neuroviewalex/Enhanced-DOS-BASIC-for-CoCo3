@@ -4,7 +4,7 @@
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
 **Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
 **Originally published:** December 4, 2026  
-**Reviewed:** December 10, 2026 (EDB v15)
+**Updated:** December 12, 2026 — EDB v15 / VCC-EDB 2.1.9.39
 
 ## 1. Overview
 
@@ -263,6 +263,10 @@ The sequence starts at nominal 60 FPS, settles at 30 FPS, and decelerates to 10 
 
 The audio and visual lifetimes remain independent, allowing a visual sequence to finish while a sound continues through its natural tail.
 
+### Current application rendering lifecycle
+
+Station assets are loaded once behind the original animated starfield using bounded native sector staging and verified bank transfers. Cached station panels are reused on transitions. The original warp animation retains its fractional frame cadence, with animation completion coordinated with audio completion. During warp, ordinary Engineering redraws and cursor updates are deferred; otherwise cursor updates use a bounded EDB timer synchronization path. On preload abort, further starfield calls are bypassed and the palette is blanked before clearing and revealing the text diagnostic. These are application lifecycle and resource-ownership controls, not a new GIME graphics mode.
+
 ## 11. Horizontal raster deadlines and concurrent audio
 
 The nominal NTSC-target timing relationships are:
@@ -327,6 +331,10 @@ The measured figures for palette stores, colour counts and cache payload are der
 The architecture uses cached audiovisual playback.
 
 The 60 FPS figure is the nominal maximum requested animation cadence in the target environment. Actual host presentation depends on emulator timing, display settings and system performance.
+
+### Current emulator timing
+
+[VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39) provides the exact 125,284,075 Hz accelerated CPU target, integer raster/timer/audio budgets with rational carry, and host pacing independent of DirectSound. The [dual-architecture qualification](https://github.com/neuroviewalex/VCC-EDB/actions/runs/49056627548) verifies guest timing, FIRQ and memory behavior; it does not establish full cross-platform raster parity, scanout-phase-locked cursor drawing or a measured worst-case raster deadline under every Star Bridge workload.
 
 ## 14. Comparison with a dedicated multimedia subsystem
 

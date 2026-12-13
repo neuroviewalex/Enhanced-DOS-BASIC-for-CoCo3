@@ -1,6 +1,6 @@
 # EDB X-screen file format specification (.X32, .X40, .X80)
 
-**Specification revision:** 1.0 — 2026-12-02 (reviewed December 10, 2026; layout unchanged)  
+**Specification revision:** 1.0 — 2026-12-02 (reviewed December 12, 2026; layout unchanged)  
 **Origin:** Enhanced DOS BASIC (EDB) for the Tandy Color Computer 3  
 **Status:** Published project interoperability specification for the existing EDB v15 X-screen family; not a claim of an adopted industry-wide standard.
 

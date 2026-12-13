@@ -40,6 +40,6 @@ See [release notes](release_v15.md), [GitHub releases](https://github.com/neurov
 
 ## Coordinated compatibility
 
-EDB v15 is synchronized with the December 12 coordinated development baseline and VCC-EDB 2.1.9.39 source. See [VCC-EDB releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published emulator binaries. Star Bridge is a separate application.
+EDB v15 is synchronized with the December 12 coordinated development baseline and the published [VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39) release. Both Windows packages include the exact approved BOOT, TOOLS and BENCH images, matching custom ROMs and keymap. Star Bridge is a separate application. See the [dual-architecture qualification](https://github.com/neuroviewalex/VCC-EDB/actions/runs/49056627548) for emulator verification scope.
 
 All three disk images and all 120 extracted payloads were independently matched to the approved package on December 12. The original disk bytes, extracted payloads and historical release remain unchanged.

@@ -1,6 +1,6 @@
 # EDB v15 BASIC Program Reference - BENCH Disk
 
-**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-12; EDB v15):** BOOT, TOOLS and BENCH form the verified [December 12 distribution](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15-20261212). All 120 extracted payloads match the approved disk images. See [release synchronization](release_sync.md).
 
 **Coverage:** Eight BASIC programs in the verified 46-file extraction; current unchanged BENCH SHA-256 `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13`. See [manifest](../extracted/manifest.json) for the exact current extraction.
 

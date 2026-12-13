@@ -3,7 +3,7 @@
 **Technical reference for Enhanced DOS BASIC v15 and Star Bridge**  
 **Architecture:** CoCo 3 GIME MMU, NoCan3-compatible memory expansion  
 **Star Bridge target:** VCC-EDB, Hitachi 6309 native mode at 125.28 MHz, 8192 KiB RAM  
-**Reviewed:** December 10, 2026 (EDB v15)
+**Updated:** December 12, 2026 — EDB v15 / VCC-EDB 2.1.9.39
 
 ## 1. Logical and physical memory
 
@@ -166,12 +166,12 @@ See also [Star Bridge — Real-Time Digital Audio Engine](star_bridge_audio_engi
 
 The expansion mechanism is existing VCC functionality, not a new EDB-specific MMU design.
 
-The addressing mechanism was statically checked on December 3, 2026 (dated source audit). VCC-EDB release at publication: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36):
+The original addressing audit was performed December 3, 2026. Current release source references are pinned to [VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39):
 
-- [tcc1014mmu.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014mmu.cpp): RAM configurations and masks; `SetMmuRegister`; `SetDistoRamBank`; `SetMmuPrefix`; logical-to-physical memory access. Audited blob: `bc91d70fd66b90e60f232f6d85b273c8ebecf6ec`.
-- [tcc1014registers.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/main/tcc1014registers.cpp): GIME write dispatch for $FF9B, MMU register access, task selection and readback behavior. Audited blob: `e236a8f3f88f60429533a7759c000bc2bd2dee5f`.
+- [tcc1014mmu.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/v2.1.9.39/tcc1014mmu.cpp): RAM configurations and masks; `SetMmuRegister`; `SetDistoRamBank`; `SetMmuPrefix`; logical-to-physical memory access. Current release blob: `bf3175ec13a73ae5dfa344f0700f0be3379864f9`.
+- [tcc1014registers.cpp](https://github.com/neuroviewalex/VCC-EDB/blob/v2.1.9.39/tcc1014registers.cpp): GIME write dispatch for $FF9B, MMU register access, task selection and readback behavior. Current release blob: `e236a8f3f88f60429533a7759c000bc2bd2dee5f`.
 - [Upstream VCC project](https://github.com/VCCE/VCC).
 
-Verification scope: static source inspection and address arithmetic; no new emulator execution, physical hardware test, or Star Bridge memory-allocation audit was performed for this reference.
+Verification scope: the original reference is based on static inspection and address arithmetic. The current .39 [dual-architecture qualification](https://github.com/neuroviewalex/VCC-EDB/actions/runs/49056627548) also passes emulator guest MMU tests. Separate development tests verified all 747 station-cache transfers and 190,051 cached payload bytes against disk files, including the full 8 KiB Helm H2 panel in physical bank 344. This does not certify arbitrary-bank allocation, exhaustive application concurrency or physical hardware.
 
 BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.

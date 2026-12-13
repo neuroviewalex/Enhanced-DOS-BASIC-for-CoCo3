@@ -1,6 +1,6 @@
 # EDB v15 - Complete BASIC Program and Function Reference
 
-**Release synchronization (2026-12-10; EDB v15):** The December 10 owner-approved BOOT and TOOLS and unchanged BENCH are authoritative. All 120 extracted payloads match the three root disk images. See [release synchronization](release_sync.md).
+**Release synchronization (2026-12-12; EDB v15):** BOOT, TOOLS and BENCH form the verified [December 12 distribution](https://github.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/releases/tag/v15-20261212). All 120 extracted payloads match the approved disk images. See [release synchronization](release_sync.md).
 
 **Official v15 inventory: BOOT, TOOLS and the full-color XMM BENCH disk**  
 **Source baseline:** Current v15 release extraction verified in [manifest.json](../extracted/manifest.json).  
@@ -141,7 +141,7 @@ For each authorized future change to an EDB `.BAS` file:
 4. Commit documentation changes with a clear explanation and verify the Git diff.
 5. Never silently modify EDB binaries or declare a new software baseline as part of a manual-only edit.
 
-The authoritative reference lives alongside [`user_manual.md`](user_manual.md). The owner-designated repository images and extracted sources match the approved baselines. The December 10 images are the December 10 approved BOOT/TOOLS and unchanged BENCH.
+The authoritative reference lives alongside [`user_manual.md`](user_manual.md). The owner-designated repository images and extracted sources match the approved baselines. The December 12 distribution preserves the approved BOOT, TOOLS and BENCH payloads and their exact extraction.
 
 **XMM interface:** Normal button labels and angle-bracket delimiters are yellow on black. Hover flashes the label white/black while delimiters remain yellow. The white lowercase x cursor is steady over buttons and blinks elsewhere. PASS results and score/value fields are green; separators are white. CPU identification and clock information are read from the cached system profile.
 

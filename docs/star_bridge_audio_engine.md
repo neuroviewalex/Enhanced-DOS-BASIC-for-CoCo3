@@ -4,7 +4,7 @@
 **Platform:** Enhanced DOS BASIC v15 / Tandy Color Computer 3 / VCC-EDB  
 **Design target:** 125.28 MHz Hitachi 6309 native mode, 8 MiB expanded RAM  
 **Originally published:** December 4, 2026  
-**Updated:** December 10, 2026 (EDB v15)
+**Updated:** December 12, 2026 — EDB v15 / VCC-EDB 2.1.9.39
 
 ## 1. Overview
 
@@ -29,6 +29,8 @@ The accelerated 6309 and expanded memory of the VCC-EDB environment make the dem
 | Target processor | Accelerated Hitachi 6309 |
 | Target memory | 8 MiB expanded RAM |
 | Additional sound hardware | None |
+
+The current application uses the resident PCM cache and a shared multimedia lifecycle. Buffered FX02 streaming is an earlier demonstrated capability, not a claim that current warp playback reads audio from disk. The emulator's 44.1 kHz sampling cadence is distinct from the guest mixer's nominal 11,040 Hz rate and the six-bit DAC.
 
 The eight-bit sample path is an application-level native audio subsystem, not a new physical DAC and not a new built-in BASIC command in the official EDB BOOT/TOOLS/BENCH release.
 
@@ -114,6 +116,10 @@ A mixer interrupt conceptually:
 The GIME timer determines the playback cadence; the accelerated CPU provides the calculation budget. File reads and expensive signal processing are not performed for every sample in the interrupt handler.
 
 The demonstrated timer configuration uses the fast GIME clock and timer value $0143, corresponding to approximately 11,048 Hz with +1 timer behavior. The 11,040 Hz figure used throughout this report is the nominal asset and design rate. Actual timing is subject to the timer implementation and interrupt servicing.
+
+### Guest and emulator timing domains
+
+[VCC-EDB 2.1.9.39](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.39) uses the exact NTSC-derived accelerated CPU target of 125,284,075 Hz. Integer raster, GIME timer and emulator audio deadlines retain fractional timing remainders and account for whole-instruction overshoot. Host pacing uses QPC deadlines independently of DirectSound. The emulator produces a 44.1 kHz audio stream (735 samples per 60 Hz field), representing the guest hardware output; this is not a change to the guest PCM asset rate or six-bit DAC. Host buffering protects the hardware write region, tracks absolute byte counters and provides bounded recovery.
 
 ## 5. Eight-bit PCM and signed 16-bit mixing
 
@@ -311,6 +317,12 @@ An application can start a sound immediately, initiate an animation later, resto
 
 This separates visual rendering from the sound engine's playback state. Sample-count timing expresses a nominal audio timeline; host scheduling and foreground observation can affect exact wall-clock transition times.
 
+### Current Star Bridge warp playback policy
+
+The current application starts the warp sound on activation and coordinates the animation lifetime with audio completion. The cached warp animation and resident PCM operate without reopening assets during playback. While warp owns the foreground multimedia sequence, ordinary transient effects and repair alerts are gated, outstanding transient effects are stopped at entry, and Engineering panel redraws and cursor updates are deferred. Persistent ambience and background scheduling are retained; the existing priority and gain policy remains distinct from exclusive foreground visual ownership.
+
+The application stages station assets once during the original animated starfield using bounded native sector staging, so panel transitions reuse the caches. Expanded-memory allocations are lease-managed; recovery uses transactional rollback and interrupt-protected hook restoration. Engineering's compact BASIC workspace leaves room for foreground control while the native mixer remains resident. These application controls do not add physical voices or increase DAC precision.
+
 ## 12. Performance considerations
 
 | CPU configuration | Theoretical cycles per 11,040 Hz sample |
@@ -354,6 +366,10 @@ The engine supports resident PCM mixing, looping, gain transitions, completion m
 
 The architecture uses cached audio and cached animation with a resident mixer.
 
+### VCC-EDB 2.1.9.39 verification
+
+The December 12 release's [dual-architecture qualification](https://github.com/neuroviewalex/VCC-EDB/actions/runs/49056627548) passed on Windows x32 and x64: exact 44.1 kHz emulator sample deadlines, 735 buffered samples per field, ten-second GIME FIRQ delivery/acknowledgement and ten-second PCM cadence without missing or duplicate samples, plus host-paced guest time and sample count. These tests execute real guest handlers on both emulated CPU cores. The owner also accepted the coordinated Star Bridge development build after gameplay testing. Physical DirectSound output was unavailable in CI and explicitly skipped. These results do not constitute a fresh acoustic measurement, exhaustive application interrupt-latency bound, or complete Star Bridge gameplay qualification under the newly rebuilt .39 binaries.
+
 ## 14. Comparison with dedicated audio hardware
 
 | Function | Dedicated digital audio system | Native EDB audio subsystem |
@@ -380,6 +396,8 @@ The important distinction is that the original sound hardware has not been repla
 
 ## Related documentation
 
+- [VCC-EDB 2.1.9.39 timing and device architecture](https://github.com/neuroviewalex/VCC-EDB/blob/main/docs/edb-timing-candidate.md)
+
 - [EDB repository README](../readme.md)
 - [EDB v15 user manual](user_manual.md)
 - [VCC-EDB emulator](https://github.com/neuroviewalex/VCC-EDB)
@@ -387,5 +405,3 @@ The important distinction is that the original sound hardware has not been repla
 This report describes the architecture demonstrated under EDB, not a complete callable driver API specification or a claim that all companion audio components are included in the three core EDB release disks.
 
 Star Bridge is a single-player companion application for VCC-EDB, targeting an 8 MiB memory expansion and a 125.28 MHz Hitachi 6309 in native mode. Its architecture uses one authoritative shared game-state core, separately loaded station programs, autonomous crew control, background scheduling, and SYSALLOC-managed resources. The player commands the Captain's station. The multimedia design combines a resident four-voice PCM mixer, cached raster high-colour animation, BESCII consoles and station artwork. Application media are selected by volume label. Star Bridge is in development and is not included in the core EDB distribution. See [Star Bridge architecture](star_bridge_development.md).
-
-For the current coordinated application and its qualification scope, see [Star Bridge application architecture](star_bridge_development.md).
