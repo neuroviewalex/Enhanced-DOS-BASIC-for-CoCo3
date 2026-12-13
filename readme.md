@@ -14,6 +14,8 @@ EDB is not simply a launcher or a handful of demonstration programs. Its **BOOT*
 
 Star Bridge is a single-player companion application for VCC-EDB, targeting an 8 MiB memory expansion and a 125.28 MHz Hitachi 6309 in native mode. Its architecture uses one authoritative shared game-state core, separately loaded station programs, autonomous crew control, background scheduling, and SYSALLOC-managed resources. The player commands the Captain's station. The multimedia design combines a resident four-voice PCM mixer, cached raster high-colour animation, BESCII consoles and station artwork. Application media are selected by volume label. Star Bridge is in development and is not included in the core EDB distribution.
 
+The December 12, 2026 owner-approved coordinated Star Bridge development baseline uses these unchanged December 10 EDB v15 disks. Its emulator source is the approved VCC-EDB timing/AutoSequence integration at `aa3010d8b8cf127ad8c050fa47eef27c19aedeca`. VCC-EDB 2.1.9.39 is the designated next release; use the [official releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published binaries. Star Bridge remains a separate development application, not part of the EDB release.
+
 [Current development architecture](docs/star_bridge_development.md) | [Raster graphics](docs/edb_raster_graphics_engine.md).
 
 [**Read the complete Star Bridge audio engine technical report**](docs/star_bridge_audio_engine.md).
@@ -249,7 +251,7 @@ The current owner-uploaded BENCH includes SMBSCORE2 records (6809: 13,112; 6309:
 
 ## Getting started with EDB v15
 
-**Recommended for all features:** [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). Latest published emulator version checked December 10: [v2.1.9.36](https://github.com/neuroviewalex/VCC-EDB/releases/tag/v2.1.9.36). For the accelerated profile use native Hitachi 6309 at 125.28 MHz; select 8 MiB for Star Bridge. Ordinary EDB targets 512K or greater. VCC Plus for Mac 3.9.0 is a separate development integration of the FD-502 protocol.
+**Recommended for all features:** [VCC-EDB](https://github.com/neuroviewalex/VCC-EDB). See the official VCC-EDB releases for published binaries; 2.1.9.39 is the designated next release. For the accelerated profile use native Hitachi 6309 at 125.28 MHz; select 8 MiB for Star Bridge. Ordinary EDB targets 512K or greater. VCC Plus for Mac 3.9.0 is a separate development integration of the FD-502 protocol.
 
 1. Configure a compatible VCC-EDB installation with 512K RAM and the EDB-compatible ROM/driver environment.
 2. Download the matching v15 images above.

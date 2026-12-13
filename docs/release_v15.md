@@ -17,3 +17,9 @@ Enhanced DOS BASIC v15 for the CoCo 3, December 10, 2026 distribution.
 | BENCH | [EDB_v15_512k_bench.dsk](https://raw.githubusercontent.com/neuroviewalex/Enhanced-DOS-BASIC-for-CoCo3/main/EDB_v15_512k_bench.dsk) | 46 | 5 | `8998a5f1a5d6560fe52de27a998052eb3fd373c8fd42f36aa448a663812caa13` |
 
 All three disks are 184,320 bytes. All three disk images and 120 extracted files match the current distribution. Disk sizes, checksums and allocation chains are recorded in the extraction manifest. Star Bridge is a separate application. [Manual](user_manual.md) · [Synchronization](release_sync.md) · [Manifest](../extracted/manifest.json).
+
+## Coordinated compatibility
+
+The December 12, 2026 owner-approved coordinated Star Bridge development baseline uses these unchanged December 10 EDB v15 disks. Its emulator source is the approved VCC-EDB timing/AutoSequence integration at `aa3010d8b8cf127ad8c050fa47eef27c19aedeca`. VCC-EDB 2.1.9.39 is the designated next release; use the [official releases](https://github.com/neuroviewalex/VCC-EDB/releases) for published binaries. Star Bridge remains a separate development application, not part of the EDB release.
+
+All three disk images and all 120 extracted payloads were independently matched to the approved package on December 12. The original disk bytes, extracted payloads and historical release remain unchanged.

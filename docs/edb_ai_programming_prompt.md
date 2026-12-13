@@ -122,3 +122,5 @@ A successful CDSEQ search may move the RAM cache from logical D3 to the physical
 BOOT contains `SYSABANK.BIN`, `SYSABINS.BIN` and `SYSAGUAR.BIN`. DOS.DRV, BOOT.DRV and RAMBOOT.DRV integrate native SYSALLOC initialization and RAM-disk protection. This is system-wide expanded-memory ownership infrastructure, separate from BASIC workspace and XMM diagnostics. Allocate through the matching inspected ABI, retain and release handles, and restore native CPU/MMU state; raw MMU mappings do not allocate physical pages or confer ownership. Do not infer available pages from installed RAM size. The binaries are present; this manual is not a full callable-ABI specification or a distribution of Star Bridge.
 
 [Star Bridge development architecture](star_bridge_development.md).
+
+For the current coordinated application and its qualification scope, see [Star Bridge application architecture](star_bridge_development.md).

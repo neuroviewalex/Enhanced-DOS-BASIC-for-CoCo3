@@ -363,3 +363,5 @@ The design exploits the GIME's programmable palette and physical video addressin
 This is an architectural report for the native companion multimedia subsystem, not a new BASIC graphics command, a complete driver API specification, or a claim that the engine is included on the three core EDB release disks.
 
 Star Bridge is a single-player companion application for VCC-EDB, targeting an 8 MiB memory expansion and a 125.28 MHz Hitachi 6309 in native mode. Its architecture uses one authoritative shared game-state core, separately loaded station programs, autonomous crew control, background scheduling, and SYSALLOC-managed resources. The player commands the Captain's station. The multimedia design combines a resident four-voice PCM mixer, cached raster high-colour animation, BESCII consoles and station artwork. Application media are selected by volume label. Star Bridge is in development and is not included in the core EDB distribution. See [Star Bridge architecture](star_bridge_development.md).
+
+For the current coordinated application and its qualification scope, see [Star Bridge application architecture](star_bridge_development.md).
